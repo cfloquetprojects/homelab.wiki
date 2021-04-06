@@ -28,5 +28,11 @@
 [cfloquet@centos7 ~]$ cd /tmp
 [cfloquet@centos7 ~]$ tar -zxvf VMwareTools-version.tar.gz
 [cfloquet@centos7 ~]$ cd vmware-tools-distrib
-[cfloquet@centos7 ~]$ ./vmware-install.pl
+[cfloquet@centos7 ~]$ sudo ./vmware-install.pl
+```
+ - Complete the screen prompts to install the VMware Tools. Options in square brackets are default choices and can be selected by pressing Enter.
+ - After the installation completes, you should be able to unmount the CD-ROM and reboot to take effect. 
+```
+[cfloquet@centos7 ~]$ umount /mnt/cdrom
+[cfloquet@centos7 ~]$ reboot
 ```
