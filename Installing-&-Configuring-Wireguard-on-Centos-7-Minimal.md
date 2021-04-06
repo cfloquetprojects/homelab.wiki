@@ -20,12 +20,10 @@
  - The default installation directory is located at `/etc/wireguard`, which we will navigate into to create the public/private key pair that is needed for this wireguard server. 
 ```
 root@sec440wg:~# cd /etc/wireguard
-root@sec440wg:/etc/wireguard# wg genkey > privkey
+# we can create our key pair for wireguard using this one liner
+root@sec440wg:/etc/wireguard# wg genkey | tee privatekey | wg pubkey > publickey
 # this will set our private key to read only for everyone, eliminating tampering
 root@sec440wg:/etc/wireguard# chmod 400 privkey
-# now we need to create a public key using our generated private key
-root@sec440wg:/etc/wireguard# wg pubkey < privkey > pubkey
-root@sec440wg:/etc/wireguard# cat pubkey
 ```
  - Now that we have our key pair, we can create the config file for Wireguard:
 ```
