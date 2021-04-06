@@ -23,7 +23,7 @@ root@sec440wg:~# cd /etc/wireguard
 # we can create our key pair for wireguard using this one liner
 root@sec440wg:/etc/wireguard# wg genkey | tee privatekey | wg pubkey > publickey
 # this will set our private key to read only for everyone, eliminating tampering
-root@sec440wg:/etc/wireguard# chmod 400 privkey
+root@sec440wg:/etc/wireguard# chmod 400 privatekey
 ```
  - Now that we have our key pair, we can create the config file for Wireguard:
 ```
