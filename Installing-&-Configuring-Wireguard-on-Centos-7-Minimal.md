@@ -76,6 +76,47 @@ PresharedKey = pre_shared_key
 PublicKey = server_pubic_key
 
 ...
-
 cfloquet@wgclient:/etc/wireguard# sudo wg-quick up wg0
+```
+## Configure Routing, Tunneling, and NAT for WireGuard:
+ - First we need to set the wireguard server to be able to route traffic. 
+```
+root@wireguard:~# cat /proc/sys/net/ipv4/ip_forward
+0
+# If the returned result is 1, skip the next step, where we make it permanent
+root@wireguard:~# echo "net.ipv4.ip_forward = 1" > /etc/sysctl.conf
+root@wireguard:~# sysctl -w net.ipv4.ip_forward=1
+root@wireguard:~# cat /proc/sys/net/ipv4/ip_forward
+1
+```
+ - Now we can add two lines to our existing wg0.conf file, PostUp and PostDown:
+```
+root@wireguard:~# nano /etc/wireguard/wg0.conf
+<...>
+[Interface]
+PrivateKey = private_key_of_wg_server
+Address = internal_wg_server_ip (ex: 10.20.10.1/24)
+ListenPort = 51263 (must be allowed through firewalls)
+
+PostUp = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o <name_of_interface> -j MASQUERADE; iptables -A INPUT -s <vpn_network/CIDR> -p udp -m udp --dport 53 -m conntrack --ctstate NEW -j ACCEPT
+PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o <name_of_interface> -j MASQUERADE; iptables -D INPUT -s <vpn_network/CIDR> -p udp -m udp --dport 53 -m conntrack --ctstate NEW -j ACCEPT
+
+[Peer]
+PublicKey = public_key_of_peer
+PreSharedKey = preshared_key
+AllowedIPs = ip_of_VPN_client/32
+<...>
+root@wireguard:~#
+```
+
+### Client Config for Split/Full Tunnel
+ - Now we are able to configure the client to forward all traffic, or just traffic destined for the remote LAN. 
+```
+[Peer]
+PublicKey = public_key_of_wireguard_server
+PreSharedKey = preshared_key
+AllowedIps = desired_network_ID/CIDR, 0.0.0.0/0 # use this if you want all VPN traffic (full-tunnel)
+EndPoint =  public_ip_of_vpn_server:port
+```
+
 
