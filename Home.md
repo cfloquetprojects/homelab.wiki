@@ -6,5 +6,5 @@
 
 [Encrypting xRDP Connections from Windows to Ubuntu]()
 
-[Installing GNS3 with a Web Interface](https://github.com/cfloquetprojects/homelab/wiki/Installing-GNS3-with-Web-Interface)
+[Installing GNS3 on ESXi 6.7](https://github.com/cfloquetprojects/homelab/wiki/Installing-GNS3-with-Web-Interface)
 
