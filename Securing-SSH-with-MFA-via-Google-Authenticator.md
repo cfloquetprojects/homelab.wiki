@@ -13,7 +13,7 @@
 ### Install & Configure Google Auth for SSH on Ubuntu:
  - This process starts in a similar manner:  
 `sudo apt install libpam-google-authenticator`
- - We need to add the line below to /etc/pam.d/sshd file (exactly like Cent7):  
+ - We need to add the line below to `/etc/pam.d/sshd` file (exactly like Cent7):  
 `auth required pam_google_authenticator.so`
  - Let's modify `/etc/ssh/ssh_config` to both block root login (if you haven't already) and accept the challenge response tokens that it will be asking for. 
 ```
