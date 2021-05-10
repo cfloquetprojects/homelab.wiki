@@ -25,6 +25,15 @@ ProhibitRootLogin no
 ChallengeResponseAuthentication yes
 <...>
 ```
+ - Next we need to configure our Google Authenticator module to become synced with our phone app, which we will do using a QR code. We can start this process at anytime using the `google-authenticator` command:
+ - It will ask you a series of questions, make sure to use your personal phone to capture and verify the QR code it prints out (I've found the QR code printed more clearly on powershell than PuTTY), and here is a recommended configuration:
+```
+Make tokens “time-base””: yes
+Update the .google_authenticator file: yes
+Disallow multiple uses: yes
+Increase the original generation time limit: no
+Enable rate-limiting: yes
+```
  - Finally we should restart sshd using the command shown below:
 `sudo systemctl restart sshd`
 
