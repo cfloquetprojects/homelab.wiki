@@ -3,4 +3,8 @@
  - Ensure you have atleast two devices to connect to this network already networked and accessible. 
  
 ### Creating your first network:
- - 
+ - After you have created your ZeroTier account, navigate to your [ZeroTier Central Network Page](https://my.zerotier.com/network) and create a network. 
+ - The first page (shown below) details what the basic information of your network will entail, including a Network ID, Name, Description, and level of access control. 
+![]( | width=100)
+
+<img src="https://github.com/cfloquetprojects/homelab/blob/main/ZeroTier%20Docs/1.png" data-canonical-src="https://github.com/cfloquetprojects/homelab/blob/main/ZeroTier%20Docs/1.png"/>
