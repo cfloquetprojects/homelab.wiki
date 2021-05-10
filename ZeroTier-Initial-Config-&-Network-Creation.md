@@ -5,6 +5,18 @@
 ### Creating your first network:
  - After you have created your ZeroTier account, navigate to your [ZeroTier Central Network Page](https://my.zerotier.com/network) and create a network. 
  - The first page (shown below) details what the basic information of your network will entail, including a Network ID, Name, Description, and level of access control. 
-![]( | width=100)
+<img src="https://github.com/cfloquetprojects/homelab/blob/main/ZeroTier%20Docs/1.png" height="300"  />
 
-<img src="https://github.com/cfloquetprojects/homelab/blob/main/ZeroTier%20Docs/1.png" data-canonical-src="https://github.com/cfloquetprojects/homelab/blob/main/ZeroTier%20Docs/1.png"/>
+- We can set our name and description to anything we'd like, but the Network ID is assigned to our network. 
+ - After the basic setup is finished, we can choose the private /24 subnet that we can use for our clients, shown below:
+
+<img src="https://github.com/cfloquetprojects/homelab/blob/main/ZeroTier%20Docs/2.png" height="300"  />
+
+- Now it's time (if you haven't already) to install ZeroTier One on the client's your hoping to connect remotely. If you are on Windows you can follow [this link](https://download.zerotier.com/dist/ZeroTier%20One.msi), or if you're on Linux I've outlined the steps below:
+
+<img src="https://github.com/cfloquetprojects/homelab/blob/main/ZeroTier%20Docs/3.png" height="300"  />
+
+-
+
+<img src="https://github.com/cfloquetprojects/homelab/blob/main/ZeroTier%20Docs/4.png" height="300"  />
+
