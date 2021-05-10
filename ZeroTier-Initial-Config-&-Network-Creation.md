@@ -13,10 +13,23 @@
 <img src="https://github.com/cfloquetprojects/homelab/blob/main/ZeroTier%20Docs/2.png" height="300"  />
 
 - Now it's time (if you haven't already) to install ZeroTier One on the client's your hoping to connect remotely. If you are on Windows you can follow [this link](https://download.zerotier.com/dist/ZeroTier%20One.msi), or if you're on Linux I've outlined the steps below:
+ - Let's install ZeroTier with the following command, the first will work if you're in a non-production environment but **if security matters and gpg is at your disposal use the second one**. 
+ - Less secure installation:  
+`curl -s https://install.zerotier.com | sudo bash`
+ - More secure installation:
+```
+curl -s 'https://raw.githubusercontent.com/zerotier/ZeroTierOne/master/doc/contact%40zerotier.com.gpg' | gpg --import && \
+if z=$(curl -s 'https://install.zerotier.com/' | gpg); then echo "$z" | sudo bash; fi
+```
+ - After downloading and installing ZeroTier we can use `zerotier-cli` to join our existing network:  
+`sudo zerotier-cli join <network_id>`
+ - This should return a `200 OK` response, which should upon refreshing our ZeroTier Central web client show up as a joined node on our network, which we can authenticate shown below:
+
+
 
 <img src="https://github.com/cfloquetprojects/homelab/blob/main/ZeroTier%20Docs/3.png" height="300"  />
 
--
+- 
 
 <img src="https://github.com/cfloquetprojects/homelab/blob/main/ZeroTier%20Docs/4.png" height="300"  />
 
