@@ -1,0 +1,4 @@
+### EdgeRouter X PreFlight:
+ - [EdgeRouter X](https://store.ui.com/collections/operator-edgemax-routers/products/edgerouter-x) is made by Ubiquiti Networks and includes 5 physical ports with two including PoE capabilities. 
+ - Upon first installation we should factory reset the device, which can be done in a variety of ways [outlined by Ubiquiti here.](https://help.ui.com/hc/en-us/articles/205202620-EdgeRouter-Reset-to-Factory-Defaults)
+ - I also made sure to download the latest firmware for the product I was working with, which was available for free at [Ubiquiti's download site.](https://www.ui.com/download/edgemax/edgerouter-x/default/edgerouter-er-xer-x-sfpep-r6er-10x-firmware-v209-hotfix1)
