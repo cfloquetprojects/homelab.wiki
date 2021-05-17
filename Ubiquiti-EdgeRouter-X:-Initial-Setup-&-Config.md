@@ -3,7 +3,7 @@
  - Upon first installation we should factory reset the device, which can be done in a variety of ways [outlined by Ubiquiti here.](https://help.ui.com/hc/en-us/articles/205202620-EdgeRouter-Reset-to-Factory-Defaults)
  - I also made sure to download the latest firmware for the product I was working with, which was available for free at [Ubiquiti's download site.](https://www.ui.com/download/edgemax/edgerouter-x/default/edgerouter-er-xer-x-sfpep-r6er-10x-firmware-v209-hotfix1)
 
-### Initial Console Connection:
+### Initial Console Connection & Networking:
  - Ensure the router has been reset using the docs I linked above, and also ensure that the device you wish to manage this router from is connected to the router's `eth0` port. 
  - We also need to set a static IP of `192.168.1.2/24` for our managing device, as this will be used to communicate with the default gateway at `192.168.1.2`. 
  - Using your preferred remote CLI client (I used PuTTY) SSH into your EdgeRouter and login using the default factory username/password of `ubnt:ubnt`:  
@@ -30,7 +30,7 @@ set interfaces ethernet eth0 address dhcp
 set system gateway-address 192.168.1.1
 set system name-server 8.8.8.8
 ```
- - We will need some destination NAT rules to translate the addresses in the packets we are transmitting, and with EdgeOS these Destination NAT rules must be above the ID number 5000. 
+ - We will need some source NAT rules to translate the addresses in the packets we are transmitting, and with EdgeOS these source NAT rules must be above the ID number 5000. 
 ```
 set service nat rule 5010 description "NAT from LAN to WAN"
 set service nat rule 5010 outbound-interface eth0
@@ -43,5 +43,6 @@ set service dns forwarding listen-on eth1
  - Be sure to unplug your ethernet connection from your computer to eth0 and plug it into eth1, while also plugging in an ISP or other WAN cable into eth0 to provide internet access. 
  - You will also need to change the static IP of your workstation from the original address of `192.168.1.2/24` to `10.0.1.2/24` depending on the LAN you defined. 
 
+## 
 
 
