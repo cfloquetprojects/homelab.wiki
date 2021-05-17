@@ -23,10 +23,24 @@ set interfaces ethernet eth2 description DMZ
 set interfaces ethernet eth3 description MGMT
 delete interfaces ethernet eth1 address dhcp
 set interfaces ethernet eth1 address 10.0.1.1/24
+```
+ - Let's take care of our WAN networking while we are within config mode, if you know your public IP and would like to set it statically than you should not set eth0 to DHCP.
+```
+set interfaces ethernet eth0 address dhcp
 set system gateway-address 192.168.1.1
 set system name-server 8.8.8.8
-#create nat rules above 5000
 ```
+ - We will need some destination NAT rules to translate the addresses in the packets we are transmitting, and with EdgeOS these Destination NAT rules must be above the ID number 5000. 
+```
+set service nat rule 5010 description "NAT from LAN to WAN"
+set service nat rule 5010 outbound-interface eth0
+set service nat rule 5010 source address 10.0.1.0/24
+set service nat rule 5010 type masquerade
+```
+- Now all that is left to do within SSH is to first `commit`, then `save`, and then finally `exit` before rebooting.
+ - If you are curious to see some of the work we did in config we can see the interfaces using `show interfaces` 
+ - Be sure to unplug your ethernet connection from your computer to eth0 and plug it into eth1, while also plugging in an ISP or other WAN cable into eth0 to provide internet access. 
+ - You will also need to change the static IP of your workstation from the original address of `192.168.1.2/24` to `10.0.1.2/24` depending on the LAN you defined. 
 
 
 
