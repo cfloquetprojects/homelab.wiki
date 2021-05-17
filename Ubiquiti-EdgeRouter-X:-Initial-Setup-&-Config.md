@@ -36,6 +36,7 @@ set service nat rule 5010 description "NAT from LAN to WAN"
 set service nat rule 5010 outbound-interface eth0
 set service nat rule 5010 source address 10.0.1.0/24
 set service nat rule 5010 type masquerade
+set service dns forwarding listen-on eth1
 ```
 - Now all that is left to do within SSH is to first `commit`, then `save`, and then finally `exit` before rebooting.
  - If you are curious to see some of the work we did in config we can see the interfaces using `show interfaces` 
