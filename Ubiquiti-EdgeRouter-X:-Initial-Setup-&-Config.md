@@ -53,5 +53,20 @@ set interfaces ethernet eth3 description MGMT
 set interfaces ethernet eth3 address 10.0.3.1/28
 set service dns forwarding listen-on eth3
 ```
+ - Now we should configure NAT between the newly created DMZ and MGMT networks and the outside WAN:
+```
+### Below is for DMZ
+set service nat rule 5020 description "NAT from DMZ to WAN"
+set service nat rule 5020 outbound-interface eth0
+set service nat rule 5020 source address 10.0.2.0/29
+set service nat rule 5020 type masquerade
+set service dns forwarding listen-on eth2
+### Below is for MGMT
+set service nat rule 5030 description "NAT from MGMT to WAN"
+set service nat rule 5030 outbound-interface eth0
+set service nat rule 5030 source address 10.0.3.0/28
+set service nat rule 5030 type masquerade
+set service dns forwarding listen-on eth3
+```
 
 
