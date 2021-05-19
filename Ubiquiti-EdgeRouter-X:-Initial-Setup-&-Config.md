@@ -68,5 +68,13 @@ set service nat rule 5030 source address 10.0.3.0/28
 set service nat rule 5030 type masquerade
 set service dns forwarding listen-on eth3
 ```
-
+ - Now we should set up the distinct zones and firewalls attached to those zones that will prevent unauthorized traffic.
+``` 
+set zone-policy zone LAN interface eth1
+set zone-policy zone DMZ interface eth2
+set zone-policy zone MGMT interface eth3
+set firewall name WAN-to-LAN default action drop
+set firewall name WAN-to-DMZ default action drop
+set firewall name WAN-to-MGMT default action drop
+```
 
