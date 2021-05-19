@@ -70,14 +70,23 @@ set service dns forwarding listen-on eth3
 ```
  - Now we should set up the distinct zones and firewalls attached to those zones that will prevent unauthorized traffic.
 ``` 
+set firewall name WAN-to-LAN default-action drop
+#set firewall name WAN-to-DMZ default-action drop
+#set firewall name WAN-to-MGMT default-action drop
+set firewall name LAN-to-WAN default-action accept
+#set firewall name DMZ-to-WAN default-action drop
+#set firewall name MGMT-to-WAN default-action accept
+set firewall name WAN-to-LAN rule 1 action accept
+set firewall name WAN-to-LAN rule 1 state established enable
+set firewall name WAN-to-LAN rule 1 description "Allow established connections"
+set zone-policy zone LAN from WAN firewall name WAN-to-LAN
+set zone-policy zone WAN from LAN firewall name LAN-to-WAN
+commit
+save
+set zone-policy zone WAN interface eth0
 set zone-policy zone LAN interface eth1
 set zone-policy zone DMZ interface eth2
 set zone-policy zone MGMT interface eth3
-set firewall name WAN-to-LAN default-action drop
-set firewall name WAN-to-DMZ default-action drop
-set firewall name WAN-to-MGMT default-action drop
-set firewall name LAN-to-WAN default-action accept
-set firewall name DMZ-to-WAN default-action accept
-set firewall name MGMT-to-WAN default-action accept
+commit save
 ```
 
