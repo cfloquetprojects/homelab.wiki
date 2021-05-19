@@ -43,6 +43,13 @@ set service dns forwarding listen-on eth1
  - Be sure to unplug your ethernet connection from your computer to eth0 and plug it into eth1, while also plugging in an ISP or other WAN cable into eth0 to provide internet access. 
  - You will also need to change the static IP of your workstation from the original address of `192.168.1.2/24` to `10.0.1.2/24` depending on the LAN you defined. 
 
-## 
+## Setting Up Segmented Networks:
+ - We will be configuring our home network lab into three disparate networks: DMZ, MGMT, and LAN, with each having their own zone/interface:
+ - For now lets continue defining the IPs and subnets for these interfaces:
+```
+configure
+set interfaces ethernet eth2 address 10.0.2.1/29
+set interfaces ethernet eth2 address 10.0.3.1/28
+```
 
 
