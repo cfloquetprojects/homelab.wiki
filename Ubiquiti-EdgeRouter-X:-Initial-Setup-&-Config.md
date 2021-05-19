@@ -19,8 +19,6 @@ set system login user cfloquet level admin
 ```
 set interfaces ethernet eth0 description WAN
 set interfaces ethernet eth1 description LAN
-set interfaces ethernet eth2 description DMZ
-set interfaces ethernet eth3 description MGMT
 delete interfaces ethernet eth1 address dhcp
 set interfaces ethernet eth1 address 10.0.1.1/24
 ```
@@ -48,8 +46,12 @@ set service dns forwarding listen-on eth1
  - For now lets continue defining the IPs and subnets for these interfaces:
 ```
 configure
+set interfaces ethernet eth2 description DMZ
 set interfaces ethernet eth2 address 10.0.2.1/29
-set interfaces ethernet eth2 address 10.0.3.1/28
+set service dns forwarding listen-on eth2
+set interfaces ethernet eth3 description MGMT
+set interfaces ethernet eth3 address 10.0.3.1/28
+set service dns forwarding listen-on eth3
 ```
 
 
