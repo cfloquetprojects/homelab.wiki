@@ -73,8 +73,11 @@ set service dns forwarding listen-on eth3
 set zone-policy zone LAN interface eth1
 set zone-policy zone DMZ interface eth2
 set zone-policy zone MGMT interface eth3
-set firewall name WAN-to-LAN default action drop
-set firewall name WAN-to-DMZ default action drop
-set firewall name WAN-to-MGMT default action drop
+set firewall name WAN-to-LAN default-action drop
+set firewall name WAN-to-DMZ default-action drop
+set firewall name WAN-to-MGMT default-action drop
+set firewall name LAN-to-WAN default-action accept
+set firewall name DMZ-to-WAN default-action accept
+set firewall name MGMT-to-WAN default-action accept
 ```
 
