@@ -6,7 +6,7 @@
  - EdgeRouter allows us to create bash scripts to interact with the shell by starting any `.bash` file with the following:
 ```
 #!/bin/vbash
-run=/opt/vyatta/bin/vyatta-op-cmd-wrapper
+run=/opt/vyatta/sbin/vyatta-cfg-cmd-wrapper
 ```
  - Now that we have our run command defined, we can use it to run our other commands in the future, shown below:
 ```
