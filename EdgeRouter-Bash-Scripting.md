@@ -10,6 +10,7 @@ run=/opt/vyatta/sbin/vyatta-cfg-cmd-wrapper
 ```
  - Now that we have our run command defined, we can use it to run our other commands in the future, shown below:
 ```
+$run begin
 $run show version
 ```
  - If we `chmod +x kickoff.bash` will allows it to be executed, we can run the script and see that it prints out the version of the OS. 
@@ -22,4 +23,17 @@ Copyright:    2012-2020 Ubiquiti Networks, Inc.
 HW model:     EdgeRouter X 5-Port
 HW S/N:       18E829AFBD9C
 Uptime:       19:57:39 up 41 min,  1 user,  load average: 1.00, 1.03, 1.00
+```
+
+### Scripting Basic Router Setup: 
+ - Now that we have the basic syntax for automating config commands, let's use that to set a new hostname:
+```
+#!/bin/vbash
+run=/opt/vyatta/sbin/vyatta-cfg-cmd-wrapper
+echo "[+] Starting EdgeRouter Automated Kickoff..."
+echo "  - Please enter your desired system hostname: "
+read hostName
+$run begin
+$run set system host-name $hostName
+$run commit
 ```
