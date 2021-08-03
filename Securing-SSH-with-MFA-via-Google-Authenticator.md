@@ -16,6 +16,11 @@
  - We need to add the line below to `/etc/pam.d/sshd` file (exactly like Cent7):  
 `auth required pam_google_authenticator.so`
  - Let's modify `/etc/ssh/ssh_config` to both block root login (if you haven't already) and accept the challenge response tokens that it will be asking for. 
+ - We can do this manually, or alternatively I've included some `sed` commands that do this work for us:
+```
+sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin no/g' /etc/ssh/sshd_config 
+sed -i 's/ChallengeResponseAuthentication no/ChallengeResponseAuthentication yes/g' /etc/ssh/sshd_config
+```
 ```
 <...>
 ProhibitRootLogin no
