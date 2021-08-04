@@ -1,5 +1,10 @@
 ## Table of Contents:
 
+### Ubiquiti EdgeRouter X Config & Scripts:
+ > [EdgeRouter Initial Setup & Config](https://github.com/cfloquetprojects/homelab/wiki/Ubiquiti-EdgeRouter-X:-Initial-Setup-&-Config)
+
+ > [EdgeRouter Bash Scripting](https://github.com/cfloquetprojects/homelab/wiki/EdgeRouter-Bash-Scripting)
+
 [Installing VMWare Tools on Centos 7 Minimal Host](https://github.com/cfloquetprojects/homelab/wiki/Installing-VMware-Tools-on-Centos-7-Minimal)
 
 [ZeroTier VPN Basics]()
