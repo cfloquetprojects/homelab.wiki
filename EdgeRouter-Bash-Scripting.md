@@ -3,6 +3,7 @@
  - Be sure you are able to transfer the bash script I've written to the EdgeRouter using scp from the command line (or a GUI tool like WinSCP)
 
 ### Creating Bash Script to Automate:
+ - I have uploaded a [finalized AutoStart.bash script](https://github.com/cfloquetprojects/homelab/blob/main/AutoStart.bash) to the code section of this github, which you are free to use on your own or follow along. 
  - EdgeRouter allows us to create bash scripts to interact with the shell by starting any `.bash` file with the following:
 ```
 #!/bin/vbash
