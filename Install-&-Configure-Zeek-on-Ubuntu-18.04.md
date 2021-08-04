@@ -5,7 +5,7 @@
  - If you plan on monitoring several subnets, each should have it's own interface and IP. 
 
 ### Setting a Static IP & updating Ubuntu Linux 18.04:
-![Zeek network](https://github.com/cfloquetprojects/homelab/blob/main/zeekNetworkConfig.PNG)
+![Zeek network](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/zeekInt.PNG)
  - The image above shows how to configure static IPs for different interfaces on Ubuntu. 
  - Below we will use apt to install an update:
 ```
