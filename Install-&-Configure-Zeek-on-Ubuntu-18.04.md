@@ -7,8 +7,34 @@
 ### Setting a Static IP & updating Ubuntu Linux 18.04:
 ![Zeek network](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/zeekInt.PNG)
  - The image above shows how to configure static IPs for different interfaces on Ubuntu. 
+ - You should now be able to ping google.com, as well as any other resolvable WAN address. 
  - Below we will use apt to install an update:
+
 ```
 cfloquet@zeek01:~$ sudo apt update
 Downloading and Installing Zeek
-Warning, do not use tabs in .yaml files, as this will cause errors. 
+Warning, do not use tabs in .yaml files, as this will cause errors.
+```
+
+***
+ ## Reconfigure System for Cloud-Init, Install NTP, etc. 
+ - Now that we have our static interfaces set, lets reconfigure the system for cloud-init (this will reduce the time during reboots):
+```
+dpkg-reconfigure cloud-init
+apt-get purge cloud-init
+mkdir backup
+mv /etc/cloud/ ~/backup
+mv /var/lib/cloud/ ~/backup/cloud-lib
+```
+- Before restarting to apply our changes, let's install NTP to avoid any outdated or improperly dated packages:
+```
+apt update
+apt-get install ntp
+systemctl start ntp
+ntpq -p
+date
+reboot
+```
+***
+## Installing Zeek from Website
+ - We are now able to use wget to fetch the installation file for Zeek from the (official zeek website)[https://zeek.org/get-zeek/] using OpenSUSE
