@@ -63,7 +63,19 @@ sudo apt-get -y install zeek
  - Navigate to this file and open it using the text editor of your choice (nano is easier for beginners, but I would recommend Vim.)
 ```
 cd /opt/zeek/etc
-cfloquet@zeek01:/opt/zeek/etc# nano node.cfg
+cfloquet@zeek01:/opt/zeek/etc# vi node.cfg
 ```
  - Adjust the hostnames and corresponding interfaces for the adjacent DMZ and MGMT networks. 
  - We will be creating a "Cluster Setup", which allows us to control different nodes froma single ZeekControl manager system, which you can find out more at [Zeeks Online Documentation Hub](https://docs.zeek.org/en/current/cluster-setup.html). 
+
+ - Now while we are still inside of the `/opt/zeek/etc` folder, we will need to add a couple of lines to our `networks.cfg` file. 
+`cfloquet@zeek01:/opt/zeek/etc# vi networks.cfg`
+ - Add as many lines is required to define the different networks/interfaces we will be monitoring using zeek:
+```
+X.X.X.X/YY Network-Name
+X.X.A.A/BB Network-Name
+```
+ - Lastly, it's important that we tell Zeek to look for our newly created local configurations, we can do that by editing `local.zeek` within that same `/opt/zeek/etc` folder that we should already be in. 
+ - Open the local.zeek file and add the line below to the end:
+`@load policy/tuning/json-logs`
+
