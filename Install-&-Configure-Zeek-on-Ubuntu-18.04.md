@@ -75,7 +75,8 @@ cfloquet@zeek01:/opt/zeek/etc# vi node.cfg
 X.X.X.X/YY Network-Name
 X.X.A.A/BB Network-Name
 ```
- - Lastly, it's important that we tell Zeek to look for our newly created local configurations, we can do that by editing `local.zeek` within that same `/opt/zeek/etc` folder that we should already be in. 
+ - It's also important that we tell Zeek to look for our newly created local configurations, we can do that by editing `local.zeek` within that same `/opt/zeek/etc` folder that we should already be in. 
  - Open the local.zeek file and add the line below to the end:
 `@load policy/tuning/json-logs`
-
+ - Lastly we need to change the rate in which our logs are forwarded, which can be done inside of the `zeekctl.log` file within `/opt/zeek/etc`
+ - Find the `LogRotationInterval` setting and **make the appropriate change to 86400** to allow for optimized log sending. 
