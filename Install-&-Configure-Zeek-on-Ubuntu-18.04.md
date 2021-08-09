@@ -53,3 +53,17 @@ sudo apt-get -y install zeek
 - All zeek files will be under the path: /opt/zeek
 - Configurations will be under the directory: /opt/zeek/etc
 - Log files will be under the directory: /opt/zeek/logs
+
+### Assigning Zeek Listening Interfaces:
+ - Now that we have Zeek installed, let us go ahead and configure it. 
+ - Start by opening the `node.cfg` file at `/opt/zeek/etc` and configuring your Zeek system to something similar to the screenshot below:
+
+ - ![Zeek Interfaces](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/int.PNG)
+
+ - Navigate to this file and open it using the text editor of your choice (nano is easier for beginners, but I would recommend Vim.)
+```
+cd /opt/zeek/etc
+cfloquet@zeek01:/opt/zeek/etc# nano node.cfg
+```
+ - Adjust the hostnames and corresponding interfaces for the adjacent DMZ and MGMT networks. 
+ - We will be creating a "Cluster Setup", which allows us to control different nodes froma single ZeekControl manager system, which you can find out more at [Zeeks Online Documentation Hub](https://docs.zeek.org/en/current/cluster-setup.html). 
