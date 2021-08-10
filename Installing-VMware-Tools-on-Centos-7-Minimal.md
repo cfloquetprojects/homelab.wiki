@@ -31,6 +31,7 @@
 [cfloquet@centos7 ~]$ sudo ./vmware-install.pl
 ```
  - Complete the screen prompts to install the VMware Tools. Options in square brackets are default choices and can be selected by pressing Enter.
+ - You may encounter an error about GCC installation, which you can reinstall using `yum -y install gcc` and then `which gcc` to find the installation directory. 
  - After the installation completes, you should be able to unmount the CD-ROM and reboot to take effect. 
 ```
 [cfloquet@centos7 ~]$ umount /mnt/cdrom
