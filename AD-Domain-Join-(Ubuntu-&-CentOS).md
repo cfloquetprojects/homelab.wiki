@@ -47,3 +47,10 @@
  - Lastly we run a test to make sure we were added to the domain : \
 `realm list`
  - the first line of the output should be the domain
+
+## Allowing Authenticated AD User to Escalate to Root
+- We will be using AD users to manage our Linux boxes so we should include the user in the `/etc/sudoers` allowing them to become root:
+` echo "domain_userName@yourDomain.local ALL=(ALL:ALL) ALL" >> /etc/sudoers`
+
+
+
