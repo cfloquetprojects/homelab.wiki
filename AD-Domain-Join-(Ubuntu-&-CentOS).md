@@ -26,8 +26,8 @@
 `systemctl restart systemd-resolved`\
  `systemctl restart resolvconf`\
 
-- Now we should be able to run our realm join command to actually authenticate to Windows AD:
-`realm join --user=YourAdminAccount yourdomain.local`
+- Now we should be able to run our realm join command to actually authenticate to Windows AD:  
+`sudo realm join --user=YourAdminAccount yourdomain.local`
 
 ### RVTM: 
  - We should now be able to ping other workstations/servers on our domain, as well as external addresses\
@@ -44,7 +44,7 @@
  - Now we can install needed packages : \
 `yum install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python -y`
  - Now we join the domain using the domain admin account : \
-`realm join --user=YourAdminAccount YourDomain.local`
+`sudo realm join --user=YourAdminAccount YourDomain.local`
 
 ### RVTM:
  - Lastly we run a test to make sure we were added to the domain : \
