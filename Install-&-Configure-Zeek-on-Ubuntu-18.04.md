@@ -38,8 +38,10 @@ reboot
 ***
 ## Installing Zeek from OpenSUSE
  - We are now able to use wget to fetch the installation file for Zeek from the [official zeek website](https://zeek.org/get-zeek/) using OpenSUSE. 
- - Let's start by copying the installation file directory pertaining to our chosen host OS (Ubuntu 18.04) to the `.list` file in `/etc/apt/sources.list.d`  
-`sudo sh -c "echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_18.04/ /' > /etc/apt/sources.list.d/security:zeek.list" `
+ - Let's start by copying the installation file directory pertaining to our chosen host OS (Ubuntu 18.04) to the `.list` file in `/etc/apt/sources.list.d`:  
+```
+sudo sh -c "echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_20.04/ /' > /etc/apt/sources.list.d/security:zeek.list" 
+```
  - Now we are able to issue a wget request for the Request.Key file and save it within the output file of Release.key
 `wget -nv https://download.opensuse.org/repositories/security:zeek/xUbuntu_18.04/Release.key -O Release.key`
  - Now we will be adding the downloaded key to our own GPG keyring to be able to verify Zeek's release file. 
