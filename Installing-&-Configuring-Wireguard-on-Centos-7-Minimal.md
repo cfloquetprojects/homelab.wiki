@@ -64,13 +64,13 @@ client@wgclient:/etc/wireguard# nano wg0.conf
 [Interface]
 PrivateKey = client_private_key
 Address = ip_of_client_within_target_subnet/24
-DNS = 10.8.0.1,8.8.8.8
+DNS = primary_dns_server,secondary_dns_server
 ListenPort = 4826
 MTU = 1280
 
 [Peer]
 AllowedIPs = 0.0.0.0/0,::/0
-Endpoint = _public_ip_of_target_vpn_server
+Endpoint = public_ip_of_target_vpn_server:exposed_port
 PersistentKeepalive = 25
 PresharedKey = pre_shared_key
 PublicKey = server_pubic_key
@@ -92,24 +92,94 @@ cfloquet@wireguard:~# cat /proc/sys/net/ipv4/ip_forward
 ## Creating Firewall/Tunneling Rules for Wireguard Server:
  - Now it's time to complete the final stretch, rather than appending PostUp/PostDown rules to our wg0.conf file directly, we can define these externally in bash files within a `helper` directory. 
 ```
-root@wireguard:~#
+cfloquet@wireguard:/etc/wireguard# mkdir helper/ && cd helper/
+cfloquet@wireguard:/etc/wireguard/helper# touch addRules.bash && touch remRules.bash
+cfloquet@wireguard:/etc/wireguard/helper# vi addRules.bash
+<...>
+#!/bin/bash
+#define the location of iptables
+iptables="/sbin/iptables"
+iptablesv6="/sbin/ip6tables"          
 
+# NIC connected to WAN
+WAN-INT="ens192"   
+# Wireguard Interface                
+WG-INT="wg0"     
+# Wireguard IPv4 Subnet              
+SUB-NET="10.8.0.0/24"    
+#UDP Port associated with Wireguard VPN        
+WG-PORT="51194"
+# Wireguard IPv6 sub/net                  
+SUB-NET-6="fd42:42:42:42::/112"  
+ 
+## IPv4 ##
+$iptables -t nat -I POSTROUTING 1 -s $SUB-NET -o $WAN-INT -j MASQUERADE
+$iptables -I INPUT 1 -i $WG-INT -j ACCEPT
+$iptables -I FORWARD 1 -i $WAN-INT -o $WG-INT -j ACCEPT
+$iptables -I FORWARD 1 -i $WG-INT -o $WAN-INT -j ACCEPT
+$iptables -I INPUT 1 -i $WAN-INT -p udp --dport $WG-PORT -j ACCEPT
+ 
+## IPv6 (Uncomment) ##
+## $IPT6 -t nat -I POSTROUTING 1 -s $SUB_NET_6 -o $WAN-INT -j MASQUERADE
+## $IPT6 -I INPUT 1 -i $WG_FACE -j ACCEPT
+## $IPT6 -I FORWARD 1 -i $WAN-INT -o $WG-INT -j ACCEPT
+## $IPT6 -I FORWARD 1 -i $WG-INT -o $WAN-INT -j ACCEPT
+<...>
+```
+ - In order to turn off the rules when our VPN server isn't running, let's create a PostDown script shown below:
+```
+cfloquet@wireguard:/etc/wireguard/helper# vi addRules.bash
+<...>
+#!/bin/bash
+#define the location of iptables
+iptables="/sbin/iptables"
+iptablesv6="/sbin/ip6tables"          
 
+# NIC connected to WAN
+WAN-INT="ens192"   
+# Wireguard Interface                
+WG-INT="wg0"     
+# Wireguard IPv4 Subnet              
+SUB-NET="10.8.0.0/24"    
+#UDP Port associated with Wireguard VPN        
+WG-PORT="51194"
+# Wireguard IPv6 sub/net                  
+SUB-NET-6="fd42:42:42:42::/112"  
+ 
+## IPv4 ##
+$iptables -t nat -D POSTROUTING 1 -s $SUB-NET -o $WAN-INT -j MASQUERADE
+$iptables -D INPUT 1 -i $WG-INT -j ACCEPT
+$iptables -D FORWARD 1 -i $WAN-INT -o $WG-INT -j ACCEPT
+$iptables -D FORWARD 1 -i $WG-INT -o $WAN-INT -j ACCEPT
+$iptables -D INPUT 1 -i $WAN-INT -p udp --dport $WG-PORT -j ACCEPT
+ 
+## IPv6 (Uncomment) ##
+## $IPT6 -t nat -D POSTROUTING 1 -s $SUB_NET_6 -o $WAN-INT -j MASQUERADE
+## $IPT6 -D INPUT 1 -i $WG_FACE -j ACCEPT
+## $IPT6 -D FORWARD 1 -i $WAN-INT -o $WG-INT -j ACCEPT
+## $IPT6 -D FORWARD 1 -i $WG-INT -o $WAN-INT -j ACCEPT
+<...>
+cfloquet@wireguard:/etc/wireguard/helper# chmod -v +x *.bash
+cfloquet@wireguard:/etc/wireguard/helper# systemctl restart wg-quick@wg0.service
+```
  - Now we can add our externally defined tunneling/firewall instructions to the wg0.conf file:
 ```
-root@wireguard:~# nano /etc/wireguard/wg0.conf
+root@wireguard:~# vi /etc/wireguard/wg0.conf
 <...>
 [Interface]
 PrivateKey = private_key_of_wg_server
 Address = internal_wg_server_ip (ex: 10.20.10.1/24)
 ListenPort = 51263 (must be allowed through firewalls)
 
+PostUp = /etc/wireguard/helper/addRules.bash
+PostDown = /etc/wireguard/helper/remRules.bash
+
 [Peer]
 PublicKey = public_key_of_peer
 PreSharedKey = preshared_key
 AllowedIPs = ip_of_VPN_client/32
 <...>
-root@wireguard:~#
+cfloquet@wireguard:~# systemctl restart wg-quick@wg0.service
 ```
 
 ### Client Config for Split/Full Tunnel
