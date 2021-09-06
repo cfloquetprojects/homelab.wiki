@@ -19,15 +19,15 @@
 ## Configuring Wireguard VPN Server:
  - The default installation directory is located at `/etc/wireguard`, which we will navigate into to create the public/private key pair that is needed for this wireguard server. 
 ```
-root@sec440wg:~# cd /etc/wireguard
+cfloquet@wireguard:~# cd /etc/wireguard
 # we can create our key pair for wireguard using this one liner
-root@sec440wg:/etc/wireguard# wg genkey | tee privatekey | wg pubkey > publickey
+cfloquet@wireguard:/etc/wireguard# wg genkey | tee privatekey | wg pubkey > publickey
 # this will set our private key to read only for everyone, eliminating tampering
-root@sec440wg:/etc/wireguard# chmod 400 privatekey
+cfloquet@wireguard:/etc/wireguard# chmod 400 privatekey
 ```
  - Now that we have our key pair, we can create the config file for Wireguard:
 ```
-root@sec440wg:/etc/wireguard# vi wg0.conf
+cfloquet@wireguard:/etc/wireguard# vi wg0.conf
 ...
 [Interface]
 PrivateKey = private_key_of_wg_server
@@ -39,7 +39,7 @@ PublicKey = public_key_of_peer
 PreSharedKey = preshared_key
 AllowedIPs = ip_of_VPN_client/32
 ...
-root@sec440wg:/etc/wireguard# cat wg0.conf
+cfloquet@wireguard:/etc/wireguard# cat wg0.conf
 ```
  - The only port you need to open on the firewall is the port you specified for listening. 
  - Now lets move over to our Wireguard client (Linux) to begin the client setup before returning to the server. 
@@ -47,18 +47,18 @@ root@sec440wg:/etc/wireguard# cat wg0.conf
 ### Wireguard Client Installation & Config (Ubuntu Linux):
  - Similarly to the server, lets start by updating our host packages before installing Wireguard:
 ```
-cfloquet@wgclient:~$ sudo apt -y update
-cfloquet@wgclient:~$ sudo apt -y upgrade
-cfloquet@wgclient:~$ sudo apt-get -y install wireguard
+client@wgclient:~$ sudo apt -y update
+client@wgclient:~$ sudo apt -y upgrade
+client@wgclient:~$ sudo apt-get -y install wireguard
 # We are able to verify a successful installation by running the following:
-cfloquet@wgclient:~$ sudo dpkg -l | grep wireguard
+client@wgclient:~$ sudo dpkg -l | grep wireguard
 ```
  - Next let's navigate into Wireguards installation directory and generate a key pair for authentication:
 ```
-root@wgclient:~# cd /etc/wireguard
+client@wgclient:~# cd /etc/wireguard
 # Generate public and private keys with one command using piping
-root@wgclient:/etc/wireguard# wg genkey | tee privatekey | wg pubkey > publickey
-root@wgclient:/etc/wireguard# nano wg0.conf
+client@wgclient:/etc/wireguard# wg genkey | tee privatekey | wg pubkey > publickey
+client@wgclient:/etc/wireguard# nano wg0.conf
 ...
 # client config
 [Interface]
@@ -81,15 +81,21 @@ cfloquet@wgclient:/etc/wireguard# sudo wg-quick up wg0
 ## Configure Routing, Tunneling, and NAT for WireGuard:
  - First we need to set the wireguard server to be able to route traffic. 
 ```
-root@wireguard:~# cat /proc/sys/net/ipv4/ip_forward
+cfloquet@wireguard:~# cat /proc/sys/net/ipv4/ip_forward
 0
 # If the returned result is 1, skip the next step, where we make it permanent
-root@wireguard:~# echo "net.ipv4.ip_forward = 1" > /etc/sysctl.conf
-root@wireguard:~# sysctl -w net.ipv4.ip_forward=1
-root@wireguard:~# cat /proc/sys/net/ipv4/ip_forward
+cfloquet@wireguard:~# echo "net.ipv4.ip_forward = 1" > /etc/sysctl.conf
+cfloquet@wireguard:~# sysctl -w net.ipv4.ip_forward=1
+cfloquet@wireguard:~# cat /proc/sys/net/ipv4/ip_forward
 1
 ```
- - Now we can add two lines to our existing wg0.conf file, PostUp and PostDown:
+## Creating Firewall/Tunneling Rules for Wireguard Server:
+ - Now it's time to complete the final stretch, rather than appending PostUp/PostDown rules to our wg0.conf file directly, we can define these externally in bash files within a `helper` directory. 
+```
+root@wireguard:~#
+
+
+ - Now we can add our externally defined tunneling/firewall instructions to the wg0.conf file:
 ```
 root@wireguard:~# nano /etc/wireguard/wg0.conf
 <...>
@@ -97,9 +103,6 @@ root@wireguard:~# nano /etc/wireguard/wg0.conf
 PrivateKey = private_key_of_wg_server
 Address = internal_wg_server_ip (ex: 10.20.10.1/24)
 ListenPort = 51263 (must be allowed through firewalls)
-
-PostUp = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o <name_of_interface> -j MASQUERADE; iptables -A INPUT -s <vpn_network/CIDR> -p udp -m udp --dport 53 -m conntrack --ctstate NEW -j ACCEPT
-PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o <name_of_interface> -j MASQUERADE; iptables -D INPUT -s <vpn_network/CIDR> -p udp -m udp --dport 53 -m conntrack --ctstate NEW -j ACCEPT
 
 [Peer]
 PublicKey = public_key_of_peer
