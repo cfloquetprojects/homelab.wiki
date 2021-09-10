@@ -11,7 +11,11 @@
 
 ## Security & Monitoring Docs:
 ### Splunk Enterprise: 
+
+
 [ZeroTier VPN Basics]()
+
+[Securing SSH with MFA via Google Authenticator on Linux](https://github.com/cfloquetprojects/homelab/wiki/Securing-SSH-with-MFA-via-Google-Authenticator)
 
 
 ## Automation & Scripting Docs:
