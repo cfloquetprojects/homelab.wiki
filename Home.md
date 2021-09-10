@@ -13,7 +13,7 @@
 ### Splunk Enterprise: 
 
 
-[ZeroTier VPN Basics]()
+[ZeroTier VPN Basics](https://github.com/cfloquetprojects/homelab/wiki/ZeroTier-Initial-Config-&-Network-Creation)
 
 [Securing SSH with MFA via Google Authenticator on Linux](https://github.com/cfloquetprojects/homelab/wiki/Securing-SSH-with-MFA-via-Google-Authenticator)
 
