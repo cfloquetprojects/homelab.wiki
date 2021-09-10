@@ -1,4 +1,4 @@
-### Routing & Infrastructure Docs:
+### Routing & Infrastructure:
 **Ubiquiti EdgeMax:**
  > [EdgeRouter Initial Setup & Config](https://github.com/cfloquetprojects/homelab/wiki/Ubiquiti-EdgeRouter-X:-Initial-Setup-&-Config)
  > [EdgeRouter Bash Scripting](https://github.com/cfloquetprojects/homelab/wiki/EdgeRouter-Bash-Scripting)
@@ -10,8 +10,9 @@
 > [Installing GNS3 on ESXi 6.7](https://github.com/cfloquetprojects/homelab/wiki/Installing-GNS3-with-Web-Interface)
 
 
-### Security & Monitoring Docs:
-**Splunk Enterprise: **
+### Security & Monitoring:
+**Splunk Enterprise:**
+
 **Zeek Network Security Monitor:**
 > [Install and Configure Zeek on Ubuntu 18.04](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Zeek-on-Ubuntu-18.04)
 
@@ -21,7 +22,7 @@
 > [Securing SSH with MFA via Google Authenticator on Linux](https://github.com/cfloquetprojects/homelab/wiki/Securing-SSH-with-MFA-via-Google-Authenticator)
 
 
-### Automation & Scripting Docs:
+### Automation & Scripting:
 **Automation with Ansible:**
 
 **Other:**
