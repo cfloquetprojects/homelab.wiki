@@ -1,6 +1,6 @@
 ### Routing & Infrastructure:
 **Ubiquiti EdgeMax:**
- > [EdgeRouter Initial Setup & Config](https://github.com/cfloquetprojects/homelab/wiki/Ubiquiti-EdgeRouter-X:-Initial-Setup-&-Config)
+ > [EdgeRouter Initial Setup & Config](https://github.com/cfloquetprojects/homelab/wiki/Ubiquiti-EdgeRouter-X:-Initial-Setup-&-Config)  
  > [EdgeRouter Bash Scripting](https://github.com/cfloquetprojects/homelab/wiki/EdgeRouter-Bash-Scripting)
 
 **ESXi & vCenter:**
