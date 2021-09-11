@@ -9,7 +9,10 @@
 **ESXi & vCenter:**
 
 **Other:**
+> [WireGuard VPN on Centos Minimal](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Wireguard-on-Centos-7-Minimal)
+
 > [Installing VMWare Tools on Centos 7 Minimal Host](https://github.com/cfloquetprojects/homelab/wiki/Installing-VMware-Tools-on-Centos-7-Minimal)  
+
 > [Installing GNS3 on ESXi 6.7](https://github.com/cfloquetprojects/homelab/wiki/Installing-GNS3-with-Web-Interface)
 
 
