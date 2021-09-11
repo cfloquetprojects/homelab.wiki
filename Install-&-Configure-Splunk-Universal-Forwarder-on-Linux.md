@@ -17,6 +17,7 @@ apt-get -y upgrade
 apt-get -y install wget net-tools
 ```
  > Let's switch to root for the initial wget operation to fetch Splunks Universal Forwarder:
+
 **Fedora:**
 ```
 sudo -i
@@ -31,14 +32,13 @@ cd /root
 wget -O splunkforwarder-8.2.2-87344edfcdb4-linux-2.6-amd64.deb 'https://d7wz6hmoaavd0.cloudfront.net/products/universalforwarder/releases/8.2.2/linux/splunkforwarder-8.2.2-87344edfcdb4-linux-2.6-amd64.deb'
 ```
 
-
  > Now (based on your specific Linux distro) install the Splunk Universal Forwarder using the commands below:
 
 **Fedora:**  
-`yum install -y splunkforwarder*.rpm`
+`yum install -y splunkforwarder*`
 
 **Debian:**  
-`dpkg –install splunkforwarder*.deb`
+`dpkg –install splunkforwarder*`
 
  > Next let's add a `splunk` user to manage/configure Splunk's universal forwarder RPM (updated for v8.2.2 as of 9/9/21)
 
