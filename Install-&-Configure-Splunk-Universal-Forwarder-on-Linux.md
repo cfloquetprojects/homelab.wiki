@@ -14,15 +14,58 @@ yum -y install wget net-tools rpm
 ```
 apt-get -y update
 apt-get -y upgrade
-apt-get -y install wget net-tools rpm
+apt-get -y install wget net-tools
 ```
- > Next let's become root to download Splunk's universal forwarder RPM (updated for v8.2.2 as of 9/9/21)
+ > Let's switch to root for the initial wget operation to fetch Splunks Universal Forwarder:
+**Fedora:**
 ```
 sudo -i
 cd /root
-wget -O splunkforwarder-8.2.2-87344edfcdb4-linux-2.6-x86_64.rpm 'https://d7wz6hmoaavd0.cloudfront.net/products/universalforwarder/releases/8.2.2/linux/splunkforwarder-8.2.2-87344edfcdb4-linux-2.6-x86_64.rpm' 
+wget -O splunkforwarder-8.2.2-87344edfcdb4-linux-2.6-x86_64.rpm 'https://d7wz6hmoaavd0.cloudfront.net/products/universalforwarder/releases/8.2.2/linux/splunkforwarder-8.2.2-87344edfcdb4-linux-2.6-x86_64.rpm'
 ```
+
+**Debian:**
+```
+sudo -i
+cd /root
+wget -O splunkforwarder-8.2.2-87344edfcdb4-linux-2.6-amd64.deb 'https://d7wz6hmoaavd0.cloudfront.net/products/universalforwarder/releases/8.2.2/linux/splunkforwarder-8.2.2-87344edfcdb4-linux-2.6-amd64.deb'
+```
+
+
+ > Now (based on your specific Linux distro) install the Splunk Universal Forwarder using the commands below:
+
+**Fedora:**  
+`yum install -y splunkforwarder*.rpm`
+
+**Debian:**  
+`dpkg –install splunkforwarder*.deb`
+
+ > Next let's add a `splunk` user to manage/configure Splunk's universal forwarder RPM (updated for v8.2.2 as of 9/9/21)
+
+**Fedora/Debian:** 
+```
+sudo useradd splunk
+sudo groupadd splunk ## the group may be created already
+sudo chown splunk:splunk /opt/splunkforwarder/
+sudo -H -u splunk /opt/splunkforwarder/bin/splunk start
+```
+ > Now let's configure the Universal Forwarder to run on boot:
+
+`sudo /opt/splunkforwarder/bin/splunk enable boot-start -user splunk`
+
+ > We need to make sure the `splunk` user has access to the logs it will be ingesting:
+
+`sudo -R chgrp splunk /var/log/`
+
+> Reboot your pi and confirm splunk is running using the right id (splunk):
+
+```
+sudo reboot -r now
+ps -ef | grep splunk
+
  > Now lets install the Universal Forwarder from the downloaded file using the `rpm` command:
+
+
 ```
 rpm –ihv splunkforwarder*.rpm
 yum -y localinstall splunkforwarder*.rpm
