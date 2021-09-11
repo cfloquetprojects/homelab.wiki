@@ -47,8 +47,19 @@ wget -O splunkforwarder-8.2.2-87344edfcdb4-linux-2.6-amd64.deb 'https://d7wz6hmo
 sudo useradd splunk
 sudo groupadd splunk ## the group may be created already
 sudo chown splunk:splunk /opt/splunkforwarder/
-sudo -H -u splunk /opt/splunkforwarder/bin/splunk start
 ```
+ > Now we are able to run the Splunk install, which involves accepting terms, and setting admin credentials:
+
+```
+$ sudo -H -u splunk /opt/splunkforwarder/bin/splunk start
+<...>
+Do you agree with this license? [y/n]: y
+Please enter an administrator username: forwarder
+Password must contain at least:
+   * 8 total printable ASCII character(s).
+Please enter a new password: **************
+```
+
  > Now let's configure the Universal Forwarder to run on boot:
 
 `sudo /opt/splunkforwarder/bin/splunk enable boot-start -user splunk`
