@@ -21,14 +21,14 @@
 [cfloquet@centos7 ~]$ mkdir /mnt/cdrom
 [cfloquet@centos7 ~]$ mount /dev/cdrom /mnt/cdrom
 [cfloquet@centos7 ~]$ cp /mnt/cdrom/VMwareTools-*.tar.gz /tmp/
-[cfloquet@centos7 ~]$ ls /mnt/cdrom
+[cfloquet@centos7 ~]$ ls /tmp
 ```
  - Now that we have the files copied to a temporary folder we can extract them, shown below:
 ```
 [cfloquet@centos7 ~]$ cd /tmp
 [cfloquet@centos7 ~]$ tar -zxvf VMwareTools-version.tar.gz
 [cfloquet@centos7 ~]$ cd vmware-tools-distrib
-[cfloquet@centos7 ~]$ sudo ./vmware-install.pl
+[cfloquet@centos7 ~]$ sudo ./vmware-install.pl -d default
 ```
  - Complete the screen prompts to install the VMware Tools. Options in square brackets are default choices and can be selected by pressing Enter.
  - You may encounter an error about GCC installation, which you can reinstall using `yum -y install gcc` and then `which gcc` to find the installation directory. 
