@@ -68,11 +68,11 @@ Please enter a new password: **************
 
 `sudo chgrp -R splunk /var/log/`
 
-> Reboot your pi and confirm splunk is running using the right id (splunk):
+> Reboot your pi using `sudo reboot` and confirm splunk is running using the right id (splunk):
 
 ```
-sudo reboot -r now
 ps -ef | grep splunk
+```
 
  > Now lets install the Universal Forwarder from the downloaded file using the `rpm` command:
 
