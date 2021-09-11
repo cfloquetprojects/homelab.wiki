@@ -74,13 +74,6 @@ Please enter a new password: **************
 ps -ef | grep splunk
 ```
 
- > Now lets install the Universal Forwarder from the downloaded file using the `rpm` command:
-
-
-```
-rpm –ihv splunkforwarder*.rpm
-yum -y localinstall splunkforwarder*.rpm
-```
  > We also need to add Splunk to our $PATH variable, which we can do within ~./bashrc:
 ```
 $ vi ~/.bashrc export 
