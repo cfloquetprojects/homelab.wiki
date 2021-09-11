@@ -10,6 +10,8 @@
 > [Installing GNS3 on ESXi 6.7](https://github.com/cfloquetprojects/homelab/wiki/Installing-GNS3-with-Web-Interface)
 
 **Other:**
+> [Joining CentOS 7 Host to Windows AD Domain](https://github.com/cfloquetprojects/homelab/wiki/Adding-CentOS-7-to-Existing-AD-Domain)
+
 > [WireGuard VPN on CentOS 7 Minimal](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Wireguard-on-Centos-7-Minimal)
 
 > [Installing VMWare Tools on Centos 7 Minimal Host](https://github.com/cfloquetprojects/homelab/wiki/Installing-VMware-Tools-on-Centos-7-Minimal)  
