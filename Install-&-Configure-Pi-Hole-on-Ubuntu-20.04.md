@@ -13,13 +13,14 @@ sudo apt-get -y update && sudo apt-get -y upgrade
 
  > This installation process will walk you through the different choices associated with setting up Pi-Hole, namely which upstream DNS provider you would like to use (I chose Cloudflare, or 1.1.1.1):
 
- > You will be asked to enable the web interface, this is reccomended by Pi-Hole developers not not entirely necessary because it opens up a larger attack surface, and we will be feeding our DNS logs to Splunk for analysis later in this guide. 
+ > You will be asked to enable the web interface, this is recommended by Pi-Hole developers not not entirely necessary because it opens up a larger attack surface, and we will be feeding our DNS logs to Splunk for analysis later in this guide. 
 
 ### Sending Pi-Hole Logs to Splunk via Universal Forwarder:
  > Install and do the initial basic config for the Splunk Universal Forwarder using [this guide](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux):
 
 > Once you have Splunks Universal Forwarder installed and configured, let's add a `splunk` user:
 
+**Fedora/Debian:**
 ```
 sudo useradd splunk
 sudo groupadd splunk ## the group may be created already
