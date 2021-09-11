@@ -45,7 +45,7 @@ splunk start —accept-license
 `splunk add forward-server <splunk-indexer-hostname>:9997 -auth admin:changeme`
  > Now lets configure the folders we want to monitor/forward using `inputs.conf`  
 
-`$ vi $SPLUNK_HOME/etc/system/local/inputs.conf
+`$ vi $SPLUNK_HOME/etc/system/local/inputs.conf  
 [monitor:///var/log] ## example folder entry
 `
  > This just forwards all logs under the directory /var/log to the configured Splunk indexer
