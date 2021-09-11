@@ -40,6 +40,32 @@ sudo -H -u splunk /opt/splunkforwarder/bin/splunk start
 sudo reboot -r now
 ps -ef | grep splunk
 ```
+> Splunk now runs under the `splunk` user, so let's change to that id and change to the Splunk install directory
 
-> cd /opt/splunkforwarder/bin
+```
+sudo su – splunk
+cd /opt/splunkforwarder/bin
+```
+> Let's change the admin password of the forwarder to something complex and unique (default: is changeme):
+`./splunk edit user admin -password <new password> -role admin -auth admin:changeme`
+ 
+> If you haven't already configured your local Splunk log ingesting server, do that now with the following:
+
+`./splunk add forward-server <host>:<port> -auth admin:<password>`
+
+> Now let's set what to monitor and forward: 
+
+`./splunk add monitor /var/log/`
+
+> Lastly an optional solution to storage problems we could see down the road is simply a log rotation scheme:
+
+> Edit /etc/logrotate.conf and add the following (this will rotate when the size hits 5G, the new log file it creates will be owned by `splunk/splunk` with 740 permissions, and we’ll keep up to 20 files)
+
+```
+/var/log/udp514.log {
+    size 1g 
+    create 740 splunk splunk
+    rotate 10
+}
+```
 
