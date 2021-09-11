@@ -48,7 +48,7 @@ sudo useradd splunk
 sudo groupadd splunk ## the group may be created already
 sudo chown splunk:splunk /opt/splunkforwarder/
 ```
- > Now we are able to run the Splunk install, which involves accepting terms, and setting admin credentials:
+ > Now we are able to run the Splunk install, which involves accepting terms, and setting admin credentials (hint: use the space-bar to quickly scroll through terms & conditions):
 
 ```
 $ sudo -H -u splunk /opt/splunkforwarder/bin/splunk start
@@ -66,7 +66,7 @@ Please enter a new password: **************
 
  > We need to make sure the `splunk` user has access to the logs it will be ingesting:
 
-`sudo -R chgrp splunk /var/log/`
+`sudo chgrp -R splunk /var/log/`
 
 > Reboot your pi and confirm splunk is running using the right id (splunk):
 
