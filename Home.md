@@ -13,7 +13,7 @@
 
 ### Security & Monitoring:
 **Splunk Enterprise:**
-> [Install Splunk Universal Forwarder on CentOS 7 Minimal](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux)
+> [Install Splunk Universal Forwarder on Linux](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux)
 
 **Zeek Network Security Monitor:**
 > [Install and Configure Zeek on Ubuntu 18.04](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Zeek-on-Ubuntu-18.04)
