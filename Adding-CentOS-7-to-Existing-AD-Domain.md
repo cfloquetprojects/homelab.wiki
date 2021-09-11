@@ -1,5 +1,5 @@
 ## Prerequisites:
- - CentOS host is networked and updated. 
+ - CentOS 7 host is properly networked and updated. 
 
 ## Install Requisite Packages:
  - We can install all of the important/needed packages with one line shown below:
