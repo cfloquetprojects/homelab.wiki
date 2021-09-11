@@ -23,6 +23,8 @@
 
 > [Securing SSH with MFA via Google Authenticator on Linux](https://github.com/cfloquetprojects/homelab/wiki/Securing-SSH-with-MFA-via-Google-Authenticator)
 
+> [Install & Configure Pi-Hole on Ubuntu 20.04 Core](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Pi-Hole-on-Ubuntu-20.04)
+
 
 ### Automation & Scripting:
 **Automation with Ansible:**
