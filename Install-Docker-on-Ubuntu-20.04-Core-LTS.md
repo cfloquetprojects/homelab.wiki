@@ -18,6 +18,10 @@ echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] 
   $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
 
+> Lets update once again with the new repos added:
+
+`sudo apt -y update`
+
 > Install the latest version of Docker Engine and containerd:
 
 `sudo apt-get -y install docker-ce docker-ce-cli containerd.io`
@@ -30,7 +34,7 @@ echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] 
 
 `sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"`
 
-> Lets update once again with the new repos added:
+> Lets update once more time with the new repo added:
 
 `sudo apt -y update`
 
