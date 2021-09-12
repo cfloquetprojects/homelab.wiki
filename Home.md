@@ -42,3 +42,4 @@
 **Automation with Ansible:**
 
 **Other:**
+ > [AutoStart.bash Kickoff Script (Link to Code)](https://github.com/cfloquetprojects/homelab/blob/main/AutoStart.bash)
