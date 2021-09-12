@@ -23,6 +23,8 @@
 **Splunk Enterprise:**
 > [Install Splunk Universal Forwarder on Linux](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux)
 
+> [Install Splunk Docker Container on Ubuntu 20.04 Core](https://github.com/cfloquetprojects/homelab/wiki/Splunk-Docker-Container-on-Ubuntu-20.04)
+
 **Zeek Network Security Monitor:**
 > [Install and Configure Zeek on Ubuntu 18.04](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Zeek-on-Ubuntu-18.04)
 
