@@ -18,6 +18,7 @@ echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] 
   $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
 
+
 > Lets update once again with the new repos added:
 
 `sudo apt -y update`
@@ -25,14 +26,6 @@ echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] 
 > Install the latest version of Docker Engine and containerd:
 
 `sudo apt-get -y install docker-ce docker-ce-cli containerd.io`
-
-> We also need to alter the existing permissions to allow us to run Docker compose:
-
-`sudo chmod +x /usr/local/bin/docker-compose`
-
-> Add the Docker repository to APT sources:
-
-`sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"`
 
 > Lets update once more time with the new repo added:
 
