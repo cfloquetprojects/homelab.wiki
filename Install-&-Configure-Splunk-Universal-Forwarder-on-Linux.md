@@ -96,10 +96,10 @@ cd /opt/splunkforwarder/bin
 
  > We have the option of using the built in command, or manually defining it using `vim`, both are shown below:
 
-**Splunk Built-In Command:**
+**Splunk Built-In Command:**  
 `./splunk add monitor /path/to/your/logs`
 
-**Manually Configure using Vim:**
+**Manually Configure using Vim:**  
 ```
 $ vi $SPLUNK_HOME/etc/system/local/inputs.conf
 [monitor:///var/log] ## example folder entry
