@@ -5,9 +5,7 @@
 
 > Let's update the apt package index and install packages to allow apt to use a repository over HTTPS:
 ```
-sudo apt-get -y install \
-    apt-transport-https \
-    ca-certificates \
+sudo apt-get -y install apt-transport-https ca-certificates 
 ```
 
 > Now we need to install a few prerequisite packages, which let apt use packages over HTTPS:
