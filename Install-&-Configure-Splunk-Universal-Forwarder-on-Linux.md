@@ -94,12 +94,32 @@ cd /opt/splunkforwarder/bin
 ```
  > Now lets configure the folders we want to monitor/forward using `inputs.conf`  
 
+ > We have the option of using the built in command, or manually defining it using `vim`, both are shown below:
+
+**Splunk Built-In Command:**
+`./splunk add monitor /path/to/your/logs`
+
+**Manually Configure using Vim:**
 ```
 $ vi $SPLUNK_HOME/etc/system/local/inputs.conf
 [monitor:///var/log] ## example folder entry
 ```
-
  > This just forwards all logs under the directory /var/log to the configured Splunk indexer
+
+> Lastly an optional solution to storage problems we could see down the road is simply a log rotation scheme:
+
+> Edit /etc/logrotate.conf and add the following (this will rotate when the size hits 5G, the new log file it creates will be owned by `splunk/splunk` with 740 permissions, and we’ll keep up to 20 files)
+
+```
+$ chmod 740 /etc/logrotate.conf
+$ sudo vim /etc/logrotate.conf
+/var/log/udp514.log {
+    size 1g 
+    create 740 splunk splunk
+    rotate 10
+}
+```
+
  > Now let's restart our Universal Forwarder:  
 
 `splunk restart`
