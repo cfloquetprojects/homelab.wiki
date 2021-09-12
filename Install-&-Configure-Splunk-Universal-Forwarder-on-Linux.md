@@ -51,7 +51,7 @@ sudo chown splunk:splunk /opt/splunkforwarder/
  > Now we are able to run the Splunk install, which involves accepting terms, and setting admin credentials (hint: use the space-bar to quickly scroll through terms & conditions):
 
 ```
-$ sudo -H -u splunk /opt/splunkforwarder/bin/splunk start
+$ sudo -H -u splunk /opt/splunkforwarder/bin/splunk start --accept-license
 <...>
 Do you agree with this license? [y/n]: y
 Please enter an administrator username: forwarder
@@ -81,15 +81,17 @@ SPLUNK_HOME="/opt/splunkforwarder"
 export PATH=$PATH:$SPLUNK_HOME/bin 
 $ exec bash
 ```
- > Now we should be able to enable the Splunk forwarder on boot, and start the forwarder:
-```
-splunk enable boot-start 
-splunk start —accept-license
-```
 ### Configuring Splunk Universal Forwarder:
  > Start the configuration by adding your local Splunk log indexer as the forward server:  
 
-`splunk add forward-server <splunk-indexer-hostname>:9997 -auth admin:changeme`
+> Be sure to use the credentials you defined earlier during the installation process, as the admin:changeme are defaults:
+
+```
+sudo su splunk
+cd /opt/splunkforwarder/bin
+./splunk ftr
+./splunk add forward-server <splunk-indexer-hostname>:9997 -auth admin:changeme`
+```
  > Now lets configure the folders we want to monitor/forward using `inputs.conf`  
 
 ```
