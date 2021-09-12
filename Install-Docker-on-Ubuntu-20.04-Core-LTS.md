@@ -28,15 +28,8 @@ echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] 
 
 > Install the latest version of Docker Engine and containerd:
 
-`sudo apt-get -y install docker-ce docker-ce-cli containerd.io`
-
-> Now we can finally begin the actual docker installation:
-
-```
-sudo apt install -y docker-ce
-sudo apt install -y docker-compose
-```
+`sudo apt-get -y install docker-ce docker-ce-cli containerd.io docker-compose`
 
 > Display the status of the docker service using this nifty one-liner:
 
-`systemctl is-active sshd >/dev/null 2>&1 && echo "YES" || echo "NO"`
+`systemctl is-active sshd >/dev/null 2>&1 && echo "SUCCESSFUL" || echo "FAILED"`
