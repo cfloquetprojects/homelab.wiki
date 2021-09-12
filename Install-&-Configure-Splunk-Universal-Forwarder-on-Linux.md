@@ -102,7 +102,14 @@ cd /opt/splunkforwarder/bin
 **Manually Configure using Vim:**  
 ```
 $ vi $SPLUNK_HOME/etc/system/local/inputs.conf
-[monitor:///var/log] ## example folder entry
+## example folder entry
+[monitor:///var/log] 
+## We can optionally specify an index, and sourcetype for Pi-Hole appliances. 
+[monitor:///var/log/pihole.log] 
+index = pihole-dns
+disabled = 0
+sourcetype = pihole:ftl
+
 ```
  > This just forwards all logs under the directory /var/log to the configured Splunk indexer
 
