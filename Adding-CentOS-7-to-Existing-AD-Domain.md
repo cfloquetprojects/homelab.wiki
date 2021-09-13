@@ -15,8 +15,8 @@ EOF
 
 **Debian:**
 ```
-$ sudo systemctl disable systemd-resolved
 $ sudo systemctl stop systemd-resolved
+$ sudo systemctl disable systemd-resolved
 ```
 
  > Next make sure our host has all the required updates before moving forward:
