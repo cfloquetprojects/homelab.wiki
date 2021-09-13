@@ -2,17 +2,20 @@
  - CentOS 7 host is properly networked and updated. 
 
 ## Install Requisite Packages:
- - We can install all of the important/needed packages with one line shown below:
+ > We can install all of the important/needed packages with one line shown below:  
+
 `yum -y install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python`
- - Prior to the next line, we need to make sure that /etc/resolve.conf reflects your ADDNS server/domain:
+ > Prior to the next line, we need to make sure that /etc/resolve.conf reflects your ADDNS server/domain:
+
 ```
 [root@centos7 ~]# cat /etc/resolv.conf
 search example.com
 nameserver 192.168.1.2
 ```
- - Now we can go about joining our previously created domain using realm:
+ > Now we can go about joining our previously created domain using realm:
+
 ```
 [root@centos7 ~]# realm join --user=administrator example.com
 Password for administrator:
 ```
- - Finally, we can use `realm list` to show details about the joined domain. 
+ > Finally, we can use `realm list` to show details about the joined domain. 
