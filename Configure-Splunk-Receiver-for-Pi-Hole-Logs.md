@@ -47,23 +47,25 @@ log-queries=extra
 
 ![6](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/6.png)
 
->
+> Click on New Index in the upper right-hand corner
 
 ![7](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/7.png)
 
->
+> Provide an index name of “pihole-dns”.  The other default settings should be okay for this setup. Click Save
 
 ![8](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/8.png)
 
->
+> Now navigate to Settings, and under `Data` select `Forwarding and receiving`:
 
 ![9](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/9.png)
 
->
+> Under Receive Data, select Configure Receiving
 
 ![10](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/10.png)
 
->
+> Click on New Receiving Port in the upper right-hand corner
+
+> Specify which port to listen on.  In this instance TCP 9997 will be used. 
 
 ![11](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/11.png)
 
