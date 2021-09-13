@@ -30,13 +30,15 @@
 **Zeek Network Security Monitor:**
 > [Install and Configure Zeek on Ubuntu 18.04](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Zeek-on-Ubuntu-18.04)
 
+**DNS Ad-Blocking with Pi-Hole:**
+> [Install & Configure Pi-Hole on Ubuntu 20.04 Core](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Pi-Hole-on-Ubuntu-20.04)
+
+> [Integrating Pi-Hole DNS with ADDS](https://github.com/cfloquetprojects/homelab/wiki/Integrating-Pi-Hole-DNS-with-ADDS)
+
 **Other:**
 > [ZeroTier VPN Basics](https://github.com/cfloquetprojects/homelab/wiki/ZeroTier-Initial-Config-&-Network-Creation)
 
 > [Securing SSH with MFA via Google Authenticator on Linux](https://github.com/cfloquetprojects/homelab/wiki/Securing-SSH-with-MFA-via-Google-Authenticator)
-
-> [Install & Configure Pi-Hole on Ubuntu 20.04 Core](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Pi-Hole-on-Ubuntu-20.04)
-
 
 ### Automation & Scripting:
 **Automation with Ansible:**
