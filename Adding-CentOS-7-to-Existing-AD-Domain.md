@@ -8,11 +8,11 @@
  > Prior to the next line, we need to make sure that /etc/resolve.conf reflects your ADDNS server/domain:
 
 ```
-[root@centos7 ~]# cat /etc/resolv.conf
+[cfloquet@centos7 ~]# sudo cat /etc/resolv.conf
 search example.com
 nameserver 192.168.1.2
 ```
- > Now we can go about joining our previously created domain using realm:
+ > Now we can go about joining our previously created domain using realm by elevating to root:
 
 ```
 [root@centos7 ~]# realm join --user=administrator example.com
