@@ -15,6 +15,7 @@ nameserver 192.168.1.2
  > Now we can go about joining our previously created domain using realm by elevating to root:
 
 ```
+[cfloquet@centos7 ~]# sudo -i
 [root@centos7 ~]# realm join --user=administrator example.com
 Password for administrator:
 ```
