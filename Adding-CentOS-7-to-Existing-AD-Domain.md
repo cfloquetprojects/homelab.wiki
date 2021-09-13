@@ -14,11 +14,10 @@
 search example.com
 nameserver 192.168.1.2
 ```
- > Now we can go about joining our previously created domain using realm by elevating to root:
+ > Now we can go about joining our previously created domain using realm by using the following:
 
 ```
-[cfloquet@centos7 ~]# sudo -i
-[root@centos7 ~]# realm join --user=administrator example.com
+[cfloquet@centos7 ~]# sudo realm join --user=administrator example.com
 Password for administrator:
 ```
  > Finally, we can use `realm list` to show details about the joined domain. 
