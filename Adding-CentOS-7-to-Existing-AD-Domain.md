@@ -5,7 +5,7 @@
  > We can install all of the important/needed packages with one line shown below:  
 
 ```
-[cfloquet@centos7 ~]# sudo yum -y install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python`
+[$ sudo yum -y install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python`
 ```
  > Prior to the next line, we need to make sure that /etc/resolve.conf reflects your ADDNS server/domain:
 
