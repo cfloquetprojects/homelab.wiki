@@ -12,7 +12,7 @@
 **Other:**
 > [Install Docker on Ubuntu 20.04 Core LTS](https://github.com/cfloquetprojects/homelab/wiki/Install-Docker-on-Ubuntu-20.04-Core-LTS)
 
-> [Joining CentOS 7 Host to Windows AD Domain](https://github.com/cfloquetprojects/homelab/wiki/Adding-CentOS-7-to-Existing-AD-Domain)
+> [Joining Linux Host to Existing AD Domain](https://github.com/cfloquetprojects/homelab/wiki/Adding-CentOS-7-to-Existing-AD-Domain)
 
 > [WireGuard VPN on CentOS 7 Minimal](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Wireguard-on-Centos-7-Minimal)
 
