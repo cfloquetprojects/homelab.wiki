@@ -18,9 +18,6 @@
 
 > [Installing VMWare Tools on Centos 7 Minimal Host](https://github.com/cfloquetprojects/homelab/wiki/Installing-VMware-Tools-on-Centos-7-Minimal)  
 
-
-
-
 ### Security & Monitoring:
 **Splunk Enterprise:**
 > [Install Splunk Universal Forwarder on Linux](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux)
@@ -34,6 +31,8 @@
 > [Install & Configure Pi-Hole on Ubuntu 20.04 Core](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Pi-Hole-on-Ubuntu-20.04)
 
 > [Integrating Pi-Hole DNS with ADDS](https://github.com/cfloquetprojects/homelab/wiki/Integrating-Pi-Hole-DNS-with-ADDS)
+
+> [Configuring Splunk Receiver for Pi-Hole Logs](https://github.com/cfloquetprojects/homelab/wiki/Configure-Splunk-Receiver-for-Pi-Hole-Logs)
 
 **Other:**
 > [ZeroTier VPN Basics](https://github.com/cfloquetprojects/homelab/wiki/ZeroTier-Initial-Config-&-Network-Creation)
