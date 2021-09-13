@@ -2,7 +2,25 @@
  - Linux host (preferably Centos 7/Ubuntu 20.04) is properly networked and updated. 
 
 ## Install Requisite Packages:
- > Let's first make sure our host has all the required updates before moving forward:
+> First thing is we need to do some basic setup for our Debian (Ubuntu) systems, namely adding additional repositories to our `sources.list` file:
+
+**Debian:**
+```
+$ sudo tee -a /etc/apt/sources.list <<EOF
+deb http://us.archive.ubuntu.com/ubuntu/ bionic universe
+deb http://us.archive.ubuntu.com/ubuntu/ bionic-updates universe
+EOF
+```
+> Additionally, Ubuntu comes with the built-in systemd-resolve service that we will need to disable manually so we are able to directly access the local DNS server:
+
+**Debian:**
+```
+$ sudo systemctl disable systemd-resolved
+$ sudo systemctl stop systemd-resolved
+```
+
+ > Next make sure our host has all the required updates before moving forward:
+
 **Fedora:**
 ```
 $ sudo yum -y update
@@ -16,24 +34,41 @@ $ apt -y upgrade
 ```
 
  > We can install all of the important/needed packages with one line shown below:  
+
 **Fedora:**
 ```
 $ sudo yum -y install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python
 ```
+
+**Debian:**
+```
+$ sudo apt -y install realmd libnss-sss libpam-sss sssd sssd-tools adcli samba-common-bin oddjob oddjob-mkhomedir packagekit
+```
+
  > Prior to the next line, we need to make sure that /etc/resolve.conf reflects your ADDNS server/domain:
 
+**Fedora/Debian:**
 ```
-[cfloquet@centos7 ~]# sudo cat /etc/resolv.conf
+[cfloquet@linux ~]# sudo cat /etc/resolv.conf
 search example.com
-nameserver 192.168.1.2
+nameserver <ipv4.address.of.nameeserver>
 ```
+
  > Now we can go about joining our previously created domain using realm by using the following:
 
+**Fedora:**
 ```
 [cfloquet@centos7 ~]# sudo realm join --user=administrator example.com
 Password for administrator:
 ```
- > Finally, we can use `realm list` to show details about the joined domain. 
+
+**Debian:**
+```
+$ sudo realm join -U Administrator example.com
+Password for Administrator:
+```
+
+ > Finally, we can use `realm list` on either distro to show details about the joined domain. 
 
 **Adding Domain Admin to Local Administrators:**
  > If you are looking to manage your Linux host via a domain admin account, add your account to `sudoers`:
