@@ -21,3 +21,12 @@ nameserver 192.168.1.2
 Password for administrator:
 ```
  > Finally, we can use `realm list` to show details about the joined domain. 
+
+**Adding Domain Admin to Local Administrators:**
+ > If you are looking to manage your Linux host via a domain admin account, add your account to `sudoers`:
+
+`$ sudo echo "administrator@domain.local ALL=(ALL) ALL" > /etc/sudoers`
+
+> If you have removed root's ability to login (even locally) by removing the password, consider adding a named local admin account to this file as well. 
+
+`$ sudo echo "localAdmin ALL=(ALL) ALL" > /etc/sudoers`
