@@ -1,11 +1,24 @@
 ## Prerequisites:
- - CentOS 7 host is properly networked and updated. 
+ - Linux host (preferably Centos 7/Ubuntu 20.04) is properly networked and updated. 
 
 ## Install Requisite Packages:
- > We can install all of the important/needed packages with one line shown below:  
-
+ > Let's first make sure our host has all the required updates before moving forward:
+**Fedora:**
 ```
-[$ sudo yum -y install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python`
+$ sudo yum -y update
+$ sudo yum -y upgrade
+```
+
+**Debian:**
+```
+$ apt -y update
+$ apt -y upgrade
+```
+
+ > We can install all of the important/needed packages with one line shown below:  
+**Fedora:**
+```
+$ sudo yum -y install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python
 ```
  > Prior to the next line, we need to make sure that /etc/resolve.conf reflects your ADDNS server/domain:
 
