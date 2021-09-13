@@ -16,4 +16,58 @@ log-queries=extra
 `pihole restartdns`
 
 ### Creating Splunk Pi-Hole Receiver:
-> 
+> Now login to your Splunk Web Admin Interface, and click the gearbox next to Apps OR use the App Drop down and select Manage Apps:
+
+![1](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/1.png)
+> Now choose 'Browse for more apps' (shown below) to install more specialized packages for Pi-Hole:
+
+![2](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/2.png)
+
+> Let's start by searching for and installing the Splunk Common Information Model (CIM):
+
+![3](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/3.png)
+
+> **Note:** You may need to authenticate using your `splunk.com` credentials for this, rather than local admin for the Splunk Appliance. 
+
+> After it has finished installing simply click done, as we have more software to install. 
+
+> Next let's grab the 'Force Directed App for Splunk'
+
+![4](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/4.png)
+
+> Install both the “Pi-hole Add-on for Splunk” and “Pi-hole DNS App for Splunk” provided by author Zachary Christensen. 
+
+![5](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/5.png)
+
+![5a](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/5a.png)
+
+> Restart your Splunk Appliance if prompted
+
+> Now we need to go and create an index for our Pi-Hole logs, which can be done via Settings/Indexes shown below:
+
+![6](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/6.png)
+
+>
+
+![7](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/7.png)
+
+>
+
+![8](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/8.png)
+
+>
+
+![9](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/9.png)
+
+>
+
+![10](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/10.png)
+
+>
+
+![11](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/11.png)
+
+
+
+
+
