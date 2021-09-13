@@ -19,6 +19,15 @@ $ sudo systemctl stop systemd-resolved
 $ sudo systemctl disable systemd-resolved
 ```
 
+> You may need to manually insert your local DNS Server into `/etc/resolv.conf` upon systemd-resolved stopping, which can be done with the syntax shown below:
+
+**Debian:**
+```
+$ vi /etc/resolv.conf
+search example.com
+nameserver <ipv4.address.of.nameeserver>
+```
+
  > Next make sure our host has all the required updates before moving forward:
 
 **Fedora:**
