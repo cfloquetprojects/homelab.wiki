@@ -25,7 +25,7 @@ Password for administrator:
 **Adding Domain Admin to Local Administrators:**
  > If you are looking to manage your Linux host via a domain admin account, add your account to `sudoers`:
 
-**💣: Ensure to use the `>>` rather than a single `>` operator, as then sudoers will be overwritten!**
+**💣: Ensure to use the `>>` rather than a single `>` operator, to append these changes to end of the file, rather than overwriting the `/etc/sudoers file!**
 
 `$ sudo echo "administrator@domain.local ALL=(ALL) ALL" >> /etc/sudoers`
 
