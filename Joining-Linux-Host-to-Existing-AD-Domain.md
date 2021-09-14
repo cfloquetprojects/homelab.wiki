@@ -11,17 +11,10 @@ deb http://us.archive.ubuntu.com/ubuntu/ bionic universe
 deb http://us.archive.ubuntu.com/ubuntu/ bionic-updates universe
 EOF
 ```
-> Additionally, Ubuntu comes with the built-in systemd-resolve service that we will need to disable manually so we are able to directly access the local DNS server:
-
-**Debian:**
-```
-$ sudo systemctl stop systemd-resolved
-$ sudo systemctl disable systemd-resolved
-```
 
 > You may need to manually insert your local DNS Server into `/etc/resolv.conf` upon systemd-resolved stopping, which can be done with the syntax shown below:
 
-**Debian:**
+**Debian/Fedora:**
 ```
 $ vi /etc/resolv.conf
 search example.com
@@ -52,15 +45,7 @@ $ sudo yum -y install sssd realmd oddjob oddjob-mkhomedir adcli samba-common sam
 **Debian:**
 ```
 $ sudo apt -y install realmd libnss-sss libpam-sss sssd sssd-tools adcli samba-common-bin oddjob oddjob-mkhomedir packagekit
-```
-
- > Prior to the next line, we need to make sure that /etc/resolve.conf reflects your ADDNS server/domain:
-
-**Fedora/Debian:**
-```
-[cfloquet@linux ~]# sudo cat /etc/resolv.conf
-search example.com
-nameserver <ipv4.address.of.nameeserver>
+$ sudo pam-auth-update --enable mkhomedir
 ```
 
  > Now we can go about joining our previously created domain using realm by using the following:
