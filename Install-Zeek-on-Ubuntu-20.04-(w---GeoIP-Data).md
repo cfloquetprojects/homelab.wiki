@@ -81,20 +81,21 @@ $ which zeekctl
 ```
 > Adding symbolic links works well, however incase we need to use more functionality of Zeek in the future let's add it's PATH variable 
 
-
-
 ```
-cd ~
-sudo ln --symbolic /usr/local/zeek/bin/zeek /usr/bin/zeek
-sudo ln --symbolic /usr/local/zeek/bin/zeekctl /usr/bin/zeekctl
-$ which zeek
-/usr/bin/zeek
-$ which zeekctl
-/usr/bin/zeekctl
+$ echo "export PATH=$PATH:/usr/local/zeek/bin" >> .bashrc
+$ tail --lines 1 .bashrc
 ```
 
+ > At this point the basic installation/setup of Zeek is essentially completed, but we still need to do some manual configurations for specific networks and interfaces we will be monitoring. 
 
+```
+cfloquet@zeek:/usr/local/zeek/etc$ cat networks.cfg
+<..>
 
+#10.0.0.0/8          Private IP space
+#172.16.0.0/12       Private IP space
+AA.BB.CC.DD/CIDR     DESC_OF_MONITORED_NETWORK
+```
 
 
 
