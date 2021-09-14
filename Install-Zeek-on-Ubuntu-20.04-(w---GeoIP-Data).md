@@ -54,7 +54,10 @@ $ sudo cp GeoLite2-City_20210914/GeoLite2-City.mmdb /usr/share/GeoIP/
 `$ sudo git clone --recursive https://github.com/zeek/zeek`
 
 > Now we can navigate to the newly installed/added Zeek directory, and begin the configuration. 
-
+```
+$ cd zeek/
+$ ./configure --with-geoip=/usr/share/GeoIP
+```
 
 ***
  ## Reconfigure System for Cloud-Init, Install NTP, etc. 
