@@ -18,16 +18,21 @@ cfloquet@zeek01:~$ sudo apt -y update
  ## Reconfigure System for Cloud-Init, Install NTP, etc. 
  - Now that we have our static interfaces set, lets reconfigure the system for cloud-init (this will reduce the time during reboots):
 ```
-dpkg-reconfigure cloud-init
-apt-get purge cloud-init
-mkdir backup
-mv /etc/cloud/ ~/backup
-mv /var/lib/cloud/ ~/backup/cloud-lib
+sudo dpkg-reconfigure cloud-init
+sudo apt-get purge cloud-init
 ```
-- Before restarting to apply our changes, let's install NTP to avoid any outdated or improperly dated packages:
+> Now let's backup our existing cloud configuration, to recover from incase we need to:
+
 ```
-apt update
-apt-get install ntp
+sudo mkdir backup
+sudo mv /etc/cloud/ ~/backup
+sudo mv /var/lib/cloud/ ~/backup/cloud-lib
+```
+> Before restarting to apply our changes, let's install NTP to avoid any outdated or improperly dated packages:
+
+```
+apt -y update
+apt-get install -y ntp
 systemctl start ntp
 ntpq -p
 date
