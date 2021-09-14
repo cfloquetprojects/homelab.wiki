@@ -7,19 +7,42 @@ locating IP addresses.
  
 > After creating the account, generate a (free) license key before requesting the download of `GeoLite2 City`
 
-> Make sure that your Ubuntu 20.04 host is properly networked with DNS servers, if not it's shown below:
+> Make sure that your Ubuntu 20.04 host is properly networked (via /etc/netplan/*.yml) with DNS servers, if not it's shown below:
 
 > If you plan on monitoring several subnets, each should have it's own interface and IP. 
 
-### Setting a Static IP & updating Ubuntu Linux 18.04:
-![Zeek network](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/zeekInt.PNG)
- - The image above shows how to configure static IPs for different interfaces on Ubuntu. 
- - You should now be able to ping google.com, as well as any other resolvable WAN address. 
- - Below we will use apt to install an update:
+### Installation of Requisite Packages & System Preparation:
+ > First we can confirm the distro and version we are running by using the following:
 
 ```
-cfloquet@zeek01:~$ sudo apt -y update
+cfloquet@zeek:# lsb_release --all
+No LSB modules are available.
+Distributor ID: Ubuntu
+Description:    Ubuntu 20.04.3 LTS
+Release:        20.04
+Codename:       focal
 ```
+
+> We will be installing a bevy of different dependencies to run Zeek, which we can do easily with the following, followed by a system update. 
+
+```
+$ sudo apt-get -y install cmake make gcc g++ flex bison libpcap-dev libssl-dev python-dev swig zlib1g-dev
+$ sudo apt -y update
+$ sudo apt -y upgrade
+```
+
+> If you have decided to include geo-location data within the Zeek application, you can use an GUI based application such as `WinSCP` or simply `scp` the file onto your Ubuntu 20.04 host. 
+
+> Once the `.tar.gz` file has been successfully transferred over, you can install `libmaxminddb` using the following, and extract the file:
+
+```
+$ sudo apt-get -y install libmaxminddb-dev
+$ tar --extract --verbose --gunzip --file GeoLite*
+```
+
+> 
+
+
 
 ***
  ## Reconfigure System for Cloud-Init, Install NTP, etc. 
