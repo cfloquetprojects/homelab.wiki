@@ -1,8 +1,15 @@
 ## PreFlight Check:
 ### Lab Prerequisites:
- - We will be installing Zeek on an Linux Ubuntu 18.04 CLI (no desktop) box:
- - Make sure that your Ubuntu 18.04 host is properly networked with DNS servers, if not it's shown below:
- - If you plan on monitoring several subnets, each should have it's own interface and IP. 
+> We will be installing Zeek on an Linux Ubuntu 20.04 LTS Core, and integrating the libmaxminddb for geo-
+locating IP addresses. 
+
+> You will need to create a [free MaxMind account here](https://www.maxmind.com/en/geolite2/signup) for the GeoLite2 updated database. 
+ 
+> After creating the account, generate a (free) license key before requesting the download of `GeoLite2 City`
+
+> Make sure that your Ubuntu 20.04 host is properly networked with DNS servers, if not it's shown below:
+
+> If you plan on monitoring several subnets, each should have it's own interface and IP. 
 
 ### Setting a Static IP & updating Ubuntu Linux 18.04:
 ![Zeek network](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/zeekInt.PNG)
