@@ -71,6 +71,6 @@ Password for Administrator:
 
 `$ sudo echo "administrator@domain.local ALL=(ALL) ALL" >> /etc/sudoers`
 
-> If you have removed root's ability to login (even locally) by removing the password, consider adding a named local admin account to this file as well. 
+> Consider adding the entire "Domain Admins" AD Group to be local admins with the following:
 
-`$ sudo echo "localAdmin ALL=(ALL) ALL" >> /etc/sudoers`
+`$ sudo echo "%<YOUR_DOMAIN_HERE>\\Domain^Admins ALL=(ALL) ALL" >> /etc/sudoers`
