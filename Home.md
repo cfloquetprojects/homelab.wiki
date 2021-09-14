@@ -25,7 +25,7 @@
 > [Install Splunk Docker Container on Ubuntu 20.04 Core](https://github.com/cfloquetprojects/homelab/wiki/Splunk-Docker-Container-on-Ubuntu-20.04)
 
 **Zeek Network Security Monitor:**
-> [Installing & Configuring Zeek on Ubuntu 20.04 (w/ GeoIP Dataset)](https://github.com/cfloquetprojects/homelab/wiki/Install-Zeek-on-Ubuntu-20.04-(w--GeoIP-Data))
+> [Installing & Configuring Zeek on Ubuntu 20.04 (w/ GeoIP Dataset)](https://github.com/cfloquetprojects/homelab/wiki/Install-Zeek-on-Ubuntu-20.04-(w---GeoIP-Data))
 
 **DNS Ad-Blocking with Pi-Hole:**
 > [Install & Configure Pi-Hole on Ubuntu 20.04 Core](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Pi-Hole-on-Ubuntu-20.04)
