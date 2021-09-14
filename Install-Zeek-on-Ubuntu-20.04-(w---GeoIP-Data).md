@@ -35,7 +35,7 @@ $ sudo apt -y upgrade
 > Once the `.tar.gz` file has been successfully transferred over, you can install `libmaxminddb` using the following, and extract the file:
 
 ```
-$ sudo apt-get -y install libmaxminddb-dev build-essential
+$ sudo apt-get -y install libmaxminddb-dev build-essential python3-dev
 $ tar --extract --verbose --gunzip --file GeoLite*
 ```
 
@@ -56,7 +56,8 @@ $ sudo cp GeoLite2-City_20210914/GeoLite2-City.mmdb /usr/share/GeoIP/
 > Now we can navigate to the newly installed/added Zeek directory, and begin the configuration. 
 ```
 $ cd zeek/
-$ ./configure --with-geoip=/usr/share/GeoIP
+$ sudo make distclean
+$ sudo ./configure --with-geoip=/usr/share/GeoIP
 ```
 
 ***
