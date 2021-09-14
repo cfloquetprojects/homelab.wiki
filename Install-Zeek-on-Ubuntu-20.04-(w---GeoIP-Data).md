@@ -59,6 +59,50 @@ $ cd zeek/
 $ sudo make distclean
 $ sudo ./configure --with-geoip=/usr/share/GeoIP
 ```
+> Before proceeding, ensure the previous process completed without any errors. It should give a clear indication of a successful build upon completion. 
+
+> Now we can move onto the make process, which **will likely take a while**, depending on your system resources. 
+
+
+```
+$ cfloquet@zeek:/zeek:# sudo make
+$ cfloquet@zeek:/zeek:# sudo make install
+```
+> Now that the installation has completed, let's create a few symbolic links, and test them with `which`:
+
+```
+$ cd ~
+$ sudo ln --symbolic /usr/local/zeek/bin/zeek /usr/bin/zeek
+$ sudo ln --symbolic /usr/local/zeek/bin/zeekctl /usr/bin/zeekctl
+$ which zeek
+/usr/bin/zeek
+$ which zeekctl
+/usr/bin/zeekctl
+```
+> Adding symbolic links works well, however incase we need to use more functionality of Zeek in the future let's add it's PATH variable 
+
+
+
+```
+cd ~
+sudo ln --symbolic /usr/local/zeek/bin/zeek /usr/bin/zeek
+sudo ln --symbolic /usr/local/zeek/bin/zeekctl /usr/bin/zeekctl
+$ which zeek
+/usr/bin/zeek
+$ which zeekctl
+/usr/bin/zeekctl
+```
+
+
+
+
+
+
+
+
+
+
+
 
 ***
  ## Reconfigure System for Cloud-Init, Install NTP, etc. 
