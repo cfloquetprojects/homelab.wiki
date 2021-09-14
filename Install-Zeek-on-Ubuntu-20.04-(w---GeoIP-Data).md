@@ -25,7 +25,7 @@ Codename:       focal
 > We will be installing a bevy of different dependencies to run Zeek, which we can do easily with the following, followed by a system update. 
 
 ```
-$ sudo apt-get -y install cmake make gcc g++ flex bison libpcap-dev libssl-dev python-dev swig zlib1g-dev python3.6
+$ sudo apt-get -y install cmake make gcc g++ flex bison libpcap-dev libssl-dev python-dev swig zlib1g-dev
 $ sudo apt -y update
 $ sudo apt -y upgrade
 ```
