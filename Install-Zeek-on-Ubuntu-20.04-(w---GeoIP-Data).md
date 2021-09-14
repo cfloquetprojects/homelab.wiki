@@ -1,9 +1,8 @@
-## PreFlight Check:
-### Lab Prerequisites:
-> We will be installing Zeek on an Linux Ubuntu 20.04 LTS Core, and integrating the libmaxminddb for geo-
+### Lab Pre-Requisites:
+> We will be installing Zeek on an Linux Ubuntu 20.04 LTS Core, and integrating the `libmaxminddb` for geo-
 locating IP addresses. 
 
-> You will need to create a [free MaxMind account here](https://www.maxmind.com/en/geolite2/signup) for the GeoLite2 updated database. 
+> You will need to create a [free MaxMind account here](https://www.maxmind.com/en/geolite2/signup) for the `GeoLite2` updated database. 
  
 > After creating the account, generate a (free) license key before requesting the download of `GeoLite2 City`
 
@@ -26,7 +25,7 @@ Codename:       focal
 > We will be installing a bevy of different dependencies to run Zeek, which we can do easily with the following, followed by a system update. 
 
 ```
-$ sudo apt-get -y install cmake make gcc g++ flex bison libpcap-dev libssl-dev python-dev swig zlib1g-dev
+$ sudo apt-get -y install cmake make gcc g++ flex bison libpcap-dev libssl-dev python-dev swig zlib1g-dev python3.6
 $ sudo apt -y update
 $ sudo apt -y upgrade
 ```
@@ -36,12 +35,25 @@ $ sudo apt -y upgrade
 > Once the `.tar.gz` file has been successfully transferred over, you can install `libmaxminddb` using the following, and extract the file:
 
 ```
-$ sudo apt-get -y install libmaxminddb-dev
+$ sudo apt-get -y install libmaxminddb-dev build-essential
 $ tar --extract --verbose --gunzip --file GeoLite*
 ```
 
-> 
+> With GeoLite2 City extracted, lets copy the `.mmdb` file into a new directory:
 
+```
+$ sudo mkdir --parents /usr/share/GeoIP
+$ sudo cp GeoLite2-City_20210914/GeoLite2-City.mmdb /usr/share/GeoIP/
+```
+
+> Now that we have setup our system and configured the GeoIP dataset for later use, we can install Zeek
+
+## Installing Zeek Network Security Monitor:
+> We can use `git` to clone into the official Zeek GitHub page and pull down a copy. 
+
+`$ sudo git clone --recursive https://github.com/zeek/zeek`
+
+> Now we can navigate to the newly installed/added Zeek directory, and begin the configuration. 
 
 
 ***
