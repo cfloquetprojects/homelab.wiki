@@ -88,91 +88,69 @@ $ tail --lines 1 .bashrc
 
  > At this point the basic installation/setup of Zeek is essentially completed, but we still need to do some manual configurations for specific networks and interfaces we will be monitoring. 
 
-```
-cfloquet@zeek:/usr/local/zeek/etc$ cat networks.cfg
-<..>
+### Configuring & Starting Zeek Network Security Monitor:
 
+> We now need to edit the `networks.cfg` file, and add in an entry for a single interface, or several, that we will be monitoring with Zeek. 
+
+```
+cfloquet@zeek:/usr/local/zeek/etc$ vi networks.cfg
+<..>
 #10.0.0.0/8          Private IP space
 #172.16.0.0/12       Private IP space
-AA.BB.CC.DD/CIDR     DESC_OF_MONITORED_NETWORK
+XX.XX.YY.YY/CIDR     DESC_OF_MONITORED_NETWORK
 ```
 
+> Once your networks to monitor have been defined, we can move onto editing `node.cfg`:
 
-
-
-
-
-
-
-
-***
- ## Reconfigure System for Cloud-Init, Install NTP, etc. 
- - Now that we have our static interfaces set, lets reconfigure the system for cloud-init (this will reduce the time during reboots):
-```
-sudo dpkg-reconfigure cloud-init
-sudo apt-get purge cloud-init
-```
-> Now let's backup our existing cloud configuration, to recover from incase we need to:
+> If you are using a standalone configuration to monitor a single interface, it only takes a few lines: 
 
 ```
-sudo mkdir backup
-sudo mv /etc/cloud/ ~/backup
-sudo mv /var/lib/cloud/ ~/backup/cloud-lib
+[zeek]
+type=standalone
+host=localhost
+interface=ens192 # insert your interface to monitor here
+
+[logger-1]
+type=logger
+host=localhost
 ```
-> Before restarting to apply our changes, let's install NTP to avoid any outdated or improperly dated packages:
+> For setups with a larger footprint, there is clustered configuration, which can be configured as shown below:
 
 ```
-apt -y update
-apt-get install -y ntp
-systemctl start ntp
-ntpq -p
-date
-reboot
+#
+[cfloquet-zeek-manager]
+type=manager
+host=192.168.0.4 #insert the LAN IP of your zeek host here. 
+#
+[cfloquet-zeek-proxy]
+type=proxy
+host=192.168.0.4
+#
+[cfloquet-zeek-worker-int1]
+type=worker
+host=192.168.0.4
+interface=name_of_first_interface #insert your interface to monitor here
+#
+[cfloquet-zeek-worker-int2]
+type=worker
+host=localhost
+interface=name_of_second_interface
 ```
-***
-## Installing Zeek from OpenSUSE
- - We are now able to use wget to fetch the installation file for Zeek from the [official zeek website](https://zeek.org/get-zeek/) using OpenSUSE. 
- - Let's start by copying the installation file directory pertaining to our chosen host OS (Ubuntu 18.04) to the `.list` file in `/etc/apt/sources.list.d`:  
-```
-sudo sh -c "echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_20.04/ /' > /etc/apt/sources.list.d/security:zeek.list" 
-```
- - Now we are able to issue a wget request for the Request.Key file and save it within the output file of Release.key
-`wget -nv https://download.opensuse.org/repositories/security:zeek/xUbuntu_18.04/Release.key -O Release.key`
- - Now we will be adding the downloaded key to our own GPG keyring to be able to verify Zeek's release file. 
-```
-sudo apt-key add - < Release.key
-sudo apt-get -y update
-sudo apt-get -y install zeek
-```
-***
-## Configuring Zeek in Ubuntu 18.04:
-- All zeek files will be under the path: /opt/zeek
-- Configurations will be under the directory: /opt/zeek/etc
-- Log files will be under the directory: /opt/zeek/logs
+> One last configuration to make, if you're interested in setting up a recipient email address, you can do so by editing `zeekctl.cfg`:
 
-### Assigning Zeek Listening Interfaces:
- - Now that we have Zeek installed, let us go ahead and configure it. 
- - Start by opening the `node.cfg` file at `/opt/zeek/etc` and configuring your Zeek system to something similar to the screenshot below:
+```
+cfloquet@zeek:/usr/local/zeek/etc$ cat zeekctl.cfg | more
+<..>
+# Mail Options
+# Recipient address for all emails sent out by Zeek and ZeekControl.
+MailTo = admin@exampleDomain.com
+```
+> We should now be all set to use the `zeekctl` command to deploy our Zeek/Bro Network Security Monitor!
 
- - ![Zeek Interfaces](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/int.PNG)
+`cfloquet@zeek:/usr/local/zeek/etc$ sudo zeekctl deploy`
 
- - Navigate to this file and open it using the text editor of your choice (nano is easier for beginners, but I would recommend Vim.)
-```
-cd /opt/zeek/etc
-cfloquet@zeek01:/opt/zeek/etc# vi node.cfg
-```
- - Adjust the hostnames and corresponding interfaces for the adjacent DMZ and MGMT networks. 
- - We will be creating a "Cluster Setup", which allows us to control different nodes froma single ZeekControl manager system, which you can find out more at [Zeeks Online Documentation Hub](https://docs.zeek.org/en/current/cluster-setup.html). 
+> Lastly we need to change the rate in which our logs are forwarded, which can be done inside of the `zeekctl.log` file within `/opt/zeek/etc`:
 
- - Now while we are still inside of the `/opt/zeek/etc` folder, we will need to add a couple of lines to our `networks.cfg` file. 
-`cfloquet@zeek01:/opt/zeek/etc# vi networks.cfg`
- - Add as many lines is required to define the different networks/interfaces we will be monitoring using zeek:
-```
-X.X.X.X/YY Network-Name
-X.X.A.A/BB Network-Name
-```
- - It's also important that we tell Zeek to look for our newly created local configurations, we can do that by editing `local.zeek` within that same `/opt/zeek/etc` folder that we should already be in. 
- - Open the local.zeek file and add the line below to the end:
-`@load policy/tuning/json-logs`
- - Lastly we need to change the rate in which our logs are forwarded, which can be done inside of the `zeekctl.log` file within `/opt/zeek/etc`
- - Find the `LogRotationInterval` setting and **make the appropriate change to 86400** to allow for optimized log sending. 
+> Find the `LogRotationInterval` setting and **make the appropriate change to 86400** to allow for Zeek to rotate logs every 24 hours, or whatever time length you would prefer. 
+
+
