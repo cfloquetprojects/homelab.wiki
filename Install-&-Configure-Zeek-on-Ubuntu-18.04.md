@@ -11,9 +11,7 @@
  - Below we will use apt to install an update:
 
 ```
-cfloquet@zeek01:~$ sudo apt update
-Downloading and Installing Zeek
-Warning, do not use tabs in .yaml files, as this will cause errors.
+cfloquet@zeek01:~$ sudo apt -y update
 ```
 
 ***
