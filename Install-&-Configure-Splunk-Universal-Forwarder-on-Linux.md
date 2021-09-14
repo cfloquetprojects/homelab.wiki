@@ -92,6 +92,22 @@ cd /opt/splunkforwarder/bin
 ./splunk ftr
 ./splunk add forward-server <splunk-indexer-hostname>:9997 -auth admin:changeme`
 ```
+> Be sure to check that the `outputs.conf` file found at /opt/splunkforwarder/etc/system/local/outputs.conf` is accurate, similar to the following:
+
+```
+[tcpout]
+defaultGroup = default-autolb-group
+
+[tcpout:default-autolb-group]
+server = ip_of_splunk_server:9997
+
+[tcpout-server://ip_of_splunk_server:9997]
+```
+
+> We can also set the max throughput limit is set to zero, found within `/opt/splunkforwarder/etc/system/default/limits.conf`:
+
+`maxKBps = 0`
+
  > Now lets configure the folders we want to monitor/forward using `inputs.conf`  
 
  > We have the option of using the built in command, or manually defining it using `vim`, both are shown below:
@@ -130,6 +146,16 @@ $ sudo vim /etc/logrotate.conf
  > Now let's restart our Universal Forwarder:  
 
 `splunk restart`
+
+> We can now use the `splunk` command to tell if our splunk forwarder is active and sending logs with the following:
+
+`$ splunk list forward-server
+Active forwards:
+         ip_of_your_splunk_server:9997
+Configured but inactive forwards:
+         None
+```
+
 
 
 
