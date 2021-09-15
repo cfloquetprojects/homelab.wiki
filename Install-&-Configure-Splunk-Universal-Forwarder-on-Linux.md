@@ -35,10 +35,10 @@ wget -O splunkforwarder-8.2.2-87344edfcdb4-linux-2.6-amd64.deb 'https://d7wz6hmo
  > Now (based on your specific Linux distro) install the Splunk Universal Forwarder using the commands below:
 
 **Fedora:**  
-`yum install -y splunkforwarder*`
+`yum install -y *.rpm`
 
 **Debian:**  
-`dpkg –install splunkforwarder*`
+`dpkg --install *.deb`
 
  > Next let's add a `splunk` user to manage/configure Splunk's universal forwarder RPM (updated for v8.2.2 as of 9/9/21)
 
