@@ -64,7 +64,9 @@ Please enter a new password: **************
 
 `sudo /opt/splunkforwarder/bin/splunk enable boot-start -user splunk`
 
- > We need to make sure the `splunk` user has access to the logs it will be ingesting:
+ > We need to make sure the `splunk` user has access to the logs it will be ingesting: 
+
+ > 💡 If you are installing this forwarder onto our other Zeek host the folder for logs is `/usr/local/zeek/logs/current/`:
 
 `sudo chgrp -R splunk /var/log/`
 
