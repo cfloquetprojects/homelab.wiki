@@ -140,12 +140,12 @@ interface=name_of_second_interface
 > If you are planning on using a tool like `Splunk` to process Zeek logs, be sure to add the following line **to the bottom of the file** so that the logs shipped are in `JSON` format so Splunk can index them easily.
 
 ```
-cfloquet@zeek:/usr/local/zeek/site$ vi local.zeek
-<...>
+cfloquet@zeek:$ sudo vi /usr/local/zeek/share/zeek/site/local.zeek 
+<..>
 @load policy/tuning/json-logs
 ```
 
-> Now we need to change the rate in which our logs are forwarded, which can be done inside of the `zeekctl.log` file within `/opt/zeek/etc`:
+> Now we need to change the rate in which our logs are forwarded, which can be done inside of the `zeekctl.cfg` file within `/usr/local/zeek/etc`:
 
 > Find the `LogRotationInterval` setting and **make the appropriate change to 86400** to allow for Zeek to rotate logs every 24 hours, or whatever time length you would prefer. 
 
