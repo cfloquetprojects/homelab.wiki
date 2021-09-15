@@ -86,7 +86,7 @@ $ exec bash
 ### Configuring Splunk Universal Forwarder:
  > Start the configuration by adding your local Splunk log indexer as the forward server:  
 
-> Be sure to use the credentials you defined earlier during the installation process, as the admin:changeme are defaults:
+> Be sure to use the credentials **you defined earlier during the forwarder installation process**, as the admin:changeme are defaults:
 
 ```
 sudo su splunk
