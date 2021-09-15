@@ -32,10 +32,10 @@ $ sudo apt -y upgrade
 
 > If you have decided to include geo-location data within the Zeek application, you can use an GUI based application such as `WinSCP` or simply `scp` the file onto your Ubuntu 20.04 host. 
 
-> Once the `.tar.gz` file has been successfully transferred over, you can install `libmaxminddb` using the following, and extract the file:
+> Once the `.tar.gz` file has been successfully transferred over, you can install `libmaxminddb` (as well as some other packages we will need) using the following, and extract the file:
 
 ```
-$ sudo apt-get -y install libmaxminddb-dev build-essential python3-dev
+$ sudo apt-get -y install libmaxminddb-dev build-essential python3-dev net-tools
 $ tar --extract --verbose --gunzip --file GeoLite*
 ```
 
@@ -82,8 +82,8 @@ $ which zeekctl
 > Adding symbolic links works well, however incase we need to use more functionality of Zeek in the future let's add it's PATH variable 
 
 ```
-$ echo "export PATH=$PATH:/usr/local/zeek/bin" >> .bashrc
-$ tail --lines 1 .bashrc
+$ sudo echo "export PATH=$PATH:/usr/local/zeek/bin" >> ~/.bashrc
+$ tail --lines 1 ~/.bashrc
 ```
 
  > At this point the basic installation/setup of Zeek is essentially completed, but we still need to do some manual configurations for specific networks and interfaces we will be monitoring. 
@@ -93,7 +93,7 @@ $ tail --lines 1 .bashrc
 > We now need to edit the `networks.cfg` file, and add in an entry for a single interface, or several, that we will be monitoring with Zeek. 
 
 ```
-cfloquet@zeek:/usr/local/zeek/etc$ vi networks.cfg
+cfloquet@zeek:/usr/local/zeek/etc$ sudo vi networks.cfg
 <..>
 #10.0.0.0/8          Private IP space
 #172.16.0.0/12       Private IP space
@@ -109,14 +109,14 @@ XX.XX.YY.YY/CIDR     DESC_OF_MONITORED_NETWORK
 type=standalone
 host=localhost
 interface=ens192 # insert your interface to monitor here
-
-[logger-1]
-type=logger
-host=localhost
 ```
 > For setups with a larger footprint, there is clustered configuration, which can be configured as shown below:
 
 ```
+#
+[logger-1]
+type=logger
+host=localhost
 #
 [cfloquet-zeek-manager]
 type=manager
