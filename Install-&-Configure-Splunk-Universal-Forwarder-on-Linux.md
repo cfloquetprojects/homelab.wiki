@@ -151,7 +151,8 @@ $ sudo vim /etc/logrotate.conf
 
 > We can now use the `splunk` command to tell if our splunk forwarder is active and sending logs with the following:
 
-`$ splunk list forward-server
+```
+$ ./splunk list forward-server
 Active forwards:
          ip_of_your_splunk_server:9997
 Configured but inactive forwards:
