@@ -70,7 +70,7 @@ Please enter a new password: **************
 
 `sudo chgrp -R splunk /var/log/`
 
-> Reboot your pi using `sudo reboot` and confirm splunk is running using the right id (splunk):
+> Reboot your host using `sudo reboot` and confirm splunk is running using the right id (splunk):
 
 ```
 ps -ef | grep splunk
