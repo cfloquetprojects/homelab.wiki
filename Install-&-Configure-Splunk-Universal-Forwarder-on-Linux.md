@@ -112,6 +112,8 @@ server = ip_of_splunk_server:9997
 
  > Now lets configure the folders we want to monitor/forward using `inputs.conf`  
 
+> 💡 I've created a much more robust `inputs.conf` file for [that I've uploaded here](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/inputs.conf) that forwards not only `dns.log` but also other important log files such as `ssh.log` and also `http.log`
+
  > We have the option of using the built in command, or manually defining it using `vim`, both are shown below:
 
 **Splunk Built-In Command:**  
