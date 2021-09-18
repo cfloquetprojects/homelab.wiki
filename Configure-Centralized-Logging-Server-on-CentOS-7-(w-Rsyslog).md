@@ -32,6 +32,8 @@ udp        0      0 0.0.0.0:514             0.0.0.0:*       3792/rsyslogd
 udp6       0      0 :::514                  :::* 
 ```
 
-
+### Configure Log Forwarding from Vyos, Ubuntu, and CentOS hosts:
+> vyos@fw-cfloquet# configure
+> vyos@fw-cfloquet# set system syslog host 172.16.50.5 facility authpriv level info
 
 
