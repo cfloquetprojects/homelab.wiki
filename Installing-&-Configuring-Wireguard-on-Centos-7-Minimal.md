@@ -182,17 +182,41 @@ PreSharedKey = preshared_key
 AllowedIps = desired_network_ID/CIDR, 0.0.0.0/0 # use this if you want all VPN traffic (full-tunnel)
 EndPoint =  public_ip_of_vpn_server:port
 ```
-### Add Logging Forwarder to Rsyslog:
+
+
+### Creating `wglogger` service and adding rsyslog forwarding:
 > Now that we have our Wireguard VPN setup, we should forward these logs to a centralized logging server. 
 
-> We already added granular logging through `iptables` to the port that will be used for our VPN, so we can tap into those `dmesg` logs now and extract the wireguard ones using `grep`:
+> We already added granular logging through `iptables` to the port that will be used for our VPN, so we can tap into those `journalctl` logs now and extract the wireguard ones using `grep`:
 
-> Rather than doing this constantly using the console, let's create a service to do it automatically:
+> Rather than doing this constantly using the console, let's create a service to do it automatically. 
+
+> First within `/etc/wireguard` we can write a quick script to fetch relevant logs from `journalctl` before feeding them into the appropriately named `/var/log/wireguard-iptables.log`
 
 ```
-$ touch /var/log/wireguard-iptables.log
-$ zeekUnit="#\n[Unit]\nDescription=Pipe Wireguard Logs from dmesg to /var/log/wireguardiptables.log\nAfter=network.target\n#\n[Service]\nType=oneshot\nExecStart=/var/log/dmesg -wT | grep 'wireguard iptables:' >> /var/log/wireguard-iptables.log\nTimeOutStartSec=0\nRemainAfterExit=yes\n#\n[Install]\nWantedBy=default.target"  	  
-$ sudo echo -e $zeekUnit | sudo tee /etc/systemd/system/wglogger.service
+$ vi /etc/wireguard/logger.bash
+#!/bin/bash
+/usr/bin/journalctl -f | grep "wireguard iptables:" >> /var/log/wireguard-iptables.log
+```
+
+
+
+```
+$ vi /etc/systemd/system/wglogger.service
+
+[Unit]
+Description=Pipe Wireguard Logs from journalctl to /var/log/wireguardiptables.log
+After=network.target
+#
+[Service]
+Type=oneshot
+ExecStart=/etc/wireguard/logger.bash &>/dev/null &
+Restart=no
+RestartSec=1
+#
+[Install]
+WantedBy=default.target	  
+$ 
 #allow wglogger.service to be run on boot, ignoring umask
 $ sudo chmod u+x /etc/systemd/system/wglogger.service
 $ sudo systemctl daemon-reload
