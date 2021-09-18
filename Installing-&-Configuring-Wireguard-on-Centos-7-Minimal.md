@@ -191,5 +191,13 @@ PreSharedKey = preshared_key
 AllowedIps = desired_network_ID/CIDR, 0.0.0.0/0 # use this if you want all VPN traffic (full-tunnel)
 EndPoint =  public_ip_of_vpn_server:port
 ```
+### Add Logging Forwarder to Rsyslog:
+> Now that we have our Wireguard VPN setup, we should forward these logs to a centralized logging server. 
 
+> Lets first enable WireGuard dyndbg logging with the following commands:
 
+```
+$ sudo modprobe wireguard
+$ echo module wireguard +p | sudo tee /sys/kernel/debug/dynamic_debug/control
+```
+> 
