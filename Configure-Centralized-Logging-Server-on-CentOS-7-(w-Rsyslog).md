@@ -8,8 +8,29 @@
 ### Pre-Flight Check:
 > Ensure you have a properly updated, networked, and patched CentOS 7 Minimal box. 
 
-> Additionally, we will be forwarding our logs from an Ubuntu 20.04 Host 
+### Configure Rsyslog:
+> CentOS 7 Minimal comes pre-baked with `rsyslog` installed, so all we need to do is allow the necessary firewall ports to allow incoming logs, and configure them to be formatted correctly. 
 
+> We will start by adding a `.conf` file inside of `/etc/rsyslog/` to define how we would like our logs from other systems to be parsed. 
+
+> I have uploaded an example `.conf` file [here](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/rsyslog.conf) that does a good job of breaking down important fields. 
+
+
+> Let's add the firewall rules using `firewall-cmd` now with the following:
+
+```
+$ sudo firewall-cmd --add-port=514/udp --permanent
+$ sudo firewall-cmd --reload
+$ sudo firewall-cmd --list-all
+```
+> After adding our `.conf` file and altering the existing firewall rules, we should now be able to test whether our rsyslog server is listening with the following:
+
+```
+$ systemctl restart rsyslog
+$ sudo netstat -tupan | grep 514
+udp        0      0 0.0.0.0:514             0.0.0.0:*       3792/rsyslogd
+udp6       0      0 :::514                  :::* 
+```
 
 
 
