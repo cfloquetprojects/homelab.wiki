@@ -97,67 +97,58 @@ cfloquet@wireguard:/etc/wireguard/helper# touch addRules.bash && touch remRules.
 cfloquet@wireguard:/etc/wireguard/helper# vi addRules.bash
 <...>
 #!/bin/bash
-#define the location of iptables
-iptables="/sbin/iptables"
-iptablesv6="/sbin/ip6tables"          
+IPT="/sbin/iptables"
+IPT6="/sbin/ip6tables"
 
-# NIC connected to WAN
-WAN-INT="ens192"   
-# Wireguard Interface                
-WG-INT="wg0"     
-# Wireguard IPv4 Subnet              
-SUB-NET="10.8.0.0/24"    
-#UDP Port associated with Wireguard VPN        
-WG-PORT="51194"
-# Wireguard IPv6 sub/net                  
-SUB-NET-6="fd42:42:42:42::/112"  
- 
+IN_FACE="ens192"                   # NIC connected to the internet
+WG_FACE="wg0"                    # WG NIC
+SUB_NET="10.0.4.0/29"            # WG IPv4 sub/net aka CIDR
+WG_PORT="51263"                  # WG udp port
+#SUB_NET_6="fd42:42:42:42::/112"  # WG IPv6 sub/net
+
 ## IPv4 ##
-$iptables -t nat -I POSTROUTING 1 -s $SUB-NET -o $WAN-INT -j MASQUERADE
-$iptables -I INPUT 1 -i $WG-INT -j ACCEPT
-$iptables -I FORWARD 1 -i $WAN-INT -o $WG-INT -j ACCEPT
-$iptables -I FORWARD 1 -i $WG-INT -o $WAN-INT -j ACCEPT
-$iptables -I INPUT 1 -i $WAN-INT -p udp --dport $WG-PORT -j ACCEPT
- 
+$IPT -t nat -I POSTROUTING 1 -s $SUB_NET -o $IN_FACE -j MASQUERADE
+$IPT -I INPUT 1 -i $WG_FACE -j ACCEPT
+$IPT -I FORWARD 1 -i $IN_FACE -o $WG_FACE -j ACCEPT
+$IPT -I FORWARD 1 -i $WG_FACE -o $IN_FACE -j ACCEPT
+$IPT -I INPUT 1 -i $IN_FACE -p udp --dport $WG_PORT -j ACCEPT
+$IPT -I INPUT -p udp --dport $WG_PORT -j LOG --log-prefix 'wireguard iptables: ' --log-level 7
+$IPT -I OUTPUT -p udp --sport $WG_PORT -j LOG --log-prefix 'wireguard iptables: ' --log-level 7
+
 ## IPv6 (Uncomment) ##
-## $IPT6 -t nat -I POSTROUTING 1 -s $SUB_NET_6 -o $WAN-INT -j MASQUERADE
+## $IPT6 -t nat -I POSTROUTING 1 -s $SUB_NET_6 -o $IN_FACE -j MASQUERADE
 ## $IPT6 -I INPUT 1 -i $WG_FACE -j ACCEPT
-## $IPT6 -I FORWARD 1 -i $WAN-INT -o $WG-INT -j ACCEPT
-## $IPT6 -I FORWARD 1 -i $WG-INT -o $WAN-INT -j ACCEPT
+## $IPT6 -I FORWARD 1 -i $IN_FACE -o $WG_FACE -j ACCEPT
+## $IPT6 -I FORWARD 1 -i $WG_FACE -o $IN_FACE -j ACCEPT
 <...>
 ```
  - In order to turn off the rules when our VPN server isn't running, let's create a PostDown script shown below:
 ```
-cfloquet@wireguard:/etc/wireguard/helper# vi addRules.bash
-<...>
+cfloquet@wireguard:/etc/wireguard/helper# vi delRules.bash
 #!/bin/bash
-#define the location of iptables
-iptables="/sbin/iptables"
-iptablesv6="/sbin/ip6tables"          
+IPT="/sbin/iptables"
+IPT6="/sbin/ip6tables"
 
-# NIC connected to WAN
-WAN-INT="ens192"   
-# Wireguard Interface                
-WG-INT="wg0"     
-# Wireguard IPv4 Subnet              
-SUB-NET="10.8.0.0/24"    
-#UDP Port associated with Wireguard VPN        
-WG-PORT="51194"
-# Wireguard IPv6 sub/net                  
-SUB-NET-6="fd42:42:42:42::/112"  
- 
-## IPv4 ##
-$iptables -t nat -D POSTROUTING 1 -s $SUB-NET -o $WAN-INT -j MASQUERADE
-$iptables -D INPUT 1 -i $WG-INT -j ACCEPT
-$iptables -D FORWARD 1 -i $WAN-INT -o $WG-INT -j ACCEPT
-$iptables -D FORWARD 1 -i $WG-INT -o $WAN-INT -j ACCEPT
-$iptables -D INPUT 1 -i $WAN-INT -p udp --dport $WG-PORT -j ACCEPT
- 
-## IPv6 (Uncomment) ##
-## $IPT6 -t nat -D POSTROUTING 1 -s $SUB_NET_6 -o $WAN-INT -j MASQUERADE
-## $IPT6 -D INPUT 1 -i $WG_FACE -j ACCEPT
-## $IPT6 -D FORWARD 1 -i $WAN-INT -o $WG-INT -j ACCEPT
-## $IPT6 -D FORWARD 1 -i $WG-INT -o $WAN-INT -j ACCEPT
+IN_FACE="ens192"                   # NIC connected to the internet
+WG_FACE="wg0"                    # WG NIC
+SUB_NET="10.0.4.0/29"            # WG IPv4 sub/net aka CIDR
+WG_PORT="51263"                  # WG udp port
+#SUB_NET_6="fd42:42:42:42::/112"  # WG IPv6 sub/net
+
+# IPv4 rules #
+$IPT -t nat -D POSTROUTING -s $SUB_NET -o $IN_FACE -j MASQUERADE
+$IPT -D INPUT -i $WG_FACE -j ACCEPT
+$IPT -D FORWARD -i $IN_FACE -o $WG_FACE -j ACCEPT
+$IPT -D FORWARD -i $WG_FACE -o $IN_FACE -j ACCEPT
+$IPT -D INPUT -i $IN_FACE -p udp --dport $WG_PORT -j ACCEPT
+$IPT -D INPUT -p udp --dport $WG_PORT -j LOG --log-prefix 'wireguard iptables: ' --log-level 7
+$IPT -D OUTPUT -p udp --sport $WG_PORT -j LOG --log-prefix 'wireguard iptables: ' --log-level 7
+
+# IPv6 rules (uncomment) #
+## $IPT6 -t nat -D POSTROUTING -s $SUB_NET_6 -o $IN_FACE -j MASQUERADE
+## $IPT6 -D INPUT -i $WG_FACE -j ACCEPT
+## $IPT6 -D FORWARD -i $IN_FACE -o $WG_FACE -j ACCEPT
+## $IPT6 -D FORWARD -i $WG_FACE -o $IN_FACE -j ACCEPT
 <...>
 cfloquet@wireguard:/etc/wireguard/helper# chmod -v +x *.bash
 cfloquet@wireguard:/etc/wireguard/helper# systemctl restart wg-quick@wg0.service
