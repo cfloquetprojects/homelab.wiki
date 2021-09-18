@@ -190,8 +190,8 @@ EndPoint =  public_ip_of_vpn_server:port
 > Rather than doing this constantly using the console, let's create a service to do it automatically:
 
 ```
-$ zeekUnit="#\n[Unit]\nDescription=Pipe Wireguard Logs from dmesg to /var/log/wireguardiptables.log\nAfter=network.target
-	  \n#\n[Service]\nType=oneshot\nExecStart=//var/log/dmesg -wT | grep 'wireguard iptables:'\nTimeOutStartSec=0\nRemainAfterExit=yes\n#\n[Install]\nWantedBy=default.target"  	  
+$ touch /var/log/wireguard-iptables.log
+$ zeekUnit="#\n[Unit]\nDescription=Pipe Wireguard Logs from dmesg to /var/log/wireguardiptables.log\nAfter=network.target\n#\n[Service]\nType=oneshot\nExecStart=/var/log/dmesg -wT | grep 'wireguard iptables:' >> /var/log/wireguard-iptables.log/var/log//var/\nTimeOutStartSec=0\nRemainAfterExit=yes\n#\n[Install]\nWantedBy=default.target"  	  
 $ sudo echo -e $zeekUnit | sudo tee /etc/systemd/system/wglogger.service
 #allow wglogger.service to be run on boot, ignoring umask
 $ sudo chmod u+x /etc/systemd/system/wglogger.service
