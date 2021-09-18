@@ -43,4 +43,6 @@
 **Automation with Ansible:**
 
 **Other:**
- > [AutoStart.bash Kickoff Script (Link to Code)](https://github.com/cfloquetprojects/homelab/blob/main/AutoStart.bash)
+ > [EdgeMax AutoStart.bash Kickoff Script (Link to Code)](https://github.com/cfloquetprojects/homelab/blob/main/AutoStart.bash)
+ > [Ubuntu Plex Docker Kickoff Script](https://github.com/cfloquetprojects/homelab/blob/main/Docker/Plex/PlexDockerKickoff.bash)
+ > [
