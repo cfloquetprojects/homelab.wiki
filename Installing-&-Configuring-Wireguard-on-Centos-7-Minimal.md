@@ -185,10 +185,18 @@ EndPoint =  public_ip_of_vpn_server:port
 ### Add Logging Forwarder to Rsyslog:
 > Now that we have our Wireguard VPN setup, we should forward these logs to a centralized logging server. 
 
-> Lets first enable WireGuard dyndbg logging with the following commands:
+> We already added granular logging through `iptables` to the port that will be used for our VPN, so we can tap into those `dmesg` logs now and extract the wireguard ones using `grep`:
+
+> Rather than doing this constantly using the console, let's create a service to do it automatically:
 
 ```
-$ sudo modprobe wireguard
-$ echo module wireguard +p | sudo tee /sys/kernel/debug/dynamic_debug/control
+$ zeekUnit="#\n[Unit]\nDescription=Pipe Wireguard Logs from dmesg to /var/log/wireguardiptables.log\nAfter=network.target
+	  \n#\n[Service]\nType=oneshot\nExecStart=//var/log/dmesg -wT | grep 'wireguard iptables:'\nTimeOutStartSec=0\nRemainAfterExit=yes\n#\n[Install]\nWantedBy=default.target"  	  
+$ sudo echo -e $zeekUnit | sudo tee /etc/systemd/system/wglogger.service
+#allow wglogger.service to be run on boot, ignoring umask
+$ sudo chmod u+x /etc/systemd/system/wglogger.service
+$ sudo systemctl daemon-reload
+#enable and start the wireguard logging service
+$ sudo systemctl enable promisc
+$ sudo systemctl start promisc
 ```
-> 
