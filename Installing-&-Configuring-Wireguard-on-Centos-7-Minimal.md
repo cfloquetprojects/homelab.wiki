@@ -198,12 +198,11 @@ $ vi /etc/wireguard/logger.bash
 #!/bin/bash
 /usr/bin/journalctl -f | grep "wireguard iptables:" >> /var/log/wireguard-iptables.log
 ```
-
-
+> Now we should be able to create the `wglogger.service` file as well as the `wireguard-iptables.log` file: 
 
 ```
+$ touch /var/log/wireguard-iptables.log
 $ vi /etc/systemd/system/wglogger.service
-
 [Unit]
 Description=Pipe Wireguard Logs from journalctl to /var/log/wireguardiptables.log
 After=network.target
@@ -215,12 +214,12 @@ Restart=no
 RestartSec=1
 #
 [Install]
-WantedBy=default.target	  
-$ 
-#allow wglogger.service to be run on boot, ignoring umask
+WantedBy=default.target	
+```  
+> Finally lets allow wglogger.service to be run on boot, set permissions, and enable the service on boot. 
 $ sudo chmod u+x /etc/systemd/system/wglogger.service
 $ sudo systemctl daemon-reload
 #enable and start the wireguard logging service
-$ sudo systemctl enable promisc
-$ sudo systemctl start promisc
+$ sudo systemctl enable wglogger
+$ sudo systemctl start wglogger
 ```
