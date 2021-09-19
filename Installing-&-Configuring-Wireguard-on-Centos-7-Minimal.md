@@ -213,9 +213,11 @@ $ vi /etc/systemd/system/wglogger.service
 Description=piping wireguard Logs from journalctl to /var/log/wireguard/wireguard-iptables.log
 #
 [Service]
+Type=simple
 ExecStart=/etc/wireguard/logger.bash &>/dev/null &
 Restart=always
-RestartSec=1800s
+RestartSec=30s
+StartLimitInterval-0
 #
 [Install]
 WantedBy=default.target	
@@ -231,4 +233,11 @@ $ sudo systemctl daemon-reload
 ```
 $ sudo systemctl enable wglogger
 $ sudo systemctl start wglogger
+```
+> Let's confirm our IPtables Log Rules are working with the following:
+
+```
+$ iptables --list-rules | grep LOG
+$ tail /var/log/wireguard-iptables.log
+# this should return the latest wireguard logs
 ```
