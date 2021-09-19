@@ -216,9 +216,14 @@ RestartSec=1800s
 WantedBy=default.target	
 ```  
 > Finally lets allow wglogger.service to be run on boot, set permissions, and enable the service on boot. 
+
+```
 $ sudo chmod u+x /etc/systemd/system/wglogger.service
 $ sudo systemctl daemon-reload
-#enable and start the wireguard logging service
+```
+> Now enable and start the wireguard logging service
+
+```
 $ sudo systemctl enable wglogger
 $ sudo systemctl start wglogger
 ```
