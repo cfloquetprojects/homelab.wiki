@@ -24,6 +24,8 @@
 
 > [Install Splunk Docker Container on Ubuntu 20.04 Core](https://github.com/cfloquetprojects/homelab/wiki/Splunk-Docker-Container-on-Ubuntu-20.04)
 
+> [Input Data to Splunk Enterprise from Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Configuring-Rsyslog-Data-Input-on-Splunk-Enterprise)
+
 **Zeek Network Security Monitor:**
 > [Installing & Configuring Zeek on Ubuntu 20.04 (w/ GeoIP Dataset)](https://github.com/cfloquetprojects/homelab/wiki/Install-Zeek-on-Ubuntu-20.04-(w---GeoIP-Data))
 
