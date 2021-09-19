@@ -203,15 +203,14 @@ $ vi /etc/wireguard/logger.bash
 ```
 $ touch /var/log/wireguard-iptables.log
 $ vi /etc/systemd/system/wglogger.service
+#
 [Unit]
-Description=Pipe Wireguard Logs from journalctl to /var/log/wireguardiptables.log
-After=network.target
+Description=piping wireguard Logs from journalctl to /var/log/wireguard/wireguard-iptables.log
 #
 [Service]
-Type=oneshot
 ExecStart=/etc/wireguard/logger.bash &>/dev/null &
-Restart=no
-RestartSec=1
+Restart=always
+RestartSec=1800s
 #
 [Install]
 WantedBy=default.target	
