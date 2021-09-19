@@ -203,6 +203,27 @@ do
    sleep 5
 done
 ```
+> We need to add the `imfile` option within `/etc/rsyslog.conf` to be able to import our custom wireguard logs:
+```
+$ sudo vi /etc/rsyslog.conf
+<...>
+$ModLoad imfile
+$InputFileName /var/log/wireguard-iptables.log
+$InputFileTag processlog:
+$InputFileStateFile /tmp/processlog_state
+$InputFileSeverity info
+$InputFileFacility local7
+$InputRunFileMonitor
+```
+> In order to forward our chosen `local7` log facility, we will need to add a `*.conf` file to `/etc/rsyslog.d/`:
+
+```
+$ sudo vi /etc/rsyslog.d/yellowstone.conf
+user.notice       @logging_server_ip_address
+authpriv.*        @logging_server_ip_address
+local7.*          @logging_server_ip_address
+```
+
 > Now we should be able to create the `wglogger.service` file as well as the `wireguard-iptables.log` file: 
 
 ```
