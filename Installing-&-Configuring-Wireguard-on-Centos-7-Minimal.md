@@ -196,7 +196,12 @@ EndPoint =  public_ip_of_vpn_server:port
 ```
 $ vi /etc/wireguard/logger.bash
 #!/bin/bash
-/usr/bin/journalctl -f | grep "wireguard iptables:" >> /var/log/wireguard-iptables.log
+iterate="1"
+while [[ "$iterate" == "1" ]]
+do
+   /usr/bin/journalctl -f | grep "wireguard iptables:" >> /var/log/wireguard-iptables.log
+   sleep 5
+done
 ```
 > Now we should be able to create the `wglogger.service` file as well as the `wireguard-iptables.log` file: 
 
