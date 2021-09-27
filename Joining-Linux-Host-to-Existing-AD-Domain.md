@@ -69,7 +69,7 @@ Password for Administrator:
 
 **💣: Ensure to use the `>>` rather than a single `>` operator, to append these changes to end of the file, rather than overwriting the `/etc/sudoers file!**
 
-`$ sudo echo "administrator@domain.local ALL=(ALL) ALL" >> /etc/sudoers`
+`$ sudo echo "administrator@domain.local ALL=(ALL) ALL" | sudo tee /etc/sudoers -a`
 
 > Consider adding the entire "Domain Admins" AD Group to be local admins with the following:
 
