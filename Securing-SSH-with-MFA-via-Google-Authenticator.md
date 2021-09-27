@@ -16,7 +16,7 @@
 
 >  I then had to add the following line to the bottom of the /etc/pam.d/sshd file on the centos7 host. 
 
-**One liner:**
+**One liner:**  
 `$ sudo echo "auth required pam_google_authenticator.so" | sudo tee /etc/pam.d/sshd -a`
 
 **Manually insert the config line:**
