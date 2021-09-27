@@ -31,7 +31,7 @@ auth required pam_google_authenticator.so
  > We can do this manually, or alternatively I've included some `sed` commands that do this work for us:
 
 ```
-sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin no/g' /etc/ssh/sshd_config 
+sed -i 's/#PermitRootLogin yes/PermitRootLogin no/g' /etc/ssh/sshd_config 
 sed -i 's/ChallengeResponseAuthentication no/ChallengeResponseAuthentication yes/g' /etc/ssh/sshd_config
 ```
  > Should you choose to do this manually, here are the changed fields:
@@ -93,7 +93,7 @@ Enable rate-limiting: yes
 ```
 >  Finally we should restart sshd using the command shown below:
 
-`sudo systemctl restart sshd`
+`sudo service sshd restart`
 
 
 
