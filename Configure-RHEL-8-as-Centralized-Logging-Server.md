@@ -11,11 +11,20 @@
 > This can be easily done with the following commands, leveraging `subscription-manager` as root enter the following commands:
 
 ```
-$ subscription-manager register
+# subscription-manager register
 *enter developer account credentials*
-$ subscription-manager attach --auto
-$ subscription-manager status
+# subscription-manager attach --auto
+# subscription-manager status
 ```
 
+### Configure Firewall and SELinux to Allow UDP Traffic:
+> We will need to configure both our local firewall, as well as the SELinux package included within RHEL to allow for traffic logs to be accepted from external systems. 
 
- 
+> Let's start with the changing SELinux configuration by using `semanage` to allow rsyslog traffic over 514:
+
+`# semanage port -a -t syslogd_port_t -p tcp 514`
+
+> We also need to make this configuration change to `firewalld` by issuing the following:
+
+`# firewall-cmd --permanent --add-port=514/tcp`
+
