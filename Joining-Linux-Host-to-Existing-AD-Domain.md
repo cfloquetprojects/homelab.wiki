@@ -39,7 +39,7 @@ $ apt -y upgrade
 
 **Fedora:**
 ```
-$ sudo yum -y install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python
+$ sudo yum -y install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python3
 ```
 
 **Debian:**
