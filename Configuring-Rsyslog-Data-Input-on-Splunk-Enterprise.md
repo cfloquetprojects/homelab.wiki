@@ -6,4 +6,5 @@
 > If Rsyslog has not been configured, or you are not seeing any results within `/var/log/remote-syslog` please visit my wiki entry on [Configuring a Centralized Logging Server with Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Configure-Centralized-Logging-Server-on-CentOS-7-(w-Rsyslog))
 
 ### Add Data Inputs:
- 
+ > To add our rsyslog log folder to a Splunk index we need to go to Settings -> Data Inputs -> Files and Directories, and choose `New Local File and Directory`:
+
