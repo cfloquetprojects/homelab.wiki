@@ -3,7 +3,7 @@
 
 > I've already created a [Red Hat Developer Account](https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/registrations?client_id=rhd-web&redirect_uri=https%3A%2F%2Fdevelopers.redhat.com&state=3f6b0055-5ecb-4291-b0d4-2d44693ee41e&response_mode=fragment&response_type=code&scope=openid&nonce=2a42f4ef-ef32-476b-8fe6-85d4be794d86), which is not only free, but includes up to 16 different licenses for personal use, which is more than enough for us to get by in our lab environment. 
 
-> Today we will be installing `Nessus Essentials` which is the free license (which scans up to 16 hosts) for an enterprise grade security vulnerability scanner. 
+> Today we will be installing [Nessus Essentials](https://www.tenable.com/products/nessus/nessus-essentials) which is the free license (which scans up to 16 hosts) for an enterprise grade security vulnerability scanner. 
 
 > Downloads for Nessus Essentials can be [found here](https://www.tenable.com/downloads/nessus), and you will need to register for an activation code in order to get access to our `.rpm` file.
 
