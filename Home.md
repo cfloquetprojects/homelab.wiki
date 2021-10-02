@@ -11,6 +11,7 @@
 
 **Other:**
 > [Install & Configure DHCP Server on RHEL 8](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-DHCP-Server-on-RHEL-8)
+
 > [Install Docker on Ubuntu 20.04 Core LTS](https://github.com/cfloquetprojects/homelab/wiki/Install-Docker-on-Ubuntu-20.04-Core-LTS)
 
 > [Joining Linux Host to Existing AD Domain](https://github.com/cfloquetprojects/homelab/wiki/Joining-Linux-Host-to-Existing-AD-Domain)
@@ -49,5 +50,5 @@
 
 **Other:**
  > [EdgeMax AutoStart.bash Kickoff Script (Link to Code)](https://github.com/cfloquetprojects/homelab/blob/main/AutoStart.bash)
+
  > [Ubuntu Plex Docker Kickoff Script](https://github.com/cfloquetprojects/homelab/blob/main/Docker/Plex/PlexDockerKickoff.bash)
- > [
