@@ -10,6 +10,7 @@
 > [Installing GNS3 on ESXi 6.7](https://github.com/cfloquetprojects/homelab/wiki/Installing-GNS3-with-Web-Interface)
 
 **Other:**
+> [Install & Configure DHCP Server on RHEL 8](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-DHCP-Server-on-RHEL-8)
 > [Install Docker on Ubuntu 20.04 Core LTS](https://github.com/cfloquetprojects/homelab/wiki/Install-Docker-on-Ubuntu-20.04-Core-LTS)
 
 > [Joining Linux Host to Existing AD Domain](https://github.com/cfloquetprojects/homelab/wiki/Joining-Linux-Host-to-Existing-AD-Domain)
