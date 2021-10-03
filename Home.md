@@ -41,6 +41,8 @@
 > [Configuring Splunk Receiver for Pi-Hole Logs](https://github.com/cfloquetprojects/homelab/wiki/Configure-Splunk-Receiver-for-Pi-Hole-Logs)
 
 **Other:**
+> [Installing & Configuring Nessus Essentials on RHEL 8](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Nessus-on-RHEL-8)
+
 > [ZeroTier VPN Basics](https://github.com/cfloquetprojects/homelab/wiki/ZeroTier-Initial-Config-&-Network-Creation)
 
 > [Securing SSH with MFA via Google Authenticator on Linux](https://github.com/cfloquetprojects/homelab/wiki/Securing-SSH-with-MFA-via-Google-Authenticator)
