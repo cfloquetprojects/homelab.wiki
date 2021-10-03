@@ -63,6 +63,7 @@ lease 1.2.3.4 {
   hardware ethernet AA:BB:CC:DD:EE:FF;
 }
 ```
+> I've since written a simple `bash` script that can take the hostname, MAC address, and desired IPv4 address of a new DHCP reservation and automatically at the necessary fields into the correct files. [Check it out here](https://github.com/cfloquetprojects/homelab/blob/main/dhcpReservation.bash). 
 
 > Now let's copy the provided `dhcpd.service` file to our `/etc/systemd/system/` folder to run it on boot:
 
