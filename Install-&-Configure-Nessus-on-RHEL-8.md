@@ -21,3 +21,19 @@
 > We will also need to ship both our `.rpm` file and it's associated SHA256 checksum for integrity checks. Ensure that you have both files in your dedicated Nessus users' home directory prior to moving on. 
 
 ### Installing Nessus Essentials:
+> We can confirm the integrity of our installation file by issuing the `sha256sum` command and comparing the returned value to the value available on Tenables' download site. 
+
+`$ sha256sum Nessus-8.15.2-es8.x86_64.rpm`
+> Now we are able to install Nessus Essentials from the `.rpm` file using `localinstall`:
+
+`$ sudo yum -y localinstall ./Nessus-8.15.2-es8.x86_64.rpm`
+> Once the installation has finished, we should enable and start the `nessusd` service:
+
+```
+$ sudo systemctl enable nessusd
+$ sudo systemctl start nessusd
+```
+> The last bit of configuration is simply to add the nessus service to our existing firewall rules, which can be done using the following command:
+
+`$ sudo firewall-cmd --permanent --add-service=nessus`
+> Our Nessus Essentials vulnerability scanner should now be reachable at `https://IP_OF_NESSUS_HOST:8834`
