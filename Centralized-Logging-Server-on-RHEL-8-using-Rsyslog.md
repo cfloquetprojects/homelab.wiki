@@ -24,7 +24,9 @@
 
 > Next we can add a shorter but more specific/granular `.conf` file to `/etc/rsyslog.d/` on our centralized logging server, a good template for which I've also [uploaded for public use here](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/rsyslog.conf)
 
-### Configure Firewall and SELinux to Allow UDP Traffic:
+> That's it! As always, we can expand/change these `.conf` files to better fit our needs in the future, but for right now let's press on to permit these logs to be sent/ingested using the `semanage` utility...
+
+### Configure Firewall and SELinux to Allow Log Traffic:
 > We will need to configure both our local firewall, as well as the SELinux package included within RHEL (if you're distro doesn't include the `semanage` command I've included the command below to install it) to allow for traffic logs to be accepted from external systems. 
 
 > First let's check that the `semanage` utility is installed, and if it's not, we can add it with the following:
@@ -39,10 +41,29 @@
 ~]# setenforce 0
 ~]# systemctl restart rsyslog
 ```
+> You should now see logs appearing within `/var/log/remote-syslog/`, which means that your log flow is currently working, congratulations! Now using `setenforce` re-enable SELinux, and we can proceed creating permissive rules which will allow SELinux to accept our log traffic. 
 
-> Let's start with the changing SELinux configuration by using `semanage` to allow rsyslog traffic over 514:
+> Let's look at what ports `SELinux` allows by default for hosts supporting `syslogd`:
 
-`# semanage port -a -t syslogd_port_t -p tcp 514`
+```
+~]# semanage port -l | grep syslogd
+syslogd_port_t                 tcp      6514, 601
+syslogd_port_t                 udp      514, 6514, 601
+```
+> We can see that 514/udp is allowed, but we will need to allow 514 for both TCP and UDP before continuing. 
+
+> Rather than using the `-a` flag for _adding_ a rule, we will use the `-m` flag to _modify_ an existing rule on **both the server and the client hosts**:
+
+```
+~]# semanage port -m -t syslogd_port_t -p tcp 514
+```
+> Now we will authorize the `/etc/rsyslog.d/` directory in SELinux, which will allow it to read our `.conf` file:
+
+```
+~]# semanage fcontext -a -t syslog_conf_t "/etc/rsyslog.d/"
+~]#
+~]#
+```
 
 > We also need to make this configuration change to `firewalld` by issuing the following:
 
