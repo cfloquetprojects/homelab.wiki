@@ -61,11 +61,15 @@ syslogd_port_t                 udp      514, 6514, 601
 
 ```
 ~]# semanage fcontext -a -t syslog_conf_t "/etc/rsyslog.d/"
-~]#
-~]#
+~]# restorecon -R -v /etc/rsyslog.d/
+~]# semanage fcontext -a -t etc_t "/etc/rsyslog.d"
+~]# restorecon -v /etc/rsyslog.d
 ```
 
-> We also need to make this configuration change to `firewalld` by issuing the following:
+> All that is left to do at this point is creating granular firewall rules on the centralized logging server to allow the inbound traffic:
 
-`# firewall-cmd --permanent --add-port=514/tcp`
+```
+~]# firewall-cmd --permanent --add-rich-rule 'rule family="ipv4" source address="123.123.123.0/24" port port="514" protocol="tcp" accept'
+~]# firewall-cmd --permanent --add-rich-rule 'rule family="ipv4" source address="123.123.123.0/24" port port="514" protocol="tcp" accept'
+```
 
