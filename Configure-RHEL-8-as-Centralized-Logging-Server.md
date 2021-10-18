@@ -28,3 +28,6 @@
 
 `# firewall-cmd --permanent --add-port=514/tcp`
 
+> Now we are able to configure how rsyslog stores and organizes these logs with a `.conf` file:
+
+> Here is a [direct link](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/rsyslog.conf) to an `rsyslog.conf` that provides a good baseline for what a centralized rsyslog server should offer. 
