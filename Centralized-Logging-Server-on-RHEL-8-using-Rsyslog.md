@@ -17,8 +17,28 @@
 # subscription-manager status
 ```
 
+### Setting up our `.conf` files:
+ > We will be using a `.conf` file on both our client and server, which will define which logs we would like to forward, how they will be forwarded, and how they will be stored on the centralized logging server. 
+
+> Let's start by adding a `.conf` file to our client within `/etc/rsyslog.d/`, in our case we will be using a file I found and updated that I have [uploaded for use here](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/zeek-ids-rsyslog.conf)
+
+> Next we can add a shorter but more specific/granular `.conf` file to `/etc/rsyslog.d/` on our centralized logging server, a good template for which I've also [uploaded for public use here](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/rsyslog.conf)
+
 ### Configure Firewall and SELinux to Allow UDP Traffic:
-> We will need to configure both our local firewall, as well as the SELinux package included within RHEL to allow for traffic logs to be accepted from external systems. 
+> We will need to configure both our local firewall, as well as the SELinux package included within RHEL (if you're distro doesn't include the `semanage` command I've included the command below to install it) to allow for traffic logs to be accepted from external systems. 
+
+> First let's check that the `semanage` utility is installed, and if it's not, we can add it with the following:
+
+`~]# yum -y install policycoreutils-python`
+
+> An important step in the process of setting up/configuring a syslog client/server relationship is simply confirming a working connection between the two distinct parties by _temporarily_ disabling `SELinux`:
+
+```
+~]# getenforce 
+1
+~]# setenforce 0
+~]# systemctl restart rsyslog
+```
 
 > Let's start with the changing SELinux configuration by using `semanage` to allow rsyslog traffic over 514:
 
@@ -28,6 +48,3 @@
 
 `# firewall-cmd --permanent --add-port=514/tcp`
 
-> Now we are able to configure how rsyslog stores and organizes these logs with a `.conf` file:
-
-> Here is a [direct link](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/rsyslog.conf) to an `rsyslog.conf` that provides a good baseline for what a centralized rsyslog server should offer. 
