@@ -86,6 +86,11 @@ log-queries=extra
 
 ![11](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/11.png)
 
+### Configuring Pi-Hole DNS App for Splunk:
+> In order to ingest/visualize data from our Pi-Hole DNS Server, we need to configure the `Pi-Hole DNS Add-On` that we installed earlier in this lab, shown below is a screenshot of how to add a new account. 
+
+> Keep in mind that we will be using the API from our pi-hole web server to get some key statistics from that server, but we will also be ingesting logs directly from our Universal Forwarder.
+
 
 
 
