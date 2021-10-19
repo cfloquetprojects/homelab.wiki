@@ -5,7 +5,26 @@
 ### Configuring Pi-Hole for sending logs to Splunk:
 > Ensure you install the Splunk Universal Forwarder on Pi-Hole using [a guide I recently created](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux)
 
-> Next SSH into your Pi-Hole and add the following configuration by creating a new `.conf` file:
+> Next SSH into your Pi-Hole and add the following configuration by creating/updating a couple `.conf` files:
+
+> First, let's update the `inputs.conf` file found at `/opt/splunkforwarder/etc/system/local/inputs.conf`:
+
+```
+$ vi /opt/splunkforwarder/etc/system/local/inputs.conf
+[monitor:///var/log/pihole.log]
+disabled = 0
+sourcetype = pihole
+
+#optionally specify an index, if configured.
+index = dns
+[monitor:///var/log/pihole-FTL.log]
+disabled = 0
+sourcetype = pihole:ftl
+
+#name our index
+index = pihole-dns 
+```
+> Next we need to create/modify a .conf file within our `dnsmasq.d` directory on the pihole host:
 
 ```
 $ vi /etc/dnsmasq.d/02-pihole-splunk.conf
@@ -69,7 +88,8 @@ log-queries=extra
 
 ![11](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/11.png)
 
-
+### Configure Pi-Hole DNS Server for Forwarding Logs:
+> make 
 
 
 
