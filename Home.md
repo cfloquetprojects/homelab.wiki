@@ -24,8 +24,6 @@
 **Splunk Enterprise:**
 > [Install Splunk Universal Forwarder on Linux](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux)
 
-> [Install Splunk Docker Container on Ubuntu 20.04 Core](https://github.com/cfloquetprojects/homelab/wiki/Splunk-Docker-Container-on-Ubuntu-20.04)
-
 > [Input Data to Splunk Enterprise from Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Configuring-Rsyslog-Data-Input-on-Splunk-Enterprise)
 
 > [Centralized Logging Server on RHEL 8 using Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Centralized-Logging-Server-on-RHEL-8-using-Rsyslog)
