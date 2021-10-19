@@ -14,13 +14,11 @@ $ vi /opt/splunkforwarder/etc/system/local/inputs.conf
 [monitor:///var/log/pihole.log]
 disabled = 0
 sourcetype = pihole
+index=pihole-dns
 
-#optionally specify an index, if configured.
-index = dns
 [monitor:///var/log/pihole-FTL.log]
 disabled = 0
 sourcetype = pihole:ftl
-
 #name our index
 index = pihole-dns 
 ```
@@ -88,8 +86,7 @@ log-queries=extra
 
 ![11](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/GuideImgs/11.png)
 
-### Configure Pi-Hole DNS Server for Forwarding Logs:
-> make 
+
 
 
 
