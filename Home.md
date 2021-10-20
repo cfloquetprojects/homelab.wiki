@@ -29,6 +29,8 @@
 > [Centralized Logging Server on RHEL 8 using Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Centralized-Logging-Server-on-RHEL-8-using-Rsyslog)
 
 **Zeek Network Security Monitor:**
+> [Installing & Configuring Zeek NSM and Suricata IDS on RHEL 8](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Zeek-NSM-and-Suricata-IDS-on-RHEL-8)
+
 > [Installing & Configuring Zeek on Ubuntu 20.04 (w/ GeoIP Dataset)](https://github.com/cfloquetprojects/homelab/wiki/Install-Zeek-on-Ubuntu-20.04-(w---GeoIP-Data))
 
 **DNS Ad-Blocking with Pi-Hole:**
