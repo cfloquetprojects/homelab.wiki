@@ -21,4 +21,16 @@
 
 `Install-AdcsCertificationAuthority -CAType StandaloneRootCa -CACommonName Company-RootCA -ValidityPeriodUnits 5`
 
+> Our Root CA is now installed, we just have some configuration left to do, starting with reiterating our choice for the length of the Root CA to be 5 years:
 
+```
+certutil -setreg CA\ValidityPeriod "Years"
+certutil -setreg CA\ValidityPeriodUnits 30
+```
+
+> The DSConfigDN and DSDomainDN are important parameters for adding an domain joined Enterprise Subordinate CA (which we will do later on) So you need to replace the “DC=” values with your actual AD Domain values:
+
+```
+certutil -setreg CA\DSConfigDN "CN=Configuration,DC=intra,DC=domain,DC=ch"
+certutil -setreg CA\DSDomainDN "DC=intra,DC=domain,DC=ch"
+```
