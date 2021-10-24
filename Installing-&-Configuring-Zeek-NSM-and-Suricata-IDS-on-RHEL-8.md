@@ -11,13 +11,51 @@
 > We will be using mirrored ports (using a managed switch) to sniff network traffic for both our `Zeek` and `Suricata` appliances. 
 
 ### Installing Suricata:
-dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
-yum -y copr enable @oisf/suricata-6.0
-yum -y update
-mkdir -p /opt/suricata
-chown -R suricata:suricata /opt/suricata/
-cronjob -e
-<..>
+> We can install Suricata from source for a more lengthy installation, but gives us the ability to check the GPG signature of the source to verify a secure source for the installation (all suricata downloads are found at the [Open InfoSec Fountation Website](https://www.openinfosecfoundation.org/download/) which has a current release as well as past ones). 
+
+```
+$ mkdir /opt/suricata && cd /opt/suricata
+$ wget https://www.openinfosecfoundation.org/download/suricata-current.tar.gz
+$ wget https://www.openinfosecfoundation.org/download/suricata-current.tar.gz.sig
+$ gpg --verify suricata-current.tar.gz.sig suricata-current.tar.gz
+```
+> We should see both a `Good signature` message, as well as a `WARNING` one considering we haven't actually imported the authors signing certificate into our own personal GPG server, this is out of scope for this lab however. 
+
+> Now we can unzip the `suricata-current.tar.gz` package:
+
+```
+$ tar -xvzf suricata-current.tar.gz*
+$ cd suricata-current
+```
+> If we are just looking for intrustion detection features, we can use the following command to configure the suricata install:
+
+`$ ./configure --prefix=/opt --sysconfdir=/etc --localstatedir=/var`
+
+> However if we are looking to include the Intrusion Prevention System (IPS) that is available for Suricata, we can do so by installing a few extra packages:
+
+```
+$ sudo yum -y install libnetfilter-queue-dev libnetfilter-queue1 libnfnetlink-dev
+$ ./configure --enable-nfqueue --prefix=/usr --sysconfdir=/etc --localstatedir=/var
+$ make
+$ make install
+```
+> If you are looking for a more simple/quicker installation, the binaries are at your disposal:
+
+```
+$ dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+$ yum -y copr enable @oisf/suricata-6.0
+$ yum -y update
+```
+
+
+
+
+$ mkdir -p /opt/suricata
+$ chown -R suricata:suricata /opt/suricata/
+
+
+
+$ cronjob -e
 * 0-23 * * * /usr/sbin/logrotate -f /etc/logrotate.conf > /dev/null 2>1&
 # remove old gzip files every hour
 5 0-23 * * * /root/scripts/remove_suricata.sh > /dev/null 2>1&
