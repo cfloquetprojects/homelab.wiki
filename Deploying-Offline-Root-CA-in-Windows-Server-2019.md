@@ -23,6 +23,10 @@
 
 `PS> Add-WindowsFeature -Name ADCS-Cert-Authority -IncludeManagementTools`
 
+> It may be nessecary to reboot the server for the installed roles/features to take effect. 
+
+### Post-Install Configuration of ADCS:
+
 > Upon a restart of the Windows Server, we should see the familiar alert that a newly installed feature/role is ready for configuration within `Windows Server Desktop 2019`:
 
 > Start the GUI Wizard for configuring Active Directory Certificate Services (ADCS) (shown below):
@@ -64,6 +68,47 @@
 > Finally we need to choose the location of the certificate services database, as well as the logs location, which can be configured for a specific environment but for now we will keep it at `C:\Windows\System32\Certlog`:
 
 #11
+
+> Before deploying our configuration there will be a page to review the configuration, which should look similar to the one shown below, hit `Configure` once you have confirmed the settings:
+
+#12
+
+> You should now see a notification indicating the successful configuration of ADCS on Windows Server Manager:
+
+#13
+
+### Configuring CA Extensions
+> The next step is to configure our `Certificate Revocation List (CRL)` Distribution Point, which by default use both `ldap://` as well as `file://` locations, but since this server will remain offline most of the time, so we will need to apply some additional configuration. 
+
+> Begin this configuration by going to ADCS within Windows Server Manager, and going into the Certificate Authority management:
+
+#14
+
+> Right click on the specific CA (name of which you defined earlier) you will be configuring, and click on `View Certificate` and navigate to the `Details` tab to confirm the settings are applied which you configured earlier, shown below:
+
+#15
+
+> Next we can begin configuration of our CA extensions by going to the `Extensions` tab within our existing CA properties screen:
+
+> Before adding our `Subordinate CA` as a distribution point, ensure that ‘Publish CRLs to this location’ and ‘Publish Delta CRLs to this location’ are selected on the default `C:\Windows\System32\CertSrv\CertEnroll` location, which should be the default setting. 
+
+> Additionally, for each existing distribution point (DP), remove any check marks enabled for `Include in CRLs`
+
+> Now we should be ready to add the correct DP to our Root CA, which can be done by adding a new entry within the `CRL Distribution Point (DP)` extension:
+> Note: I have only copied the existing location configuration and replaced <ServerDNSName> with the FQDN of the `Subordinate CA` that we will be installing later on. 
+> EX: `http://<ServerDNSName>/CertEnroll/<CaName><CRLNameSuffix><DeltaCRLAllowed>.crl`
+> to: `http://yourSubCAFQDN.domain.com/CertEnroll/<CaName><CRLNameSuffix><DeltaCRLAllowed>.crl`
+
+#16
+
+> Now that we have configured the `CRL Distribution Point`, we need to configure the `Authority Information Access (AIA) locations` for the CA:
+> We will need to do a similar task of unchecking `Include in the AIA extensions of issued certificates for all existing locations`, copying the existing `http://` location, and adding a new one while changing the `<ServerDNSName>` field to the FQDN of the `Subordinate CA`:
+
+#17
+
+> You should be prompted to restart Active Directory Certificate Services (ADCS) for the changes to take effect, which you should do immediately. 
+
+
 
 # Later
 
