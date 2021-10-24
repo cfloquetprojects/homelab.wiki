@@ -10,7 +10,7 @@
 
 > Be sure to set the proper hostnames of both your `Subordinate CA` as well as your `Root CA`, as these cannot be changed once ADCS has been installed on the server. 
 
-> Retrieved all necessary updates (as well as automatic ones if needed), and enabled remote management of this host. 
+> Retrieved all necessary updates (as well as automatic ones if needed)
 
 ### Installing Active Directory Certificate Services (ADCS) on Windows Server Core 2019:
 > After our root CA is networked and updated, we are able to add the ADCS feature by going to `Manage > Add Roles and Features > Role-based Installation`
