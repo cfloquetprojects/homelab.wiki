@@ -2,6 +2,8 @@
 **Active Directory Certificate Services**:
 > [Deploying an Offline Root CA on Windows Server 2019](https://github.com/cfloquetprojects/homelab/wiki/Deploying-Offline-Root-CA-in-Windows-Server-2019)
 
+> [Installing Subordinate Issuing Certificate Authority on Windows Server 2019](https://github.com/cfloquetprojects/homelab/wiki/Installing-Subordinate-Issuing-Certificate-Authority-on-Windows-Server-2019)
+
 > [Employing ADCS to Secure Web Server Communciations](https://github.com/cfloquetprojects/homelab/wiki/Employing-ADCS-to-Secure-Network-Communications)
 
 **Ubiquiti EdgeMax:**
