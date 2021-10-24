@@ -29,7 +29,7 @@ $ cd suricata-current
 ```
 > If we are just looking for intrustion detection features, we can use the following command to configure the suricata install:
 
-`$ ./configure --prefix=/opt --sysconfdir=/etc --localstatedir=/var`
+`$ ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var`
 
 > However if we are looking to include the Intrusion Prevention System (IPS) that is available for Suricata, we can do so by installing a few extra packages:
 
@@ -46,37 +46,42 @@ $ dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noa
 $ yum -y copr enable @oisf/suricata-6.0
 $ yum -y update
 ```
+> If you haven't already, we can create the `/opt/suricata` folder and give ownership to `suricata`:
 
-
-
-
-$ mkdir -p /opt/suricata
+```
+$ mkdir -p /opt/suricata/scripts
 $ chown -R suricata:suricata /opt/suricata/
+```
 
+> Log management will be important, so let's create a `cronjob` that will rotate logs and do other maintenance:
 
-
+```
 $ cronjob -e
 * 0-23 * * * /usr/sbin/logrotate -f /etc/logrotate.conf > /dev/null 2>1&
 # remove old gzip files every hour
-5 0-23 * * * /root/scripts/remove_suricata.sh > /dev/null 2>1&
-# Suricata rule update - /var/lib/suricata/rules
+5 0-23 * * * /opt/suricata/scripts/remove_suricata.sh > /dev/null 2>1&
+# suricata rule update - stored under /var/lib/suricata/rules
 0 12 * * * /usr/bin/suricata-update update --reload-command
 "/usr/bin/systemctl kill -s USR2 suricata" > /var/log/suricataupdate.log 2>&1
-<..>
-suricata-update update-sources
-suricata-update list-sources
-cd /etc/suricata
-wget https://raw.githubusercontent.com/OISF/suricataupdate/master/suricata/update/configs/disable.conf
-wget https://raw.githubusercontent.com/OISF/suricataupdate/master/suricata/update/configs/treshold.in
-# prevent errors when starting suricata by adding disable.conf
-vi /etc/suricata/disable.conf
-<..>
+```
+> Let's update suricata with the latest rules from [Proofpoints' Emerging Threats Ruleset](https://rules.emergingthreats.net/open/suricata/rules/):
+
+```
+$ suricata-update update-sources
+$ suricata-update list-sources
+```
+
+> It's important to add `disable.conf` to prevent errors when starting Suricata:
+```
+$ vi /etc/suricata/disable.conf
 group: modbus
 group: dnp3
-<..>
-# setup our logrotate file for suricata
+```
+> Now that we have defined our log rotation script in a `cronjob`, lets setup our logrotate file for Suricata:
+
+```
 $  vi /etc/logrotate.d/suricata
-/opt/suricata/*.log /opt/suricata/*.json
+/var/log/suricata/*.log /var/log/suricata/*.json
 {
  daily
  rotate 3
@@ -92,36 +97,40 @@ $  vi /etc/logrotate.d/suricata
 2>/dev/null` 2>/dev/null || true
  endscript
 }
-# create a script to regularly remove zipped suricata files
-$ mkdir /opt/suricata/scripts
+```
+> Now we need to create a script to regularly remove zipped Suricata logs, and give permissions to allow other users to read these logs (will be forwarding them to a Splunk SIEM later on):
+
+```
 $ vi /opt/suricata/scripts/clean-suricata.bash
-#!/bin/sh
-# 10/23/2021
+#!/bin/bash
 /usr/bin/rm -f /opt/suricata/eve.json-*.gz
 /usr/bin/rm -f /opt/suricata/fast.log-*.gz
 /usr/bin/rm -f /opt/suricata/stats.log-*.gz
 /usr/bin/rm -f /opt/suricata/suricata.log-*.gz
 $ chmod 755 /opt/suricata/scripts/clean-suricata.bash
+$ chmod 755 -R /var/log/suricata/
+```
+> Finally we need to update suricata.yaml to match the correct network interface, monitored network(s) ranges and log directory. Replace all the instances of eth0 with the actual interface. 
 
-# update suricata.yml to match the correct network interface, monitored network(s) ranges and log
-directory. Replace all the instances of eth0 with the actual interface. 
+> Hint: Use the search function (/) in vim text editor to find all instances of `eth0` and replace with the appropriate interface.
+
+```
 $ vi /etc/suricata/suricata.yaml
-
 HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
 af-packet:
  - interface: **monitoring interface**
 # The default logging directory. Any log or output file will be
 # placed here if it's not specified with a full path name. This can be
 # overridden with the -l command line parameter.
-default-log-dir: /opt/suricata/
+default-log-dir: /var/log/suricata/
 ##
 ## Configure Suricata to load Suricata-Update managed rules.
 ##
 default-rule-path: /var/lib/suricata/rules
 rule-files:
  - suricata.rules
+```
 
-chmod 644 -R /var/log/suricata/
 
 $ systemctl daemon-reload
 $ systemctl enable suricata
