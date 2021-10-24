@@ -39,23 +39,23 @@
 
 > Since this is our Root CA, we really only have one role to configure (that will change for the Enterprise Subordinate CA), which is the `Certificate Authority` role:
 
-![4](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/4.png)
+![4](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/4.PNG)
 
 > When specifying the setup type of the CA, we are forced to choose `Standalone CA` since we will not be joining our Root CA to any domain (for security reasons). 
 
-![5](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/5.png)
+![5](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/5.PNG)
 
 > Be sure to mark this CA as your `Root CA`, rather than the `Subordinate CA` that we will be installing/configuring later on. 
 
-![6](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/6.png)
+![6](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/6.PNG)
 
 > Since this is the first CA we have deployed in our environment, we don't have an existing private key to use, so we will need to create a new one:
 
-![7](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/7.png)
+![7](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/7.PNG)
 
 > After choosing to create a new private key, we have the option or selecting the cryptographic provider and hash algorithm. It's important to remember that Windows has since [deprecated the use of SHA1 hashing algorithms](https://social.technet.microsoft.com/wiki/contents/articles/32288.windows-enforcement-of-sha1-certificates.aspx) so we will need to use at the very least a SHA256 hashing algorithm:
 
-![8](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/8.png)
+![8](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/8.PNG)
 
 > Let's specify the name of our Root CA, which should ideally follow a simple, meaningful naming convention:
 
@@ -63,11 +63,11 @@
 
 > One of the last steps in configuration is choosing the validity period for the Root CA, the default period is typically 5 years, but I'm going to choose 1 year for the context of this lab. 
 
-![10](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/10.png)
+![10](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/10.PNG)
 
 > Finally we need to choose the location of the certificate services database, as well as the logs location, which can be configured for a specific environment but for now we will keep it at `C:\Windows\System32\Certlog`:
 
-![11](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/11.png)
+![11](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/11.PNG)
 
 > Before deploying our configuration there will be a page to review the configuration, which should look similar to the one shown below, hit `Configure` once you have confirmed the settings:
 
