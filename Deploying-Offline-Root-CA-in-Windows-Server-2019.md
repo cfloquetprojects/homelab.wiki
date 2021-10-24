@@ -17,7 +17,7 @@
 
 > Select your local server to install ADCS on, and on the next page check `Active Directory Certificate Services` (shown below):
 
-#picture
+![1](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/1.png)
 
 > We are also able to install ADCS using a simple one-liner using an escalated powershell, if you'd prefer that method:
 
@@ -31,62 +31,62 @@
 
 > Start the GUI Wizard for configuring Active Directory Certificate Services (ADCS) (shown below):
 
-#2
+![2](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/2.png)
 
 > Now we are able to set the credentials that will be used when doing the initial configuration of ADCS, in our case for this standalone Root CA, we will be using the local Administrator account to authenticate:
 
-#3
+![3](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/3.png)
 
 > Since this is our Root CA, we really only have one role to configure (that will change for the Enterprise Subordinate CA), which is the `Certificate Authority` role:
 
-#4
+![4](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/4.png)
 
 > When specifying the setup type of the CA, we are forced to choose `Standalone CA` since we will not be joining our Root CA to any domain (for security reasons). 
 
-#5
+![5](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/5.png)
 
 > Be sure to mark this CA as your `Root CA`, rather than the `Subordinate CA` that we will be installing/configuring later on. 
 
-#6
+![6](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/6.png)
 
 > Since this is the first CA we have deployed in our environment, we don't have an existing private key to use, so we will need to create a new one:
 
-#7
+![7](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/7.png)
 
 > After choosing to create a new private key, we have the option or selecting the cryptographic provider and hash algorithm. It's important to remember that Windows has since [deprecated the use of SHA1 hashing algorithms](https://social.technet.microsoft.com/wiki/contents/articles/32288.windows-enforcement-of-sha1-certificates.aspx) so we will need to use at the very least a SHA256 hashing algorithm:
 
-#8
+![8](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/8.png)
 
 > Let's specify the name of our Root CA, which should ideally follow a simple, meaningful naming convention:
 
-#9
+![9](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/9.png)
 
 > One of the last steps in configuration is choosing the validity period for the Root CA, the default period is typically 5 years, but I'm going to choose 1 year for the context of this lab. 
 
-#10
+![10](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/10.png)
 
 > Finally we need to choose the location of the certificate services database, as well as the logs location, which can be configured for a specific environment but for now we will keep it at `C:\Windows\System32\Certlog`:
 
-#11
+![11](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/11.png)
 
 > Before deploying our configuration there will be a page to review the configuration, which should look similar to the one shown below, hit `Configure` once you have confirmed the settings:
 
-#12
+![12](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/12.png)
 
 > You should now see a notification indicating the successful configuration of ADCS on Windows Server Manager:
 
-#13
+![13](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/13.png)
 
 ### Configuring CA Extensions
 > The next step is to configure our `Certificate Revocation List (CRL)` Distribution Point, which by default use both `ldap://` as well as `file://` locations, but since this server will remain offline most of the time, so we will need to apply some additional configuration. 
 
 > Begin this configuration by going to ADCS within Windows Server Manager, and going into the Certificate Authority management:
 
-#14
+![14](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/14.png)
 
 > Right click on the specific CA (name of which you defined earlier) you will be configuring, and click on `View Certificate` and navigate to the `Details` tab to confirm the settings are applied which you configured earlier, shown below:
 
-#15
+![15](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/15.png)
 
 > Next we can begin configuration of our CA extensions by going to the `Extensions` tab within our existing CA properties screen:
 
@@ -99,26 +99,26 @@
 > EX: `http://<ServerDNSName>/CertEnroll/<CaName><CRLNameSuffix><DeltaCRLAllowed>.crl`
 > to: `http://yourSubCAFQDN.domain.com/CertEnroll/<CaName><CRLNameSuffix><DeltaCRLAllowed>.crl`
 
-#16
+![16](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/16.png)
 
 > Now that we have configured the `CRL Distribution Point`, we need to configure the `Authority Information Access (AIA) locations` for the CA:
 > We will need to do a similar task of unchecking `Include in the AIA extensions of issued certificates for all existing locations`, copying the existing `http://` location, and adding a new one while changing the `<ServerDNSName>` field to the FQDN of the `Subordinate CA`:
 
-#17
+![17](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/17.png)
 
 > You should be prompted to restart Active Directory Certificate Services (ADCS) for the changes to take effect, which you should do immediately. 
 
 > Once it has restarted, exit out of the CA properties and navigate to the `Revoked Certificates` node to configure the `CRL Publication Interval` for the `Root CA` to be 1 year:
 
-#18
+![18](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/18.png)
 
 > Now that we have configured our `CRL Publishing Interval` we can publish our revoked certificates, shown below:
 
-#19
+![19](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/19.png)
 
 > If the certificates were successfully published, we should be able to view them via the directory we configured earlier on `C:\Windows\System32\CertSrv\CertEnroll` and view the CRL as well as the root CA certificate.
 
-#20
+![20](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/20.png)
 
 > We have now successfully deployed a new offline root CA, and can move onto [Step 2]() which is installing the domain-joined `Enterprise Subordinate CA` which will have an IIS web server installed for issuing certificates on demand. 
 
