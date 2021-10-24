@@ -23,5 +23,7 @@ Web-Request-Monitor, Web-Http-Tracing, Web-Stat-Compression, Web-Filtering, `
 Web-Windows-Auth, Web-ASP, Web-ISAPI-Ext
 ```
 
-> However if you prefer to use GUI, the steps are shown below:
+> Even though a reboot isn't technically necessary for these changes to go into effect, for the purposes of consistency and avoiding any mishaps we can reboot before moving onto the next step. 
+
+> While our `Subordinate/Issuing CA` is rebooting, now is the time to make sure we have a proper 
 
