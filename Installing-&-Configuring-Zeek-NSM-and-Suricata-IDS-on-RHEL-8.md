@@ -130,9 +130,19 @@ default-rule-path: /var/lib/suricata/rules
 rule-files:
  - suricata.rules
 ```
+> Additonally, if you installed Suricata using an `rpm`, you will need to also change the interface found in the `/etc/sysconfig/suricata` file:
 
+```
+$ vi cat /etc/sysconfig/suricata
+<..>
+OPTIONS="-i *insert_monitoring_interface* --user suricata "
+```
+> Now we are ready to reload the daemon, and start our Suricata Network Intrusion Detection System (NIDS):
 
+```
 $ systemctl daemon-reload
 $ systemctl enable suricata
 $ systemctl start suricata
 $ systemctl status suricata
+```
+
