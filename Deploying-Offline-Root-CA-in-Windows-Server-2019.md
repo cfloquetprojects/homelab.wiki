@@ -96,8 +96,10 @@
 
 > Now we should be ready to add the correct DP to our Root CA, which can be done by adding a new entry within the `CRL Distribution Point (DP)` extension:
 > Note: I have only copied the existing location configuration and replaced <ServerDNSName> with the FQDN of the `Subordinate CA` that we will be installing later on. 
-> EX: `http://<ServerDNSName>/CertEnroll/<CaName><CRLNameSuffix><DeltaCRLAllowed>.crl`
-> to: `http://yourSubCAFQDN.domain.com/CertEnroll/<CaName><CRLNameSuffix><DeltaCRLAllowed>.crl`
+
+>**EX:**
+> - Default of `http://<ServerDNSName>/CertEnroll/<CaName><CRLNameSuffix><DeltaCRLAllowed>.crl`
+> - to: `http://yourSubCAFQDN.domain.com/CertEnroll/<CaName><CRLNameSuffix><DeltaCRLAllowed>.crl`
 
 ![16](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/16.png)
 
