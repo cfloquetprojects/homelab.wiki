@@ -1,4 +1,8 @@
 ### Routing & Infrastructure:
+**Active Directory Certificate Services**:
+[Deploying an Offline Root CA on Windows Server 2019]()
+
+
 **Ubiquiti EdgeMax:**
  > [EdgeRouter Initial Setup & Config](https://github.com/cfloquetprojects/homelab/wiki/Ubiquiti-EdgeRouter-X:-Initial-Setup-&-Config)  
 
