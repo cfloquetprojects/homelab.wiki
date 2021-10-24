@@ -108,23 +108,17 @@
 
 > You should be prompted to restart Active Directory Certificate Services (ADCS) for the changes to take effect, which you should do immediately. 
 
+> Once it has restarted, exit out of the CA properties and navigate to the `Revoked Certificates` node to configure the `CRL Publication Interval` for the `Root CA` to be 1 year:
 
+#18
 
-# Later
+> Now that we have configured our `CRL Publishing Interval` we can publish our revoked certificates, shown below:
 
-> Our Root CA is now installed, we just have some configuration left to do, starting with reiterating our choice for the length of the Root CA to be 5 years:
+#19
 
+> If the certificates were successfully published, we should be able to view them via the directory we configured earlier on `C:\Windows\System32\CertSrv\CertEnroll` and view the CRL as well as the root CA certificate.
 
+#20
 
+> We have now successfully deployed a new offline root CA, and can move onto [Step 2]() which is installing the domain-joined `Enterprise Subordinate CA` which will have an IIS web server installed for issuing certificates on demand. 
 
-```
-certutil -setreg CA\ValidityPeriod "Years"
-certutil -setreg CA\ValidityPeriodUnits 5
-```
-
-> The DSConfigDN and DSDomainDN are important parameters for adding an domain joined Enterprise Subordinate CA (which we will do later on) So you need to replace the “DC=” values with your actual AD Domain values:
-
-```
-certutil -setreg CA\DSConfigDN "CN=Configuration,DC=intra,DC=domain,DC=ch"
-certutil -setreg CA\DSDomainDN "DC=intra,DC=domain,DC=ch"
-```
