@@ -45,7 +45,25 @@
 
 #6
 
-> 
+> Since this is the first CA we have deployed in our environment, we don't have an existing private key to use, so we will need to create a new one:
+
+#7
+
+> After choosing to create a new private key, we have the option or selecting the cryptographic provider and hash algorithm. It's important to remember that Windows has since [deprecated the use of SHA1 hashing algorithms](https://social.technet.microsoft.com/wiki/contents/articles/32288.windows-enforcement-of-sha1-certificates.aspx) so we will need to use at the very least a SHA256 hashing algorithm:
+
+#8
+
+> Let's specify the name of our Root CA, which should ideally follow a simple, meaningful naming convention:
+
+#9
+
+> One of the last steps in configuration is choosing the validity period for the Root CA, the default period is typically 5 years, but I'm going to choose 1 year for the context of this lab. 
+
+#10
+
+> Finally we need to choose the location of the certificate services database, as well as the logs location, which can be configured for a specific environment but for now we will keep it at `C:\Windows\System32\Certlog`:
+
+#11
 
 # Later
 
