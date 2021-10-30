@@ -25,5 +25,24 @@ Web-Windows-Auth, Web-ASP, Web-ISAPI-Ext
 
 > Even though a reboot isn't technically necessary for these changes to go into effect, for the purposes of consistency and avoiding any mishaps we can reboot before moving onto the next step. 
 
-> While our `Subordinate/Issuing CA` is rebooting, now is the time to make sure we have a proper 
+> While our `Subordinate/Issuing CA` is rebooting, now is the time to make sure we have a proper DNS entries setup for our corresponding `Root CA` and `Subordinate Enterprise CA`, respectively. 
 
+> 💣: Failure to add DNS entries on your DNS servers for the new CAs will result in `CRL Unavailable` errors down the road, make sure this step is completed and tested as working prior to moving onwards in the lab!
+
+> Once the host has rebooted, within `Server Manager 2019` you should see a prompt to configure the newly installed `Active Directory Certificate Services (ADCS)` server on the host. Start the wizard, and if needed, alter the credentials being used to a named domain administrator account for your enterprise domain. 
+
+#1
+
+> When selecting roles to configure, we should choose both `Certificate Authority`, as well as `Certificate Authority Web Enrollment` to allow for hosts on our network to request new certificates. 
+
+#2
+
+> We should configure this CA as our `Enterprise CA`, as it is a member of a domain, and gives us a bit more flexibility in terms of issuing CAs and supporting auto-enrollment through [Kerberos](https://web.mit.edu/kerberos/) (domain) authentication. 
+
+#3
+
+> On the next step, since we have already configured our `Root CA` we can choose the `Subordinate CA` option, and after the installation we will submit an official certificate request to our `Offline Root CA`
+
+#4
+
+> 
