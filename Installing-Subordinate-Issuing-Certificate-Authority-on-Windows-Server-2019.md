@@ -71,6 +71,25 @@ Web-Windows-Auth, Web-ASP, Web-ISAPI-Ext
 
 #10
 
+#11
+
 ### Requesting, Approving, & Importing CA Certificate:
+> Now that we have both our `Offline Root CA` and our `Enterprise Subordinate CA` installed & configured, it's time to copy the contents of the `C:\Windows\System32\certsrv\CertEnroll` folder on our `Root CA` to our `Subordinate CA`, once completed, the folder of the `Subordinate CA` should look something like this: 
 
+ #12
 
+> We will also need to copy over the request that we saved locally earlier on in this lab from our `Subordinate CA` over to our `Root CA` to be approved. Ensure that your `.req` file is securely transferred and stored in a proper location (I stored mine under a new folder under `C:\Users\Administrator\Documents\cert-requests\`) on the `Root CA` prior to moving onwards. 
+
+> At this point you should be able to use `nslookup` from our `Root CA` to check that our DNS server is resolving to the correct IP address. 
+
+#13
+
+> Now that we've confirmed proper DNS resolution (for both forward and reverse lookups), we can issue our first certificate to our `Subordinate CA` :
+
+#14
+
+> Navigate to and select your imported `.req` file from your `Subordinate CA`:
+
+#15
+
+> 
