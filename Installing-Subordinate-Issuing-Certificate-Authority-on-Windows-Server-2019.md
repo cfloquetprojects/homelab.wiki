@@ -103,3 +103,14 @@ Web-Windows-Auth, Web-ASP, Web-ISAPI-Ext
 > Within the `Certificate Export Wizard` make sure that `.pkcs` format has been selected:
 
 #18 
+
+> Give a proper name to your `.pkcs` file and copy it in a similar manner to the files before back to your `Subordinate CA` in order to install the issued certificate. 
+
+### Configuring Enterprise Subordinate Certificate Authority:
+> Once the `.pkcs` file has been successfully transferred back to our `Subordinate CA`, I find it to be best to give our host a quick reboot, and ensure that we are logging in with domain admin credentials (rather than local admin) to avoid potential permissions issues. 
+
+> Now that the host is rebooted, and we are signed in as a named domain administrator, we are able to install our new certificate with the following in `Certificate Manager`:
+
+#19
+
+> 
