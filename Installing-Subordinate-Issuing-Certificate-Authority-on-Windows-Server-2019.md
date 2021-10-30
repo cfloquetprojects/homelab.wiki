@@ -45,4 +45,28 @@ Web-Windows-Auth, Web-ASP, Web-ISAPI-Ext
 
 #4
 
-> 
+> Since this is the first time we are configuring our `Subordinate/Issuing CA` we will need to create a new private key for it:
+
+#5
+
+> When selecting a cryptographic provider and hashing algorithm, SHA1 is the default, however Windows deprecated the use of SHA1 hashes several years ago, so we should use something a bit more secure: SHA256. 
+
+#6
+
+> Choose a name for the CA and inspect the other fields to ensure they match the correct domain you want to be setting this `Subordinate CA` up to serve certificates to:
+
+#7
+
+> Since this is the `Subordinate CA`, we will be saving the CA certificate request locally before sending it manually to the offline root CA:
+
+#8
+
+> Choose the location of the certificate services database and logs location (C:\Windows\System32\Certlog), which should only really be changed if you have specific requirements or a preexisting configuration. 
+
+#9
+
+> Once we hit `Configure` we will get some warning messages about the installation being incomplete (shown below), since we still need to request, approve, and import the CA Certificate from our `Offline Root CA`. 
+
+#10
+
+
