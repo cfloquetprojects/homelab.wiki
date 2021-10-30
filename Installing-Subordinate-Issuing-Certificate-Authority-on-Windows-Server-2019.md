@@ -92,4 +92,14 @@ Web-Windows-Auth, Web-ASP, Web-ISAPI-Ext
 
 #15
 
-> 
+> Once opened, the certificate request will then be listed under `Pending Requests` on the `Root CA`. Right-click the request, choose `All Tasks` followed by `Issue`.
+
+#16
+
+> Navigate to the newly issued certificate within `Issued Certificates`, right click on the certificate, choose `Open` and then navigate to the `Details` tab before finally copying the certificate to a file:
+
+#17
+
+> Within the `Certificate Export Wizard` make sure that `.pkcs` format has been selected:
+
+#18 
