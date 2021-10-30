@@ -29,6 +29,8 @@ Web-Windows-Auth, Web-ASP, Web-ISAPI-Ext
 
 > 💣: Failure to add DNS entries on your DNS servers for the new CAs will result in `CRL Unavailable` errors down the road, make sure this step is completed and tested as working prior to moving onwards in the lab!
 
+### Configuring ADCS as Enterprise Subordinate Certificate Authority:
+
 > Once the host has rebooted, within `Server Manager 2019` you should see a prompt to configure the newly installed `Active Directory Certificate Services (ADCS)` server on the host. Start the wizard, and if needed, alter the credentials being used to a named domain administrator account for your enterprise domain. 
 
 #1
