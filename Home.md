@@ -54,10 +54,10 @@
 
 > [Securing SSH with MFA via Google Authenticator on Linux](https://github.com/cfloquetprojects/homelab/wiki/Securing-SSH-with-MFA-via-Google-Authenticator)
 
-### Automation & Scripting:
-**Automation with Ansible:**
+### AWS Solutions Architect & ECS Anywhere
+> [Running AWS ECS Anywhere on Premises Using a Raspberry Pi 4]()
 
-**Other:**
+### Automation & Scripting:
  > [EdgeMax AutoStart.bash Kickoff Script (Link to Code)](https://github.com/cfloquetprojects/homelab/blob/main/AutoStart.bash)
 
  > [Ubuntu Plex Docker Kickoff Script](https://github.com/cfloquetprojects/homelab/blob/main/Docker/Plex/PlexDockerKickoff.bash)
