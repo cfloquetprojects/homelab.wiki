@@ -25,6 +25,8 @@
 
 > [WireGuard VPN on CentOS 7 Minimal](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Wireguard-on-Centos-7-Minimal)
 
+> [Monitoring Wireguard VPN Connections with JSON Log Forwarding](https://github.com/cfloquetprojects/homelab/wiki/Monitoring-Wireguard-VPN-Connections-with-JSON-Log-Forwarding)
+
 > [Installing VMWare Tools on Centos 7 Minimal Host](https://github.com/cfloquetprojects/homelab/wiki/Installing-VMware-Tools-on-Centos-7-Minimal)  
 
 ### Security & Monitoring:
