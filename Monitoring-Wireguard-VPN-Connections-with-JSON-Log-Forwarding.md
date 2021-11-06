@@ -44,32 +44,28 @@ peer: quDzy...
 `$ mkdir -p /etc/wireguard/wireguard-tools/contrib/json/`
 
 ### Retrieve `wg-json` & logger.bash script from WireGuard on GitHub:
-> We will retrieve the `wg-json` [script](https://github.com/WireGuard/wireguard-tools/blob/master/contrib/json/wg-json) which converts `wg-show` output into JSON format from WireGuard's Github which can be [found here](https://github.com/WireGuard). 
+> We can use my custom `wg-json` [script](https://raw.githubusercontent.com/cfloquetprojects/homelab/main/Wireguard/wg-json.bash) which converts `wg-show` output into JSON format. This was originally taken from WireGuard's Github which can be [found here](https://github.com/WireGuard), and modified to remove private & preshared keys being parsed into `json` logs, as well as removing the tabs and new lines making it easier for our SIEM to parse. 
 
-> All credit for the script goes to the owners, and developers of `wg-json` and `wireguard-tools`, with me only having worked on a much smaller bash script which trims out private info after these fields have been retrieved, and stores the log file under a new timestamped name in a separate folder (/var/log/wireguard)
-
-> While we are getting `wg-json` we can also grab my `logger.bash` script which I have [uploaded here](https://github.com/cfloquetprojects/homelab/blob/main/Wireguard/logger.bash):
+> All credit for the script goes to the owners, and developers of `wg-json` and `wireguard-tools`, with me only having slightly modified the script which trims out sensitive info being parsed, as well as the unnecessary spacing for our SIEM solution. 
 
 ```
 $ pwd
 /etc/wireguard/wireguard-tools/contrib/json
-$ wget https://raw.githubusercontent.com/WireGuard/wireguard-tools/b906ecb614d93a69ef78c67bfd240554fbc95270/contrib/json/wg-json
-$ wget https://raw.githubusercontent.com/cfloquetprojects/homelab/main/Wireguard/logger.bash
+$ wget https://raw.githubusercontent.com/cfloquetprojects/homelab/main/Wireguard/wg-json.bash
 ```
 
-> We can make both of these scripts executable via `chmod` with the following:
+> Let's make the `wg-json` bash script executable with the following:
 
 ```
-$ chmod +x wg-json
-$ chmod +x logger.bash
+$ chmod +x wg-json.bash
 ```
 
-> Now that we have both of our scripts prepared, we just need to setup a `cronjob` using `crontab` on our system to run `logger.bash` script every 5 minutes. 
+> Now that we have our script prepared, we just need to setup a `cronjob` using `crontab` on our system to run `wg-json.bash` script every 5 minutes, and add the result to our existing log file within `/var/log/wireguard`: 
 
 ```
 $ crontab -e
 $ crontab -l
-*/5  * * * * ./etc/wireguard/wireguard-tools/contrib/json/logger.bash
+*/5  * * * * /etc/wireguard/wireguard-tools/contrib/json/wg-json.bash >> /var/log/wireguard/log.json
 ```
 
 > If your permissions are properly configured that script should be able to regularly update `/var/log/wireguard` every 5 minutes with the cleaned up contents of `wg show all dump` command. 
@@ -81,7 +77,17 @@ $ crontab -l
 
 > Once you have the Splunk UF installed on the Wireguard VPN server, we can add a configuration for to the `inputs.conf` to monitor our `/var/log/wireguard` directory. 
 
-> 
+```
+$ pwd
+/opt/splunkforwarder/etc/system/local
+$ cat inputs.conf
+[default]
+host = wireguard01
+[monitor:///var/log/wireguard/log.json]
+index = wireguard
+sourcetype = wg-json
+disabled = false
+```
 
 
 
