@@ -4,3 +4,23 @@
 > While `Wireguard` is known for it's high speeds and simple design, it unfortunately lacks somewhat in providing easy to configure logging capabilities straight out of the box on the server side of things.
 
 > That is why today, we will be leveraging the `wireguard-tools` repository (specifically wg-json) to convert the output of wg-show into a `json` file which we can forward to a centralized SIEM for management and analysis. 
+
+> The reason why we will be using [JSON](https://www.json.org/json-en.html) specifically, rather than a different format is simply that it is widely accepted across many different SIEMs and also offers decent performance. 
+
+### Pre-Flight Check:
+> We will be making changes to an already networked, updated, and installed `Wireguard VPN Server` on `Centos 7`. If you aren't at this stage of deployment yet please read my previous post that I linked earlier in the document. 
+
+> Be sure that your system has both `wireguard-tools`,`wget`, as well as the latest `epel-release` installed on it, if you aren't sure if you do just run the commands below:
+
+```
+$ yum -y install epel-release
+$ yum -y install wget wireguard-tools
+```
+
+### Retrieve `wg-json` script from WireGuard on GitHub:
+> We will retrieve the `wg-json` script which converts `wg-show` output into JSON format from WireGuard's Github which can be [found here](https://github.com/WireGuard). 
+
+> All credit for the script goes to the owners, and developers of `wg-json` and `wireguard-tools`, with me only having worked on a much smaller bash script which trims out private info after these fields have been retrieved, and stores the log file under a new timestamped name in a separate folder (/var/log/wireguard): 
+
+`$ wget https://raw.githubusercontent.com/WireGuard/wireguard-tools/b906ecb614d93a69ef78c67bfd240554fbc95270/contrib/json/wg-json`
+
