@@ -18,7 +18,7 @@ $ yum -y install wget wireguard-tools
 ```
 
 ### Retrieve `wg-json` script from WireGuard on GitHub:
-> We will retrieve the `wg-json` script which converts `wg-show` output into JSON format from WireGuard's Github which can be [found here](https://github.com/WireGuard). 
+> We will retrieve the `wg-json` [script](https://github.com/WireGuard/wireguard-tools/blob/master/contrib/json/wg-json) which converts `wg-show` output into JSON format from WireGuard's Github which can be [found here](https://github.com/WireGuard). 
 
 > All credit for the script goes to the owners, and developers of `wg-json` and `wireguard-tools`, with me only having worked on a much smaller bash script which trims out private info after these fields have been retrieved, and stores the log file under a new timestamped name in a separate folder (/var/log/wireguard): 
 
