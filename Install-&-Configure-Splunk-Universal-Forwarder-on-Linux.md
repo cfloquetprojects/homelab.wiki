@@ -16,13 +16,13 @@ apt-get -y update
 apt-get -y upgrade
 apt-get -y install wget net-tools
 ```
- > Initial wget operation to fetch Splunks Universal Forwarder (check [latest version of UF here](https://www.splunk.com/en_us/download/universal-forwarder.html)):
+ > Initial wget operation to fetch Splunks Universal Forwarder (check [latest version of UF here](https://www.splunk.com/en_us/download/universal-forwarder.html) as of this writing it is 8.2.3):
 
 **Fedora:**
 ```
 mkdir -p /opt/splunkforwarder
 cd /opt/splunkforwarder
-wget -O splunkforwarder-8.2.2.1-ae6821b7c64b-linux-2.6-x86_64.rpm 'https://download.splunk.com/products/universalforwarder/releases/8.2.2.1/linux/splunkforwarder-8.2.2.1-ae6821b7c64b-linux-2.6-x86_64.rpm'
+wget -O splunkforwarder-8.2.3-cd0848707637-linux-2.6-x86_64.rpm 'https://download.splunk.com/products/universalforwarder/releases/8.2.3/linux/splunkforwarder-8.2.3-cd0848707637-linux-2.6-x86_64.rpm'
 ```
 
 **Debian:**
