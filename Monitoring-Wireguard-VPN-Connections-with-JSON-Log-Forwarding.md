@@ -20,7 +20,7 @@ $ yum -y install wget wireguard-tools
 ### Test wireguard-tools and create json directory:
 > Before we proceed further let's test our wireguard-tools installation by issuing the `wg show`
 
-``
+```
 [cfloquet@wireguard01]$ wg show
 interface: wg0
   public key: hD1I9tpsPoOOxxMm3gpoXDMUMIIJGxrfQ6vhXCH6oQo=
@@ -56,6 +56,33 @@ $ pwd
 $ wget https://raw.githubusercontent.com/WireGuard/wireguard-tools/b906ecb614d93a69ef78c67bfd240554fbc95270/contrib/json/wg-json
 $ wget https://raw.githubusercontent.com/cfloquetprojects/homelab/main/Wireguard/logger.bash
 ```
+
+> We can make both of these scripts executable via `chmod` with the following:
+
+```
+$ chmod +x wg-json
+$ chmod +x logger.bash
+```
+
+> Now that we have both of our scripts prepared, we just need to setup a `cronjob` using `crontab` on our system to run `logger.bash` script every 5 minutes. 
+
+```
+$ crontab -e
+$ crontab -l
+*/5  * * * * ./etc/wireguard/wireguard-tools/contrib/json/logger.bash
+```
+
+> If your permissions are properly configured that script should be able to regularly update `/var/log/wireguard` every 5 minutes with the cleaned up contents of `wg show all dump` command. 
+
+### Forwarding JSON Logs to Centralized SIEM (Splunk):
+> This is where we move into forwarding these logs for alerting and analysis purposes to our centralized log server, which in our case is going to be a `Splunk` indexer. 
+
+> I've already [written a post](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux) (and there's plenty of other documentation online) for how to install a Splunk Universal Forwarder (UF) on a Fedora/Debian based system. 
+
+> Once you have the Splunk UF installed on the Wireguard VPN server, we can add a configuration for to the `inputs.conf` to monitor our `/var/log/wireguard` directory. 
+
+> 
+
 
 
 
