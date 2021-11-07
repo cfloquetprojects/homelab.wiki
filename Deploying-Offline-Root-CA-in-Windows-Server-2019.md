@@ -122,5 +122,5 @@
 
 ![20](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/20.png)
 
-> We have now successfully deployed a new offline root CA, and can move onto [Step 2]() which is installing the domain-joined `Enterprise Subordinate CA` which will have an IIS web server installed for issuing certificates on demand. 
+> We have now successfully deployed a new offline root CA, and can move onto [Step 2](https://github.com/cfloquetprojects/homelab/wiki/Installing-Subordinate-Issuing-Certificate-Authority-on-Windows-Server-2019) which is installing the domain-joined `Enterprise Subordinate CA` which will have an IIS web server installed for issuing certificates on demand. 
 
