@@ -12,7 +12,7 @@
 
 `$ suricata-update -h`
 
-> Now that we are sure `suricata-update` is installed, we need to go about assigning `read/write` access to the following folder directories to a newly created `suricata` group:
+> Now that we are sure `suricata-update` is installed, we need to go about assigning our new `suricata` group to the following folder directories to a newly created `suricata` group:
 > - /etc/suricata/
 > - /var/lib/suricata/rules
 > - /var/lib/suricata/update
@@ -22,6 +22,14 @@ $ sudo groupadd suricata
 $ sudo chgrp -R suricata /etc/suricata
 $ sudo chgrp -R suricata /var/lib/suricata/rules
 $ sudo chgrp -R suricata /var/lib/suricata/update
+```
+
+> Now that we have assigned the correct folders to our `suricata` group we can apply `read/write` permissions to that group using `chmod`:
+
+```
+$ sudo chmod -R g+r /etc/suricata/
+$ sudo chmod -R g+rw /var/lib/suricata/rules
+$ sudo chmod -R g+rw /var/lib/suricata/update
 ```
 
 > While `Suricata` requires escalated privileges during initial installation, we can set permissions on our host to allow us to run suricata as a non-root user for automated rule-fetches which we will configure via `crontab` later on down the road. 
