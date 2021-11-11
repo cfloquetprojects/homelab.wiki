@@ -59,6 +59,17 @@ Add-CACRLDistributionPoint -Uri http://crl.lab.local/pki/%3%8.crl -AddToCertific
 $aialist = Get-CAAuthorityInformationAccess; foreach ($aia in $aialist) {Remove-CAAuthorityInformationAccess $aia.uri -Force};
 ```
 
+Now we are able to use the `certutil` combined with the `-setreg` flag to configure the overlap and validity period of our Root CA, which can be set according to your personal or wider organizations' needs:
+
+```
+Certutil -setreg CA\CRLOverlapPeriodUnits 12
+Certutil -setreg CA\CRLOverlapPeriod "Hours"
+Certutil -setreg CA\ValidityPeriodUnits 10
+Certutil -setreg CA\ValidityPeriod "Years"
+Certutil -setreg CA\AuditFilter 127
+restart-service certsvc
+certutil -crl
+```
 
 ### Post-Install Configuration of ADCS:
 
