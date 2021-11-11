@@ -16,7 +16,7 @@ Retrieved all necessary updates (as well as automatic ones if needed), and keep 
 If you are operating in a production environment, it's highly recommended that you use an external flash drive as a means of storing the Root CA VM (or better yet, and unused laptop), however we won't be covering these steps within the scope of today's lab.
 
 ### Installing Active Directory Certificate Services (ADCS) on Windows Server Core 2019:
-> 💣: Ensure that your Standalone Root CA is not and has not been joined to any domain, as we want to limit access to this host as much as possible, and keep it completely offline after initial installation & use.
+> 💣 Ensure that your Standalone Root CA is not and has not been joined to any domain, as we want to limit access to this host as much as possible, and keep it completely offline after initial installation & use.
 
 Open notepad on your `Standalone Root CA` and create your `CAPolicy.inf`, using the template shown below as an example. The most important field to change here is the `URL`, which is what you will be working with long term so make sure the name you choose is one that is canonically correct. 
 
@@ -41,17 +41,24 @@ LoadDefaultTemplates=0
 AlternateSignatureAlgorithm=0
 ```
 
-> Now that our `CAPolicy.inf` has been set, we are able to add the ADCS feature by going to `Manage > Add Roles and Features > Role-based Installation`
+Now that our `CAPolicy.inf` has been set, we are able to add and configure the ADCS feature, be sure you change the "CACommonName" to what you'd like your RootCA to be named, probably just your hostname. 
 
-> Select your local server to install ADCS on, and on the next page check `Active Directory Certificate Services` (shown below):
+```
+PS> Add-WindowsFeature Adcs-Cert-Authority -IncludeManagementTools
+PS> Install-AdcsCertificationAuthority –CAType StandaloneRootCA –CACommonName "LabRootCA" –KeyLength 4096 –HashAlgorithm SHA256 –CryptoProviderName "RSA#Microsoft Software Key Storage Provider"
+```
 
-![1](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/offline-rootca-guide/1.png)
+Using the base url which you defined earlier, run the following commands to set the proper distribution point and avoid some tedious headache via the GUI menu in Server Manager. 
 
-> We are also able to install ADCS using a simple one-liner using an escalated powershell, if you'd prefer that method:
+> 💣 It may be tempting to employ the use of `HTTPS` here, but the reason we aren't is since it requires SSL and certificate validation. This insecure URL will only be used to download Certificate Practice Statements (CPS) as well as our Certificate Revocation List (CRL), and we will be able to configure SSL for web enrollment later on in a lab further down the road. 
 
-`PS> Add-WindowsFeature -Name ADCS-Cert-Authority -IncludeManagementTools`
+```
+$crllist = Get-CACrlDistributionPoint; foreach ($crl in $crllist) {Remove-CACrlDistributionPoint $crl.uri -Force};
+Add-CACRLDistributionPoint -Uri C:\Windows\System32\CertSrv\CertEnroll\%3%8.crl -PublishToServer -Force
+Add-CACRLDistributionPoint -Uri http://crl.lab.local/pki/%3%8.crl -AddToCertificateCDP -Force
+$aialist = Get-CAAuthorityInformationAccess; foreach ($aia in $aialist) {Remove-CAAuthorityInformationAccess $aia.uri -Force};
+```
 
-> It may be nessecary to reboot the server for the installed roles/features to take effect. 
 
 ### Post-Install Configuration of ADCS:
 
