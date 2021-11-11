@@ -62,13 +62,21 @@ $aialist = Get-CAAuthorityInformationAccess; foreach ($aia in $aialist) {Remove-
 Now we are able to use the `certutil` combined with the `-setreg` flag to configure the overlap and validity period of our Root CA, which can be set according to your personal or wider organizations' needs:
 
 ```
-Certutil -setreg CA\CRLOverlapPeriodUnits 12
-Certutil -setreg CA\CRLOverlapPeriod "Hours"
-Certutil -setreg CA\ValidityPeriodUnits 10
-Certutil -setreg CA\ValidityPeriod "Years"
-Certutil -setreg CA\AuditFilter 127
-restart-service certsvc
-certutil -crl
+PS> certutil -setreg CA\CRLOverlapPeriodUnits 12
+PS> certutil -setreg CA\CRLOverlapPeriod "Hours"
+PS> certutil -setreg CA\ValidityPeriodUnits 10
+PS> certutil -setreg CA\ValidityPeriod "Years"
+PS> certutil -setreg CA\AuditFilter 127
+PS> restart-service certsvc
+PS> certutil -crl
+```
+
+We should now be able to verify that exactly two CRL distribution points have been published using the following command in powershell:
+
+```
+PS> certutil –dspublish –f WINCARoot_LabRootCA.crt RootCA
+PS> certutil –addstore –f root WINCARoot_LabRootCA.crt
+PS> certutil –addstore –f root LabRootCA.crl
 ```
 
 ### Post-Install Configuration of ADCS:
