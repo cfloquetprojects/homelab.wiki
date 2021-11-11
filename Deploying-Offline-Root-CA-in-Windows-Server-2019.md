@@ -1,19 +1,47 @@
 ### Introduction:
-> Certificate Authorities play a critical role in securing any enterprise infrastructure, namely through the use of encryption and verifying the identity of a certain party or individual through a trusted third party. 
 
-> We will be deploying [Active Directory Certificate Services](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831740(v=ws.11)) onto a `Windows Server Desktop 2019` box, which will function as our offline root certificate authority (CA). 
+Certificate Authorities play a critical role in securing any enterprise infrastructure, namely through the use of encryption and verifying the identity of a certain party or individual through a trusted third party. 
 
-> This root certificate authority will be used to provide certificates to our domain-joined `Subordinate Certificate Authority`, which will remain online and be used to issue certificates as they are requested. 
+We will be deploying [Active Directory Certificate Services](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831740(v=ws.11)) onto a `Windows Server Desktop 2019` box, which will function as our offline root certificate authority (CA). 
+
+This root certificate authority will be used to provide certificates to our domain-joined `Subordinate Certificate Authority`, which will remain online and be used to issue certificates as they are requested. 
 
 ### Pre-Flight Check:
-> Installed Windows Server Desktop 2019 box with atleast 8gb memory, and added proper DNS/network configuration. 
+Installed Windows Server Desktop 2019 box with atleast 8gb memory, this is preferably a physical box that can be stored in a secure physical location, but since we are in a lab environment we are just running a VM with a virtual NIC that has a configured IP to receive updates, as well as to the initial exchange of certificates. 
 
-> Be sure to set the proper hostnames of both your `Subordinate CA` as well as your `Root CA`, as these cannot be changed once ADCS has been installed on the server. 
+Be sure to set the proper hostnames of both your `Subordinate CA` as well as your `Root CA`, as these cannot be changed once ADCS has been installed on the server. 
 
-> Retrieved all necessary updates (as well as automatic ones if needed)
+Retrieved all necessary updates (as well as automatic ones if needed), and keep in mind that our Root CA will not be joined to any domain, so any security policies like password-complexity enforcement that would normally be enforced via GPO should be applied locally manually.
+
+If you are operating in a production environment, it's highly recommended that you use an external flash drive as a means of storing the Root CA VM (or better yet, and unused laptop), however we won't be covering these steps within the scope of today's lab.
 
 ### Installing Active Directory Certificate Services (ADCS) on Windows Server Core 2019:
-> After our root CA is networked and updated, we are able to add the ADCS feature by going to `Manage > Add Roles and Features > Role-based Installation`
+> 💣: Ensure that your Standalone Root CA is not and has not been joined to any domain, as we want to limit access to this host as much as possible, and keep it completely offline after initial installation & use.
+
+Open notepad on your `Standalone Root CA` and create your `CAPolicy.inf`, using the template shown below as an example. The most important field to change here is the `URL`, which is what you will be working with long term so make sure the name you choose is one that is canonically correct. 
+
+```
+[Version]
+Signature="$Windows NT$"
+[PolicyStatementExtension]
+Policies=InternalPolicy
+[InternalPolicy]
+OID= 1.2.3.4.1455.67.89.5
+Notice="Legal Policy Statement"
+URL=http://crl.lab.local/pki/cps.txt
+[Certsrv_Server]
+RenewalKeyLength=2048
+RenewalValidityPeriod=Years
+RenewalValidityPeriodUnits=20
+CRLPeriod=weeks
+CRLPeriodUnits=26
+CRLDeltaPeriod=Days
+CRLDeltaPeriodUnits=0
+LoadDefaultTemplates=0
+AlternateSignatureAlgorithm=0
+```
+
+> Now that our `CAPolicy.inf` has been set, we are able to add the ADCS feature by going to `Manage > Add Roles and Features > Role-based Installation`
 
 > Select your local server to install ADCS on, and on the next page check `Active Directory Certificate Services` (shown below):
 
