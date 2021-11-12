@@ -16,16 +16,19 @@
 **ESXi & vCenter:**
 > [Installing GNS3 on ESXi 6.7](https://github.com/cfloquetprojects/homelab/wiki/Installing-GNS3-with-Web-Interface)
 
+**Wireguard VPN**
+> [WireGuard VPN on CentOS 7 Minimal](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Wireguard-on-Centos-7-Minimal)
+
+> [Monitoring Wireguard VPN Connections with JSON Log Forwarding](https://github.com/cfloquetprojects/homelab/wiki/Monitoring-Wireguard-VPN-Connections-with-JSON-Log-Forwarding)
+
+> [Securing Wireguard VPN Authentication using a Jumpbox]()
+
 **Other:**
 > [Install & Configure DHCP Server on RHEL 8](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-DHCP-Server-on-RHEL-8)
 
 > [Install Docker on Ubuntu 20.04 Core LTS](https://github.com/cfloquetprojects/homelab/wiki/Install-Docker-on-Ubuntu-20.04-Core-LTS)
 
 > [Joining Linux Host to Existing AD Domain](https://github.com/cfloquetprojects/homelab/wiki/Joining-Linux-Host-to-Existing-AD-Domain)
-
-> [WireGuard VPN on CentOS 7 Minimal](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Wireguard-on-Centos-7-Minimal)
-
-> [Monitoring Wireguard VPN Connections with JSON Log Forwarding](https://github.com/cfloquetprojects/homelab/wiki/Monitoring-Wireguard-VPN-Connections-with-JSON-Log-Forwarding)
 
 > [Installing VMWare Tools on Centos 7 Minimal Host](https://github.com/cfloquetprojects/homelab/wiki/Installing-VMware-Tools-on-Centos-7-Minimal)  
 
