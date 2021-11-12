@@ -21,7 +21,7 @@
 
 > [Monitoring Wireguard VPN Connections with JSON Log Forwarding](https://github.com/cfloquetprojects/homelab/wiki/Monitoring-Wireguard-VPN-Connections-with-JSON-Log-Forwarding)
 
-> [Securing Wireguard VPN Authentication using a Jumpbox]()
+> [Securing Wireguard VPN Authentication using a Jumpbox](https://github.com/cfloquetprojects/homelab/wiki/Securing-Wireguard-VPN-Authentication-using-a-Jumpbox)
 
 **Other:**
 > [Install & Configure DHCP Server on RHEL 8](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-DHCP-Server-on-RHEL-8)
