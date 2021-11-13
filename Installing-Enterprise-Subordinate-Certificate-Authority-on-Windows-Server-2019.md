@@ -5,6 +5,8 @@ We will continue on on journey to securing local network communications using ce
 
 In this lab we will be installing `Active Directory Certificate Services (ADCS)` on Windows Server 2019, as well as the `Internet Information Services (IIS)` feature to allow us to field certificate requests from other hosts on the network. 
 
+> Note: the hostnames I will be using for my root and subordinate CAs are respectively `rootca01` and `issuingca01` with my subordinate CA being joined to a fictional domain called `yellowstone.local`, be sure to replace these names with the corresponding hostnames/domain in your environment throughout the lab. 
+
 ### Pre-Flight Check:
 Installed Windows Server Desktop 2019 box with at least 8gb memory, and added proper DNS/network configuration, and make sure the host is joined to the proper domain.
 
@@ -12,7 +14,7 @@ Set your desired hostname of the `Subordinate CA`, as this should not be changed
 
 Ensure that you have a forward and reverse lookup `A record` within your local DNS server, which will be used for publishing your online CA info. For just lab purposes I kept it simple and stuck with just `crl` as the hostname. 
 
-> Retrieved all necessary operating system and security updates. 
+Retrieved all necessary operating system and security updates. 
 
 ### Installing IIS
 First thing we need to do is install IIS, which will be used to delegate `Certificate Practice Statement (CPS)` as well as `Certificate Revocation List (CRL)` information to requesting clients over http. 
@@ -21,6 +23,14 @@ Log into your `Subordinate CA` as a named domain admin and run the following com
 
 `PS> Install-WindowsFeature Web-WebServer -IncludeManagementTools`
 
+Now open an elevated powershell prompt, and create a new directory called `pki` within the `C:\` directory using the following:
 
+`PS> new-item -path C:\pki -type directory`
 
+If you already have an existing CPS drafted that you would like to use, you can skip the next step and just copy and paste that into our `C:\pki` directory, however if you dont than you can just create a sample one using the following:
+
+```
+PS> write-output "This is a sample CPS." | out-file C:\pki\cps.txt
+PS> new-smbshare -name pki C:\pki -FullAccess SYSTEM,"YELLOWSTONE\Domain Admins" -ChangeAccess "YELLOWSTONE\Cert Publishers"
+```
 
