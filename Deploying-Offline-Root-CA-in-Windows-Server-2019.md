@@ -28,7 +28,7 @@ Policies=InternalPolicy
 [InternalPolicy]
 OID= 1.2.3.4.1455.67.89.5
 Notice="Legal Policy Statement"
-URL=http://crl.lab.local/pki/cps.txt
+URL=http://crl.domain.local/pki/cps.txt
 [Certsrv_Server]
 RenewalKeyLength=2048
 RenewalValidityPeriod=Years
