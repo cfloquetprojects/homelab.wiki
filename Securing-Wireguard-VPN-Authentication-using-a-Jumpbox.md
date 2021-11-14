@@ -30,11 +30,9 @@ cfloquet@wireguard01:/etc/wireguard/helper# vi addRules.bash
 ## IPv4 ##
 $IPT -t nat -I POSTROUTING 1 -s $SUB_NET -o $IN_FACE -j MASQUERADE
 $IPT -I INPUT 1 -i $WG_FACE -j ACCEPT
-# allow anything inbound to VPN client
-$IPT -I FORWARD 1 -i $IN_FACE -o $WG_FACE -j ACCEPT
-# limit outbound traffic to just jump server
-$IPT -I FORWARD 1 -i $WG_FACE -d 10.0.0.0/16,192.168.1.0/24 -j DROP
-$IPT -I FORWARD 1 -i $WG_FACE -d 10.0.2.4/32 -j ACCEPT
+$IPT -I FORWARD 1 -s 10.0.2.4/32 -o $WG_FACE -j ACCEPT
+$IPT -I FORWARD 2 -i $WG_FACE -d 10.0.1.0/24,10.0.2.0/29,10.0.3.0/28,192.168.1.0/24 -j REJECT
+$IPT -I FORWARD 3 -i $WG_FACE -d 10.0.2.4/32 -j ACCEPT
 $IPT -I INPUT 1 -i $IN_FACE -p udp --dport $WG_PORT -j ACCEPT
 <...>
 ```
@@ -43,13 +41,12 @@ $IPT -I INPUT 1 -i $IN_FACE -p udp --dport $WG_PORT -j ACCEPT
 ```
 cfloquet@wireguard:/etc/wireguard/helper# vi delRules.bash
 <...>
-# IPv4 rules #
+# IPv4 rules # 
 $IPT -t nat -D POSTROUTING -s $SUB_NET -o $IN_FACE -j MASQUERADE
 $IPT -D INPUT -i $WG_FACE -j ACCEPT
-$IPT -D FORWARD -i $IN_FACE -o $WG_FACE -j ACCEPT
-# limit outbound traffic to just jump server
-$IPT -D FORWARD 1 -i $WG_FACE -d 10.0.0.0/16,192.168.1.0/24 -j DROP
-$IPT -D FORWARD 1 -i $WG_FACE -d 10.0.2.4/32 -j ACCEPT
+$IPT -D FORWARD 1
+$IPT -D FORWARD 2
+$IPT -D FORWARD 3
 $IPT -D INPUT -i $IN_FACE -p udp --dport $WG_PORT -j ACCEPT
 <...>
 cfloquet@wireguard:/etc/wireguard/helper# systemctl restart wg-quick@wg0.service
