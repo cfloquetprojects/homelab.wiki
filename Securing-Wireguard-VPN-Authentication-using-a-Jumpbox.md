@@ -19,9 +19,27 @@ While there are many different steps to effectively harden `Centos 7`, the only 
 
 - Make sure you have a Windows 10 host that we can use to RDP into for accessing other systems on the network from a controlled environment. 
 
-### Adjust NAT Rules on Wireguard to Limit Network Access:
+### Adjust iptables Rules on Wireguard to Limit Network Access:
 First thing we need to do is adjust what hosts our `Wireguard VPN` server can talk to, since right now we are essentially allowing it to interact and connect with any hosts on the network. 
 
+Since we already have our iptables rules configured via a `.bash` scripts that reside within our `/etc/wireguard` folder, we can make some simple changes to the iptables rules within our `PostUp` and `PostDown` configurations to only allow our clients to interact with our Jump server:
+
+```
+cfloquet@wireguard:/etc/wireguard/helper# vi addRules.bash
+<...>
+#SUB_NET_6="fd42:42:42:42::/112"  # WG IPv6 sub/net
+
+## IPv4 ##
+$IPT -t nat -I POSTROUTING 1 -s $SUB_NET -o $IN_FACE -j MASQUERADE
+$IPT -I INPUT 1 -i $WG_FACE -j ACCEPT
+# allow anything inbound to VPN client
+$IPT -I FORWARD 1 -i $IN_FACE -o $WG_FACE -j ACCEPT
+# 
+$IPT -I FORWARD 1 -i $WG_FACE -d 10.0.0.0/16,192.168.1.0/24 -j DROP
+$IPT -I FORWARD 1 -i $WG_FACE -d 10.0.2.4/32 -j ACCEPT
+$IPT -I INPUT 1 -i $IN_FACE -p udp --dport $WG_PORT -j ACCEPT
+
+<...>
 
 
 
