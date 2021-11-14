@@ -10,6 +10,8 @@ While there are many different steps to effectively harden `Centos 7`, the only 
 - Joining our Jump server to an existing AD domain for user authentication
 - Enabling MFA on our domain accounts for the Jump server 
 
+We will also be applying further access controls to our existing setup with the use of [iptables](https://en.wikipedia.org/wiki/Iptables), which allows us to configure the local kernal firewall of our Wireguard VPN server. 
+
 ### Pre-Flight Check
 
 - Ensure that you have `Wireguard VPN` installed on a separate VM (maybe using my [previous guide](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Wireguard-on-Centos-7-Minimal)) 
@@ -24,6 +26,8 @@ First thing we need to do is adjust what hosts our `Wireguard VPN` server can ta
 
 Since we already have our iptables rules configured via a `.bash` scripts that reside within our `/etc/wireguard` folder, we can make some simple changes to the iptables rules within our `PostUp` and `PostDown` configurations to only allow our clients to interact with our Jump server:
 
+> 💡 `iptables` works well as a means of managing access control, and since the rules are processed in an order-based syntax, we can create blanket deny rules before allowing the single IP (our jumpbox). 
+
 ```
 cfloquet@wireguard01:/etc/wireguard/helper# vi addRules.bash
 <...>
@@ -37,6 +41,9 @@ $IPT -I INPUT 1 -i $IN_FACE -p udp --dport $WG_PORT -j ACCEPT
 <...>
 ```
 
+Now that we have our `addRules.bash` file in place, we need to create essentially a mirror copy of it, with our `-I` flags for tables switched over to `-D`, which effectively removes any routing and port forwarding we do on our server when it is not operational, as a best practice. 
+
+> 💡 Notice how we defined a number for each of our `FORWARD` rules in the `addRules.bash` file, and we are now able to simply reference those rules for deletion, rather than having to write out the exact syntax for each `iptables` rule that we would like to remove. 
 
 ```
 cfloquet@wireguard:/etc/wireguard/helper# vi delRules.bash
