@@ -112,8 +112,6 @@ $IPT -I INPUT 1 -i $WG_FACE -j ACCEPT
 $IPT -I FORWARD 1 -i $IN_FACE -o $WG_FACE -j ACCEPT
 $IPT -I FORWARD 1 -i $WG_FACE -o $IN_FACE -j ACCEPT
 $IPT -I INPUT 1 -i $IN_FACE -p udp --dport $WG_PORT -j ACCEPT
-$IPT -I INPUT -p udp --dport $WG_PORT -j LOG --log-prefix 'wireguard iptables: ' --log-level 7
-$IPT -I OUTPUT -p udp --sport $WG_PORT -j LOG --log-prefix 'wireguard iptables: ' --log-level 7
 
 ## IPv6 (Uncomment) ##
 ## $IPT6 -t nat -I POSTROUTING 1 -s $SUB_NET_6 -o $IN_FACE -j MASQUERADE
@@ -141,8 +139,6 @@ $IPT -D INPUT -i $WG_FACE -j ACCEPT
 $IPT -D FORWARD -i $IN_FACE -o $WG_FACE -j ACCEPT
 $IPT -D FORWARD -i $WG_FACE -o $IN_FACE -j ACCEPT
 $IPT -D INPUT -i $IN_FACE -p udp --dport $WG_PORT -j ACCEPT
-$IPT -D INPUT -p udp --dport $WG_PORT -j LOG --log-prefix 'wireguard iptables: ' --log-level 7
-$IPT -D OUTPUT -p udp --sport $WG_PORT -j LOG --log-prefix 'wireguard iptables: ' --log-level 7
 
 # IPv6 rules (uncomment) #
 ## $IPT6 -t nat -D POSTROUTING -s $SUB_NET_6 -o $IN_FACE -j MASQUERADE
