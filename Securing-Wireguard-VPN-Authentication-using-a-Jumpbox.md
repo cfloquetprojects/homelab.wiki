@@ -14,7 +14,7 @@ We will also be applying further access controls to our existing setup with the 
 
 ### Pre-Flight Check
 
-- Ensure that you have `Wireguard VPN` installed on a separate VM (maybe using my [previous guide](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Wireguard-on-Centos-7-Minimal)) 
+- Ensure that you have [Wireguard VPN](https://www.wireguard.com/) installed on a separate VM (maybe using my [previous guide](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Wireguard-on-Centos-7-Minimal)) 
  within the same subnet as the one we will be using as our Jump server, likely both on a DMZ network.
 
 - You can also use [another guide](https://github.com/cfloquetprojects/homelab/wiki/Joining-Linux-Host-to-Existing-AD-Domain) I've previously made on joining both `Fedora` and `Debian` hosts to Windows AD Domains. 
@@ -58,6 +58,13 @@ $IPT -D INPUT -i $IN_FACE -p udp --dport $WG_PORT -j ACCEPT
 <...>
 cfloquet@wireguard:/etc/wireguard/helper# systemctl restart wg-quick@wg0.service
 ```
+
+Upon restarting your `Wireguard VPN` service, you should only be permitted to communicate with your jump host, which you can test with the `ping` utility. 
+
+### Adjust iptables Rules on Jump box to Limit Network Access:
+
+Now that we have our `Wireguard VPN` host configured to only interact with our Jump host, it's time to do something similar to the host we will be using for authentication, to ensure that once the user is authenticated they are still only able to communicate with our `wks01` and `wks02` boxes, which themselves will have a number of security policies applied to them as well. 
+
 
 
 
