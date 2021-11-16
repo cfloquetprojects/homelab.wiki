@@ -110,7 +110,7 @@ WG_PORT="51263"                  # WG udp port
 $IPT -t nat -I POSTROUTING 1 -s $SUB_NET -o $IN_FACE -j MASQUERADE
 $IPT -I INPUT 1 -i $WG_FACE -j ACCEPT
 $IPT -I FORWARD 1 -i $IN_FACE -o $WG_FACE -j ACCEPT
-$IPT -I FORWARD 1 -i $WG_FACE -o $IN_FACE -j ACCEPT
+$IPT -I FORWARD 2 -i $WG_FACE -o $IN_FACE -j ACCEPT
 $IPT -I INPUT 1 -i $IN_FACE -p udp --dport $WG_PORT -j ACCEPT
 
 ## IPv6 (Uncomment) ##
@@ -136,8 +136,8 @@ WG_PORT="51263"                  # WG udp port
 # IPv4 rules #
 $IPT -t nat -D POSTROUTING -s $SUB_NET -o $IN_FACE -j MASQUERADE
 $IPT -D INPUT -i $WG_FACE -j ACCEPT
-$IPT -D FORWARD -i $IN_FACE -o $WG_FACE -j ACCEPT
-$IPT -D FORWARD -i $WG_FACE -o $IN_FACE -j ACCEPT
+$IPT -D FORWARD 1 -i $IN_FACE -o $WG_FACE -j ACCEPT
+$IPT -D FORWARD 2 -i $WG_FACE -o $IN_FACE -j ACCEPT
 $IPT -D INPUT -i $IN_FACE -p udp --dport $WG_PORT -j ACCEPT
 
 # IPv6 rules (uncomment) #
@@ -179,82 +179,4 @@ AllowedIps = desired_network_ID/CIDR, 0.0.0.0/0 # use this if you want all VPN t
 EndPoint =  public_ip_of_vpn_server:port
 ```
 
-
-### Creating `wglogger` service and adding rsyslog forwarding:
-> Now that we have our Wireguard VPN setup, we should forward these logs to a centralized logging server. 
-
-> We already added granular logging through `iptables` to the port that will be used for our VPN, so we can tap into those `journalctl` logs now and extract the wireguard ones using `grep`:
-
-> Rather than doing this constantly using the console, let's create a service to do it automatically. 
-
-> First within `/etc/wireguard` we can write a quick script to fetch relevant logs from `journalctl` before feeding them into the appropriately named `/var/log/wireguard-iptables.log`
-
-```
-$ vi /etc/wireguard/logger.bash
-#!/bin/bash
-iterate="1"
-while [[ "$iterate" == "1" ]]
-do
-   /usr/bin/journalctl -f | grep "wireguard iptables:" >> /var/log/wireguard-iptables.log
-   sleep 5
-done
-```
-> We need to add the `imfile` option within `/etc/rsyslog.conf` to be able to import our custom wireguard logs:
-```
-$ sudo vi /etc/rsyslog.conf
-<...>
-$ModLoad imfile
-$InputFileName /var/log/wireguard-iptables.log
-$InputFileTag processlog:
-$InputFileStateFile /tmp/processlog_state
-$InputFileSeverity info
-$InputFileFacility local7
-$InputRunFileMonitor
-```
-> In order to forward our chosen `local7` log facility, we will need to add a `*.conf` file to `/etc/rsyslog.d/`:
-
-```
-$ sudo vi /etc/rsyslog.d/yellowstone.conf
-user.notice       @logging_server_ip_address
-authpriv.*        @logging_server_ip_address
-local7.*          @logging_server_ip_address
-```
-
-> Now we should be able to create the `wglogger.service` file as well as the `wireguard-iptables.log` file: 
-
-```
-$ touch /var/log/wireguard-iptables.log
-$ vi /etc/systemd/system/wglogger.service
-#
-[Unit]
-Description=piping wireguard Logs from journalctl to /var/log/wireguard/wireguard-iptables.log
-#
-[Service]
-Type=simple
-ExecStart=/etc/wireguard/logger.bash &>/dev/null &
-Restart=always
-RestartSec=30s
-StartLimitInterval-0
-#
-[Install]
-WantedBy=default.target	
-```  
-> Finally lets allow wglogger.service to be run on boot, set permissions, and enable the service on boot. 
-
-```
-$ sudo chmod u+x /etc/systemd/system/wglogger.service
-$ sudo systemctl daemon-reload
-```
-> Now enable and start the wireguard logging service
-
-```
-$ sudo systemctl enable wglogger
-$ sudo systemctl start wglogger
-```
-> Let's confirm our IPtables Log Rules are working with the following:
-
-```
-$ iptables --list-rules | grep LOG
-$ tail /var/log/wireguard-iptables.log
-# this should return the latest wireguard logs
-```
+> 💡 If you would like to add a `json` log forwarder for centralized management of Wireguard VPN logs, check out my other guide on [Monitoring Wireguard VPN Connections with JSON Log Forwarding](https://github.com/cfloquetprojects/homelab/wiki/Monitoring-Wireguard-VPN-Connections-with-JSON-Log-Forwarding)
