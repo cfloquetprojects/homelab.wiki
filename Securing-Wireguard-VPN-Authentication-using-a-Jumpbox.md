@@ -61,9 +61,13 @@ cfloquet@wireguard:/etc/wireguard/helper# systemctl restart wg-quick@wg0.service
 
 Upon restarting your `Wireguard VPN` service, you should only be permitted to communicate with your jump host, which you can test with the `ping` utility. 
 
-### Adjust iptables Rules on Jump box to Limit Network Access:
+### Configure Windows Firewall Rules to Constrict RDP Access to Jumpbox
 
-Now that we have our `Wireguard VPN` host configured to only interact with our Jump host, it's time to do something similar to the host we will be using for authentication, to ensure that once the user is authenticated they are still only able to communicate with our `wks01` and `wks02` boxes, which themselves will have a number of security policies applied to them as well. 
+The next step we will need to take to better secure our workstations is prevent logins over RDP from any host other than our Jumpbox, via an static ip whitelist on the firewall of the workstation. 
+
+#1
+
+
 
 
 
