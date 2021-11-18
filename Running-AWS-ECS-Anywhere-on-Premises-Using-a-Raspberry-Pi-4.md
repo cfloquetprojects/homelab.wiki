@@ -47,5 +47,7 @@ After hitting next we are provided with a `curl` command to download the necessa
 
 > 💡 [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) is a terrific SSH client for Windows that is jam-packed with helpful features, but is also completely free. I'd recommend using this to connect to your Raspberry Pi 4 host over the network to run these commands, rather than typing them in by hand manually. 
 
+> 💣 If you end up deleting/deregistering your ECS cluster, you will need to clear your external host of the configuration as well, which you can read about in [Deregistering an external instance](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere-deregistration.html)
+
 
  
