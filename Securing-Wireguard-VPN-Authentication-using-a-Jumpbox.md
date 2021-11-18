@@ -71,7 +71,7 @@ Navigate to `Windows Defender Firewall Advanced Security` by going to `Control P
 
 Change over to the `Scope` tab within the rule properties, and add a new entry under `Remote IP Addresses` that matches with the IP of your Jumpbox, as that is what will technically be connecting to the host. 
 
-![2](https://github.com/cfloquetprojects/homelab/blob/main/Wireguard/SecuringRDP/2.png)
+![2](https://github.com/cfloquetprojects/homelab/blob/main/Wireguard/SecuringRDP/2.PNG)
 
 Finally we can apply further security controls to the system by restricting which users can access that particular host within the `Remote Desktop` settings on the local system. 
 
