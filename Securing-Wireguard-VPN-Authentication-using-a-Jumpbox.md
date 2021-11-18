@@ -65,11 +65,19 @@ Upon restarting your `Wireguard VPN` service, you should only be permitted to co
 
 The next step we will need to take to better secure our workstations is prevent logins over RDP from any host other than our Jumpbox, via an static ip whitelist on the firewall of the workstation. 
 
+Navigate to `Windows Defender Firewall Advanced Security` by going to `Control Panel > System and Security > Windows Defender Firewall > Advanced Settings` and go to `Inbound Rules` before finally opening the properties of the `Remote Desktop - User Mode (TCP-In)` rule. 
+
 #1
 
+Change over to the `Scope` tab within the rule properties, and add a new entry under `Remote IP Addresses` that matches with the IP of your Jumpbox, as that is what will technically be connecting to the host. 
 
+#2
 
+Finally we can apply further security controls to the system by restricting which users can access that particular host within the `Remote Desktop` settings on the local system. 
 
+#3
+
+> 💡 This concludes our remedial setup for securing Wireguard VPN authentication a bit further, through the use of MFA and a jumpbox to access a virtualized host on a remote network. Future guides will go into a bit more detail regarding specific GPOs, logging policies, and other steps to take as I learn more in my own projects. 
 
 
 
