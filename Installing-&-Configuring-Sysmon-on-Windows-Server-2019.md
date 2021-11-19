@@ -18,4 +18,5 @@ While we will not be implementing all of these options today, it's important to 
 ### Downloading Sysmon
 Sysmon can be downloaded from [here](https://docs.microsoft.com/en-us/sysinternals/downloads/sysmon) to kick off our installation process. 
 
+While the default installation for `Sysmon` is functional and fine for lab purposes, we can also get a jump start on a very impressive set of logging capabilities by employing the use of SwiftOnSecuritys' [sysmonconfig-export.config](https://github.com/SwiftOnSecurity/sysmon-config/blob/master/sysmonconfig-export.xml) configuration. 
 
