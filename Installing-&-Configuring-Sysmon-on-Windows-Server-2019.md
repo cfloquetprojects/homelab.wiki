@@ -65,3 +65,30 @@ If our configuration was successful, we should immediately see an event within `
 
 #6
 
+### Forwarding Sysmon Logs to Splunk SIEM using UF:
+If you haven't already, now is a good time to **restart your host** and sign back in as the **local administrator**, so we can install the Splunk UF on the local system and have read access to the necessary file directories we will be monitoring, namely our `Sysmon` logs. 
+
+Begin the installation of the Splunk UF on your local host by creating a free Splunk.com account and downloading the latest version of UF, both of which can be done using [this link](https://www.splunk.com/en_us/download/universal-forwarder.html)
+
+Once the installer is downloaded, run it as the local administrator account, and after a few moments we will be greeted with the following screen, where we should choose to `Customize Options` which will give us more control over our installation. 
+
+#1
+
+Go ahead and use the default installation directory, and hit `Next` to get to the next page. 
+
+> 💡: I have chosen to upload the certificate from our Issuing CA that was installed and configured in a guide I wrote earlier which can be [found here](https://github.com/cfloquetprojects/homelab/wiki/Installing-Enterprise-Subordinate-Certificate-Authority-on-Windows-Server-2019), if this is something that interests you. This however is **not required for the purposes of this lab**. 
+
+#2
+
+Go ahead and check all of the boxes under `Windows Event Logs`, as we want to be sure to expand the scope of our log collection as much as possible from a security perspective. Performance metrics are important, but won't be included for analysis for the purposes of this lab. 
+
+> 💡: I have also chosen to include our `Sysmon` file path, which is shown below in the picture. This can also be done post-installation using the `add monitor` command, the decision is yours. 
+
+#3
+
+Set the desired credentials to be used for managing this specific forwarder:
+
+> 💣: Note that these are not the credentials for your Splunk indexer instance, and should never be shared outside of your Splunk environment. These credentials are unique to this forwarder and this forwarder alone. 
+
+#4
+
