@@ -18,7 +18,7 @@ While we will not be implementing all of these options today, it's important to 
 ### Downloading & Installing Sysmon
 Sysmon can be downloaded from [here](https://docs.microsoft.com/en-us/sysinternals/downloads/sysmon) to kick off our installation process. 
 
-#1
+![1](https://github.com/cfloquetprojects/homelab/blob/main/WinDocs/Sysmon/1.png)
 
 While the default installation for `Sysmon` is functional and fine for lab purposes, we can also get a jump start on a very impressive set of logging capabilities by employing the use of SwiftOnSecuritys' [sysmonconfig-export.config](https://github.com/SwiftOnSecurity/sysmon-config/blob/master/sysmonconfig-export.xml) configuration. 
 
@@ -30,7 +30,7 @@ Once we have `Sysmon` downloaded and extracted into your desired directory, navi
 
 `C:\path\to\sysmon\folder> Sysmon64.exe -accepteula -i C:\Windows\sysmon-config.xml`
 
-#2
+![2](https://github.com/cfloquetprojects/homelab/blob/main/WinDocs/Sysmon/2.png)
 
 ### Introduction to Event IDs within Sysmon:
 Sysmon uses a slightly different alerting system, numerically speaking, than traditional Windows Event Logs, which catagorize themselves into distinct high-level event categories that themselves aren't indicators of malicious behavior, but upon investigation and when combined with other contextual evidence can help investigators piece together what is actually happening on a given system. 
@@ -51,19 +51,19 @@ By navigating to `Start > Event Viewer` within the host, we should be presented 
 
 Within `Event Viewer` navigate to the folder for `Sysmon` via `Applications and Services > Microsoft > Windows > Sysmon` (shown below)
 
-#3
+![3](https://github.com/cfloquetprojects/homelab/blob/main/WinDocs/Sysmon/3.png)
 
 Once we scrolled down to find the `Sysmon` folder, expand it to view the `Operational` settings, where we can see the events being generated on the local system. 
 
-#4
+![4](https://github.com/cfloquetprojects/homelab/blob/main/WinDocs/Sysmon/4.png)
 
 Now that we know Events are being created and tracked by Sysmon, we can test our config file by simply creating a new file within any given folder, shown below using cmd:
 
-#5
+![5](https://github.com/cfloquetprojects/homelab/blob/main/WinDocs/Sysmon/5.png)
 
 If our configuration was successful, we should immediately see an event within `Event Viewer` after going to `Actions > Refresh` in the top left hand corner. 
 
-#6
+![6](https://github.com/cfloquetprojects/homelab/blob/main/WinDocs/Sysmon/6.png)
 
 ### Forwarding Sysmon Logs to Splunk SIEM using UF:
 If you haven't already, now is a good time to **restart your host** and sign back in as the **local administrator**, so we can install the Splunk UF on the local system and have read access to the necessary file directories we will be monitoring, namely our `Sysmon` logs. 
@@ -72,40 +72,40 @@ Begin the installation of the Splunk UF on your local host by creating a free Sp
 
 Once the installer is downloaded, run it as the local administrator account, and after a few moments we will be greeted with the following screen, where we should choose to `Customize Options` which will give us more control over our installation. 
 
-#1
+![1](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/WinSrvUF/1.PNG)
 
 Go ahead and use the default installation directory, and hit `Next` to get to the next page. 
 
 > 💡: I have chosen to upload the certificate from our Issuing CA that was installed and configured in a guide I wrote earlier which can be [found here](https://github.com/cfloquetprojects/homelab/wiki/Installing-Enterprise-Subordinate-Certificate-Authority-on-Windows-Server-2019), if this is something that interests you. This however is **not required for the purposes of this lab**. 
 
-#2
+![2](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/WinSrvUF/2.png)
 
 Go ahead and check all of the boxes under `Windows Event Logs`, as we want to be sure to expand the scope of our log collection as much as possible from a security perspective. Performance metrics are important, but won't be included for analysis for the purposes of this lab. 
 
 > 💡: I have also chosen to include our `Sysmon` file path, which is shown below in the picture. This can also be done post-installation using the `add monitor` command, the decision is yours. 
 
-#3
+![3](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/WinSrvUF/3.png)
 
 Set the desired credentials to be used for managing this specific forwarder:
 
 > 💣: Note that these are not the credentials for your Splunk indexer instance, and should never be shared outside of your Splunk environment. These credentials are unique to this forwarder and this forwarder alone. 
 
-#4
+![4](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/WinSrvUF/4.png)
 
 Now we get the chance to designate our `Deployment Server`, which in our case will the same as our `Receiver` which we will define in the next step:
 
-#5
+![5](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/WinSrvUF/5.png)
 
 `Receiving Indexer` should be configured in a similar manner as the `Deployment Server`, using the default ports as nessecary:
 
-#6
+![6](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/WinSrvUF/6.png)
 
 You should now be all set to install the UF, and once it has successfully completed you can hit `Finish` as shown below:
 
-#7
+![7](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/WinSrvUF/7.png)
 
 We can confirm that the Splunk `Universal Forwarder` is running, as well as if our `Sysmon` log file is being monitored by issuing the following commands within the `C:\Program Files\SplunkUniversalForwarder\bin` directory on the local host from an elevated command prompt:
 
-#8
+![8](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/WinSrvUF/8.png)
 
 > 💡: In terms of actionable use cases we will be able to use leveraging this data, there will be a guide soon on integrating threat intelligence data (obtained via API) from AlienVaults' Open Threat Exchange (OTX) program, particularly surrounding the monitoring of hashes of the processes being executed on the system.
