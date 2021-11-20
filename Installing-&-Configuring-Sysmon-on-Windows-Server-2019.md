@@ -92,3 +92,20 @@ Set the desired credentials to be used for managing this specific forwarder:
 
 #4
 
+Now we get the chance to designate our `Deployment Server`, which in our case will the same as our `Receiver` which we will define in the next step:
+
+#5
+
+`Receiving Indexer` should be configured in a similar manner as the `Deployment Server`, using the default ports as nessecary:
+
+#6
+
+You should now be all set to install the UF, and once it has successfully completed you can hit `Finish` as shown below:
+
+#7
+
+We can confirm that the Splunk `Universal Forwarder` is running, as well as if our `Sysmon` log file is being monitored by issuing the following commands within the `C:\Program Files\SplunkUniversalForwarder\bin` directory on the local host from an elevated command prompt:
+
+#8
+
+> 💡: In terms of actionable use cases we will be able to use leveraging this data, there will be a guide soon on integrating threat intelligence data (obtained via API) from AlienVaults' Open Threat Exchange (OTX) program, particularly surrounding the monitoring of hashes of the processes being executed on the system.
