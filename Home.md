@@ -55,6 +55,8 @@
 **Other:**
 > [Installing & Configuring Sysmon on Windows Server 2019](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Sysmon-on-Windows-Server-2019)
 
+> [Configure API for AlienVault OTX Feeds](https://github.com/cfloquetprojects/homelab/wiki/Configure-API-for-AlienVault-OTX-Feeds)
+
 > [Installing & Configuring Nessus Essentials on RHEL 8](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Nessus-on-RHEL-8)
 
 > [Securing SSH with MFA via Google Authenticator on Linux](https://github.com/cfloquetprojects/homelab/wiki/Securing-SSH-with-MFA-via-Google-Authenticator)
