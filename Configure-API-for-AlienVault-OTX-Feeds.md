@@ -22,4 +22,14 @@ Let's start out by installing `git` using `dnf`, which is essentially the next g
 
 `[cfloquet@splhwf01 ~]$ sudo dnf install -y git python2 python3 python3-pip`
 
+We are able to test the installations of both `Python 3` as well as `pip` with the following commands:
+
+```
+[cfloquet@splhwf01 ~]$ python3 --version
+Python 3.6.8
+[cfloquet@splhwf01 ~]$ pip3 --version
+pip 9.0.3 from /usr/lib/python3.6/site-packages (python 3.6)
+```
+
+
 
