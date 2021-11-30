@@ -6,7 +6,9 @@
 `$ sudo yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm`
 
 ### Install & Configure Google Auth for SSH on Centos 7:
->  Adding MFA to SSH on CentOS isn't as hard as I expected, and began with me installing the google-authenticator package. 
+>  Adding MFA to SSH on CentOS isn't as hard as I expected, and began with me installing the google-authenticator package.
+
+> Note: if you are using an Ubuntu host you can install `google-authenticator` using `apt install -y libpam-google-authenticator`
 
 ```
 [cfloquet@centos7 ~]$ sudo yum -y install google-authenticator
