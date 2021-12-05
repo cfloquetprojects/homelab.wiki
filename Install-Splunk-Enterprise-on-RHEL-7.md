@@ -15,5 +15,5 @@
 # subscription-manager status
 ```
 
-- 💡 It'd also be a good idea to create your own Splunk.com account using their [Get Started](https://www.splunk.com/page/sign_up?redirecturl=https://www.splunk.com/en_us/download/splunk-cloud.html) page, this will allow us to obtain links to the latest free version of `Splunk Enterprise`. 
+> 💡 It'd also be a good idea to create your own Splunk.com account using their [Get Started](https://www.splunk.com/page/sign_up?redirecturl=https://www.splunk.com/en_us/download/splunk-cloud.html) page, this will allow us to obtain links to the latest free version of `Splunk Enterprise`. 
 
