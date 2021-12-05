@@ -15,8 +15,11 @@
 # subscription-manager status
 ```
 
+- Now that we have our host registered, we can update our system using `yum -y update`, and while it's updating make sure you read on about creating a Splunk.com account for downloading the free enterprise installer. 
+
 > 💡 It'd also be a good idea to create your own Splunk.com account using their [Get Started](https://www.splunk.com/page/sign_up?redirecturl=https://www.splunk.com/en_us/download/splunk-cloud.html) page, this will allow us to obtain links to the latest free version of `Splunk Enterprise`. 
 
 - As of this writing, the current version of `Splunk Enterprise` is v8.2.3, however you should use your newly created Splunk.com account to check out their [free download](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE) for `Splunk Enterprise`, or follow the command-line installation I will walk through below.
 
-###
+### Downloading Splunk and Installing Requisite Packages:
+ - Before we try to download Splunk using a tool like `wget`, we need to install it first using `yum`
