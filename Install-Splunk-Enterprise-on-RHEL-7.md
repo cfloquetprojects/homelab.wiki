@@ -4,4 +4,16 @@
  - While we will be performing the initial installation steps for `Splunk` as the `root` user, we will be running Splunk from an dedicated service account, and severely restricting access to our `root` user account for security purposes. 
 
 ### Pre-Flight Check
- - 
+ > 💡 We will be registering our host for updates, so ensure you have created a valid [Red Hat Developer Account](https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/registrations?client_id=rhd-web&redirect_uri=https%3A%2F%2Fdevelopers.redhat.com&state=3f6b0055-5ecb-4291-b0d4-2d44693ee41e&response_mode=fragment&response_type=code&scope=openid&nonce=2a42f4ef-ef32-476b-8fe6-85d4be794d86), which is not only free, but includes up to 16 different licenses for personal use, which is more than enough for us to get by in our lab environment. 
+
+- Now that we have our `Red Hat Developer Account` created, we can link it to our host for updates, and attach the account to complete the linkage using the commands below:
+
+```
+# subscription-manager register
+*enter developer account credentials*
+# subscription-manager attach --auto
+# subscription-manager status
+```
+
+- 💡 It'd also be a good idea to create your own Splunk.com account using their [Get Started](https://www.splunk.com/page/sign_up?redirecturl=https://www.splunk.com/en_us/download/splunk-cloud.html) page, this will allow us to obtain links to the latest free version of `Splunk Enterprise`. 
+
