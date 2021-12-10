@@ -28,7 +28,7 @@
 
 - Now we can use `wget` to pull down a specific version of Splunk defined within the URL, ensure this is the latest version for Splunk Enterprise by checking the [download page here](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE), as of this writing the version is v8.2.3, so the command for that version is as follows:
 
-`$ wget -O splunk-8.2.3-cd0848707637-linux-2.6-x86_64.rpm 'https://download.splunk.com/products/splunk/releases/8.2.3/linux/splunk-8.2.3-cd0848707637-linux-2.6-x86_64.rpm'
+`$ wget -O splunk-8.2.3-cd0848707637-linux-2.6-x86_64.rpm 'https://download.splunk.com/products/splunk/releases/8.2.3/linux/splunk-8.2.3-cd0848707637-linux-2.6-x86_64.rpm'`
 
 > 💡 It's a good idea to download the MD5 checksum from Splunk's website as well for the specific version you downloaded, and check it against the MD5 of the `.rpm` file that you retrieved using `wget`, this can be done by viewing the MD5 hash of the `.rpm` using `md5sum`, as shown below:
 > `$ md5sum splunk-8.2.3-cd0848707637-linux-2.6-x86_64.rpm`
