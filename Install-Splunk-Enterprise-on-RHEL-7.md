@@ -24,7 +24,7 @@
 ### Downloading Splunk and Installing Requisite Packages:
  - Before we try to download Splunk using a tool like `wget`, we need to install it first using `yum`
 
-`$ sudo yum -y install wget net-tools`
+`$ sudo yum -y install wget net-tools git`
 
 - Now we can use `wget` to pull down a specific version of Splunk defined within the URL, ensure this is the latest version for Splunk Enterprise by checking the [download page here](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE), as of this writing the version is v8.2.3, so the command for that version is as follows:
 
@@ -33,3 +33,5 @@
 > 💡 It's a good idea to download the MD5 checksum from Splunk's website as well for the specific version you downloaded, and check it against the MD5 of the `.rpm` file that you retrieved using `wget`, this can be done by viewing the MD5 hash of the `.rpm` using `md5sum`, as shown below:
 > `$ md5sum splunk-8.2.3-cd0848707637-linux-2.6-x86_64.rpm`
 
+### Installing Python v3.8 using Subscription Manager:
+ - We need to use `subscription-manager` to enable the correct repo before installing `Python v3.8`
