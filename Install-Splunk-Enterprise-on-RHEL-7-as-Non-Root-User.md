@@ -1,7 +1,7 @@
 ### Introduction
  - Today we will be using a free Splunk enterprise instance as a primary heavy forwarder in an example enterprise logging environment. Later labs will cover the use of custom APIs, integrations, and apps that we will implement to achieve more value from these tools. 
 
- - While we will be performing the initial installation steps for `Splunk` as the `root` user, we will be running Splunk from an dedicated service account, and severely restricting access to our `root` user account for security purposes. 
+ - We will be performing the initial installation steps for `Splunk` as a dedicated `splunk` user, rather than running through the commands using the `root` account. Installing any third party program onto a linux machine as a root user should always be considered very carefully from a security perspective, if not outright disallowed.  
 
 ### Pre-Flight Check
  > 💡 We will be registering our host for updates, so ensure you have created a valid [Red Hat Developer Account](https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/registrations?client_id=rhd-web&redirect_uri=https%3A%2F%2Fdevelopers.redhat.com&state=3f6b0055-5ecb-4291-b0d4-2d44693ee41e&response_mode=fragment&response_type=code&scope=openid&nonce=2a42f4ef-ef32-476b-8fe6-85d4be794d86), which is not only free, but includes up to 16 different licenses for personal use, which is more than enough for us to get by in our lab environment. 
