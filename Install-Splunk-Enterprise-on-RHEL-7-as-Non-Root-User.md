@@ -110,6 +110,12 @@ $ sudo -i
 # getfacl /opt
 ```
 
+Finally, our last action as the `root` user is to enable Splunk to start on boot under our `splunk` user:
+
+```
+# /opt/splunk/bin/splunk enable boot-start -user splunk
+```
+
 
 
 
