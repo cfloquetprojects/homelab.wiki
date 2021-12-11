@@ -33,6 +33,24 @@
 
 - As of this writing, the current version of `Splunk Enterprise` is v8.2.3, however you should use your newly created Splunk.com account to check out their [free download](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE) for `Splunk Enterprise`, or follow the command-line installation I will walk through below.
 
+### Installing Python v3.8 using Subscription Manager:
+ - We need to be `root` to use `subscription-manager` to enable the correct repo before installing `Python v3.8`
+
+```
+# subscription-manager repos --enable=rhel-server-rhscl-7-rpms
+# yum install -y rh-python38.x86_64 
+```
+
+- Now that we have installed `Python v3.8`, we need to enable it within `/etc/profile.d/rh-python38.sh` for it to work permanently:
+
+```
+# vi /etc/profile.d/rh-python38.sh
+# cat /etc/profile.d/rh-python38.sh
+#!/bin/bash
+source scl_source enable rh-python38
+# reboot
+```
+
 ### Downloading Splunk and Installing Requisite Packages:
  - Before we try to download Splunk using a tool like `wget`, we need to install it first using `yum`
 
@@ -45,5 +63,4 @@
 > 💡 It's a good idea to download the MD5 checksum from Splunk's website as well for the specific version you downloaded, and check it against the MD5 of the `.rpm` file that you retrieved using `wget`, this can be done by viewing the MD5 hash of the `.rpm` using `md5sum`, as shown below:
 > `$ md5sum splunk-8.2.3-cd0848707637-linux-2.6-x86_64.rpm`
 
-### Installing Python v3.8 using Subscription Manager:
- - We need to use `subscription-manager` to enable the correct repo before installing `Python v3.8`
+
