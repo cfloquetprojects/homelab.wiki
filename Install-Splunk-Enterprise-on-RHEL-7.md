@@ -23,11 +23,9 @@
 
 ```
 # useradd splunk
-# mkdir /opt/splunk
-# setfacl -m u:splunk:rwx /opt/splunk 
-# chown -R splunk:splunk /opt/splunk
+# setfacl -m u:splunk:rwx /opt
+# getfacl /opt
 ```
-
 
 > 💡 It'd also be a good idea to create your own Splunk.com account using their [Get Started](https://www.splunk.com/page/sign_up?redirecturl=https://www.splunk.com/en_us/download/splunk-cloud.html) page, this will allow us to obtain links to the latest free version of `Splunk Enterprise`. 
 
@@ -52,15 +50,67 @@ source scl_source enable rh-python38
 ```
 
 ### Downloading Splunk and Installing Requisite Packages:
- - Before we try to download Splunk using a tool like `wget`, we need to install it first using `yum`
 
-`$ sudo yum -y install wget net-tools git`
+- We will be using `tar` to install Splunk from a `.tgz` file that you can either use a tool like `wget` to fetch from a web-hosted source, or download and `scp` separately to the host. 
+
+> 💣: Ensure that you have followed the directions shown above that included creating the dedicated `splunk` user, as well as setting the proper access controls for the `/opt` directory using `setfacl`, or else the installation will fail!
+
+- Our distribution of RHEL 7 does not come with `wget` installed, and to follow best security practices I have chosen to separately copy the requisite files from a workstation, but I will include directions for getting the `.tgz` file in both ways. 
+
+**Manual Copying from External Windows Workstation:**
+- If you haven't already, download the latest version of Splunk from their [free download page](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE) for `Splunk Enterprise`:
+
+- Once you have both the `.tgz` as well as the associated `md5` hash file for verifying the integrity of the installation, you can run the following command from a `PS` terminal on your windows workstation:
+
+> 💡: I have chosen to download and store both the `.tgz` as well as the `.md5` file in the same `SplunkDL` folder, before using the `Compress-Archive` function within powershell to zip that folder before sending it to our `splhf01` host. 
+
+```
+PS> Compress-Archive -Path .\SplunkDL\ -DestinationPath .\SplunkDLComp.zip
+PS> scp -r SplunkDLComp.zip user@splunkHWF01:
+```
+
+** Using WGET Tool to Fetch .tgz from Splunk Website: **
+ - The slightly easier but less secure (since we will be installing wget onto this system) is simply installing and using `wget` to grab the latest version (as of writing v8.2.3) to install on the host:
+
+`# yum -y install wget `
 
 - Now we can use `wget` to pull down a specific version of Splunk defined within the URL, ensure this is the latest version for Splunk Enterprise by checking the [download page here](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE), as of this writing the version is v8.2.3, so the command for that version is as follows:
 
-`$ wget -O splunk-8.2.3-cd0848707637-linux-2.6-x86_64.rpm 'https://download.splunk.com/products/splunk/releases/8.2.3/linux/splunk-8.2.3-cd0848707637-linux-2.6-x86_64.rpm'`
+```
+# sudo su - splunk
+$ wget -O splunk-8.2.3-cd0848707637-Linux-x86_64.tgz 'https://download.splunk.com/products/splunk/releases/8.2.3/linux/splunk-8.2.3-cd0848707637-Linux-x86_64.tgz'
+```
 
-> 💡 It's a good idea to download the MD5 checksum from Splunk's website as well for the specific version you downloaded, and check it against the MD5 of the `.rpm` file that you retrieved using `wget`, this can be done by viewing the MD5 hash of the `.rpm` using `md5sum`, as shown below:
-> `$ md5sum splunk-8.2.3-cd0848707637-linux-2.6-x86_64.rpm`
+> 💡 It's a good idea to download the MD5 checksum from Splunk's website as well for the specific version you downloaded, and check it against the MD5 of the `.tgz` file that you retrieved using `wget`, this can be done by viewing the MD5 hash of the `.tgz` using `md5sum`, as shown below:
+> `$ md5sum splunk-8.2.3-cd0848707637-linux-2.6-x86_64.tgz`
+
+- Now that we have Splunk downloaded, we need to extract it into the proper directory, which our `splunk` user should already have the requisite permissions for if we have followed the directions correctly up to this point. 
+
+```
+$ whoami
+splunk
+$ tar xvzf splunk-8.2.3-cd0848707637-Linux-x86_64.tgz -C /opt
+```
+
+- Once it has finished extracting, navigate to the installation directory (`/opt/splunk`) and execute the following commands as `splunk` to complete the installation. This will require you to define the login credentials for the local splunk application administrator, which should be stored in a secure location after the initial installation.
+
+```
+$ cd /opt/splunk/bin
+$ ./splunk ftr --accept-license
+$ ./splunk start
+$ ./splunk status
+```
+
+- Now that we have confirmed a working install of `Splunk Enterprise`, let's go back and walk back our permissions for the entire `/opt` directory, which is overly permissive now that we already have permissions just for `/opt/splunk`
+
+```
+$ ./splunk stop
+$ sudo -i
+# setfacl -x u:splunk /opt
+# getfacl /opt
+```
+
+
+
 
 
