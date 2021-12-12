@@ -12,9 +12,11 @@ Installed Windows Server Desktop 2019 box with at least 8gb memory, and added pr
 
 Set your desired hostname of the `Subordinate CA`, as this should not be changed once ADCS has been installed on the server.
 
-Ensure that you have a forward and reverse lookup `A record` within your local DNS server, which will be used for publishing your online CA info. For just lab purposes I kept it simple and stuck with just `crl` as the hostname. 
+Ensure that you have a forward and reverse lookup `A record` within your local DNS server for both the `CRL` as well as the `Subordinate CA` host, which will be used for publishing your online CA info. For just lab purposes I kept it simple and stuck with just `issuingca01` as the hostname and `crl` for our `CRL`. 
 
-Retrieved all necessary operating system and security updates. 
+> 💣 Failure to add both of these A Records will result in an unsuccessful deployment of PKI in your environment, so double check this step has been completed and is confirmed working prior to moving on. 
+
+As a best practice, lastly make sure you've retrieved all necessary operating system and security updates. 
 
 ### Installing IIS
 First thing we need to do is install IIS, which will be used to delegate `Certificate Practice Statement (CPS)` as well as `Certificate Revocation List (CRL)` information to requesting clients over http. 
@@ -23,7 +25,7 @@ Log into your `Subordinate CA` as a named domain admin and run the following com
 
 `PS> Install-WindowsFeature Web-WebServer -IncludeManagementTools`
 
-Now open an elevated powershell prompt, and create a new directory called `pki` within the `C:\` directory using the following:
+Now open an elevated PowerShell prompt, and create a new directory called `pki` within the `C:\` directory using the following:
 
 `PS> new-item -path C:\pki -type directory`
 
