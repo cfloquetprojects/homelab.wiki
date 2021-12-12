@@ -77,7 +77,7 @@ We should now be able to verify that exactly two CRL distribution points have be
 
 Within File Explorer, navigate to `C:\Windows\System32\CertSrv\CertEnroll`, where there should be two files created by our `Certificate Authority`, one being our Certificate Revocation List (CRL) and the other being the Security Certificate. Both of these files need to be copied over to our our domain-joined `Subordinate CA` (preferably over a physical USB key, but whatever method you're capable of and comfortable with is fine).
 
-#3
+#1
 
 ### Publishing Offline Root CA Certificate to Forest
 
