@@ -91,4 +91,5 @@ PS> certutil –addstore –f root rootca01_YellowstoneRootCA.crt
 PS> certutil –addstore –f root YellowstoneRootCA.crl
 ```
 
+In the [next guide](https://github.com/cfloquetprojects/homelab/wiki/Installing-Enterprise-Subordinate-Certificate-Authority-on-Windows-Server-2019) we will cover the installation of the `Enterprise Subordinate CA`, which will be used as the issuing CA, and able to field and complete requests from domain-joined hosts via an `IIS Web Server`. 
 
