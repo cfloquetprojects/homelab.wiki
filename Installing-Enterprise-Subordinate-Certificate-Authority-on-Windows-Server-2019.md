@@ -35,4 +35,8 @@ If you already have an existing CPS drafted that you would like to use, you can 
 PS> write-output "This is a sample CPS." | out-file C:\pki\cps.txt
 PS> new-smbshare -name pki C:\pki -FullAccess SYSTEM,"YELLOWSTONE\Domain Admins" -ChangeAccess "YELLOWSTONE\Cert Publishers"
 ```
+Within `Server Manager` on your `Subordinate CA` open the `IIS Manager` and right click on `Default Web Site` to add a virtual directory, which is shown below:
+
+#2
+
 
