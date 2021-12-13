@@ -18,12 +18,14 @@ Ensure that you have a forward and reverse lookup `A record` within your local D
 
 As a best practice, lastly make sure you've retrieved all necessary operating system and security updates. 
 
-### Installing IIS
+### Installing IIS on Subordinate CA:
 First thing we need to do is install IIS, which will be used to delegate `Certificate Practice Statement (CPS)` as well as `Certificate Revocation List (CRL)` information to requesting clients over http. 
 
-Log into your `Subordinate CA` as a named domain admin and run the following command in powershell to install IIS, as well as the tools required to manage the web server:
+Log into your `Subordinate CA` as the local administrator and run the following command in powershell to install IIS, as well as the tools required to manage the web server:
 
 `PS> Install-WindowsFeature Web-WebServer -IncludeManagementTools`
+
+#2
 
 Now open an elevated PowerShell prompt, and create a new directory called `pki` within the `C:\` directory using the following:
 
@@ -37,6 +39,16 @@ PS> new-smbshare -name pki C:\pki -FullAccess SYSTEM,"YELLOWSTONE\Domain Admins"
 ```
 Within `Server Manager` on your `Subordinate CA` open the `IIS Manager` and right click on `Default Web Site` to add a virtual directory, which is shown below:
 
-#2
+#3
+
+Configure the virtual directory to map to the physical path of the directory we just created a few steps earlier, shown below:
+
+#4
+
+Navigate to the `pki` folder under `Default Web Site` in `IIS Manager` and edit the permissions of the `Authentication` option on the middle menu, like below:
+
+#5
+
+Under the `Security` tab choose to `Edit` the group permissions, and add the `Cert Publishers` group 
 
 
