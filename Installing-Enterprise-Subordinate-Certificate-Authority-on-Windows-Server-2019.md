@@ -104,6 +104,66 @@ PS> Add-WindowsFeature Adcs-web-enrollment
 PS> Add-WindowsFeature Adcs-Enroll-Web-Svc
 ```
 
+#12
+
+After the installation has completed, open up `Server Manager` and click on the notification for `Post-deployment Configuration` of `Active Directory Certificate Services`. This process can be done via graphic user interface (GUI) or via a simple `powershell` command (which I have also included below):
+
+**Powershell One-Liner (change parameters to fit your requirements and environment):**
+```
+PS> Install-ADCSCertificationAuthority –Credential (Get-Credential) -CAType [EnterpriseCA] `
+–CACommonName “ISSUINGCA01” –CADistinguishedNameSuffix “DC=yellowstone,DC=local” `
+–CryptoProviderName “RSA#Microsoft Software Key Storage Provider” -KeyLength 2048 `
+–HashAlgorithmName SHA256 –ValidityPeriod Years –ValidityPeriodUnits3 `
+–DatabaseDirectory “C:\windows\system32\certLog” –LogDirectory “c:\windows\system32\CertLog” –Force
+```
+
+**Graphical Installation using Windows Server Post-Deployment Configuration Wizard:**
+Now that the installation has completed, we need to configure the `ADCS` feature before we can begin to use it, as I mentioned above, we will begin the process by going into `Server Manager` and clicking on the notification for `Post-deployment Configuration` of `Active Directory Certificate Services`.
+
+#13
+
+Configure the credentials that will be used for this configuration, since this is our `Enterprise Subordinate Certificate Authority`, we will be using domain-admin credentials for this installation, rather than local ones. 
+
+#14
+
+Be sure to select the `Certificate Authority` as well as the `Certificate Authority Web Enrollment` role service so we are able to actually configure auto-enrollment for our domain clients down the road:
+
+#15
+
+Our last lab covered the installation of the `Standalone CA`, so on this next step make sure that `Enterprise CA` is selected since that is what we are currently configuring. 
+
+#16
+
+In a similar manner as the previous step, choose the option opposite of the previous lab, in this case we are installing the `Subordinate CA` rather than the `Root CA`, which has already been installed, and will be used later in this lab to complete the request that we will create at the end of the installation. 
+
+#17
+
+Choose `Create a new private key`, if you do not already have one. 
+
+#18
+
+For security purposes it's important to choose modern hash algorithms and robust key lengths to avoid potential issues down the road, I have chosen a 2048 bit key length along with the SHA256 hash algorithm, respectively.
+
+#19
+
+The next step allows us to configure the common and distinguished names of our CA, which ultimately relies on your own organizations name convention policy, but a fairly standardized one is the default one, which works as follows:
+
+`<DomainName>-<CAHostName>-CA`
+
+#20
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
