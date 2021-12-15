@@ -75,6 +75,42 @@ The last leg of configuring IIS is just enabling double escaping, which if you a
 #11
 
 ### Installing Active Directory Certificate Services on Subordinate CA:
+> 💡 Remember that our `Subordinate CA` will act as our online issuing CA, which will field requests from other domain-joined hosts on our network, and be online 100% of the time. It's important that we monitor the integrity of this system later on, ideally using an advanced Security Incident and Event Management (SIEM) platform like `Splunk`, which will be discussed and potentially deployed for this purpose in later articles down the road. 
+
+Let's start the installation process in a manner similar to what we did to install `ADCS` on our `Root CA`, by configuring a `CAPolicy.inf` file and storing it on our `C:\Windows` folder to be used in the installation, shown below are the contents of the `CAPolicy.inf` file for our `Subordinate CA`:
+
+```
+[Version]
+Signature="$Windows NT$"
+[PolicyStatementExtension]
+Policies=InternalPolicy
+[InternalPolicy]
+OID= 1.2.3.4.1455.67.89.5
+Notice="Legal Policy Statement"
+URL=http://crl.yellowstone.local/pki/cps.txt
+[Certsrv_Server]
+RenewalKeyLength=2048
+RenewalValidityPeriod=Years
+RenewalValidityPeriodUnits=10
+LoadDefaultTemplates=0
+AlternateSignatureAlgorithm=0
+```
+
+Now as a named domain-administrator open up a `Powershell` prompt and run the following commands to install `ADCS` as well as the required features to have automatic web-enrollment for domain-joined computers. 
+
+```
+PS> Add-WindowsFeature Adcs-Cert-Authority -IncludeManagementTools
+PS> Add-WindowsFeature Adcs-web-enrollment
+PS> Add-WindowsFeature Adcs-Enroll-Web-Svc
+```
+
+
+
+
+
+
+
+
 
 
 
