@@ -51,4 +51,24 @@ Navigate to the `pki` folder under `Default Web Site` in `IIS Manager` and edit 
 
 Under the `Security` tab choose to `Edit` the group permissions, and add the `Cert Publishers` group 
 
+#6
+
+Click `OK` and then make sure to check the box to allow `Modify` permissions for the `Cert Publishers` group. 
+
+#7
+
+Now that our `Cert Publishers` group is added, we need to add a user to have regular (read only) permissions for pki, which is the `DefaultAppPool` user within `IIS AppPool`, shown below:
+> 💡 Note: You will need to change the `Location` of the `User or Group` search from your domain to the local computer, which is also shown below. 
+
+#8
+
+Confirm that the `DefaultAppPool` identity has been added to the permissions for pki, notably without modification privileges, finally click `Apply`:
+
+#9
+
+It's a good time to quickly restart your IIS Webserver from the `Default Web Site` page, before checking that you've properly configured your `C:\pki` folder by viewing your CPS file through the web application. 
+
+#10
+
+
 
