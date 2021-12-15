@@ -70,5 +70,13 @@ It's a good time to quickly restart your IIS Webserver from the `Default Web Sit
 
 #10
 
+The last leg of configuring IIS is just enabling double escaping, which if you are curious of the security implications of there is a solid `Stack Overflow` post about this configuration on IIS [linked here](https://stackoverflow.com/questions/1453218/is-enabling-double-escaping-dangerous), however since this is just in a lab/learning environment, we will proceed normally. Execute the following commands in an escalated command prompt to enable double escaping, before finally resetting our `IIS Web Server`. 
+
+#11
+
+### Installing Active Directory Certificate Services on Subordinate CA:
+
+
+
 
 
