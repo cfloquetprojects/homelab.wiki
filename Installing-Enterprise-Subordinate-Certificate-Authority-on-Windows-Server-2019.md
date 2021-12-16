@@ -226,17 +226,22 @@ One of the last big steps in this process is setting up `Certificate Distributio
 
 ```
 PS> $crllist = Get-CACrlDistributionPoint; foreach ($crl in $crllist) {Remove-CACrlDistributionPoint $crl.uri -Force};
-Add-CACRLDistributionPoint -Uri C:\Windows\System32\CertSrv\CertEnroll\%3%8%9.crl -PublishToServer -PublishDeltaToServer -Force
-Add-CACRLDistributionPoint -Uri http://crl.yellowstone.local/pki/%3%8%9.crl -AddToCertificateCDP -Force
-Add-CACRLDistributionPoint -Uri file://\\issuingca01.yellowstone.local\pki\%3%8%9.crl -PublishToServer -PublishDeltaToServer -Force
-$aialist = Get-CAAuthorityInformationAccess; foreach ($aia in $aialist) {Remove-CAAuthorityInformationAccess $aia.uri -Force};
-Add-CAAuthorityInformationAccess -AddToCertificateAia http://crl.yellowstone.local/pki/%1_%3%4.crt -Force
-Certutil -setreg CA\CRLPeriodUnits 2
-Certutil -setreg CA\CRLOverlapPeriodUnits 12
-Certutil -setreg CA\ValidityPeriodUnits 5
-certutil -setreg CA\AuditFilter 127
-restart-service certsvc
-certutil -crl
+PS> Add-CACRLDistributionPoint -Uri C:\Windows\System32\CertSrv\CertEnroll\%3%8%9.crl -PublishToServer -PublishDeltaToServer -Force
+PS> Add-CACRLDistributionPoint -Uri http://crl.yellowstone.local/pki/%3%8%9.crl -AddToCertificateCDP -Force
+PS> Add-CACRLDistributionPoint -Uri file://\\issuingca01.yellowstone.local\pki\%3%8%9.crl -PublishToServer -PublishDeltaToServer -Force
+PS> $aialist = Get-CAAuthorityInformationAccess; foreach ($aia in $aialist) {Remove-CAAuthorityInformationAccess $aia.uri -Force};
+PS> Add-CAAuthorityInformationAccess -AddToCertificateAia http://crl.yellowstone.local/pki/%1_%3%4.crt -Force
+```
+
+Now use the `certutil` command to set important parameters for our issued certificates like `CRLPeriodUnits`, `CRLOverlapPeriodUnits`, as well as `ValidityPeriodUnits`. 
+
+```
+PS> certutil -setreg CA\CRLPeriodUnits 2
+PS> certutil -setreg CA\CRLOverlapPeriodUnits 12
+PS> certutil -setreg CA\ValidityPeriodUnits 5
+PS> certutil -setreg CA\AuditFilter 127
+PS> restart-service certsvc
+PS> certutil -crl
 ```
 
 It'd be a good idea to **reboot** the `Subordinate CA` after applying these changes for them to take effect. 
