@@ -219,6 +219,25 @@ Hit `Configure` to confirm the configuration.
 
 #32
 
+### Setting up Subordinate CA Distribution Points:
+One of the last big steps in this process is setting up `Certificate Distribution Points (CDPs)` for our `Enterprise Subordinate CA`, which are used to specify file locations for certificates as well as locations on LDAP directory servers where the `Subordinate CA` publishes the `CRL`.
+
+ From a elevated powershell on your `Subordinate CA`, enter the following commands to configure the proper distribution points:
+
+```
+PS> $crllist = Get-CACrlDistributionPoint; foreach ($crl in $crllist) {Remove-CACrlDistributionPoint $crl.uri -Force};
+Add-CACRLDistributionPoint -Uri C:\Windows\System32\CertSrv\CertEnroll\%3%8%9.crl -PublishToServer -PublishDeltaToServer -Force
+Add-CACRLDistributionPoint -Uri http://crl.yellowstone.local/pki/%3%8%9.crl -AddToCertificateCDP -Force
+Add-CACRLDistributionPoint -Uri file://\\issuingca01.yellowstone.local\pki\%3%8%9.crl -PublishToServer -PublishDeltaToServer -Force
+$aialist = Get-CAAuthorityInformationAccess; foreach ($aia in $aialist) {Remove-CAAuthorityInformationAccess $aia.uri -Force};
+Add-CAAuthorityInformationAccess -AddToCertificateAia http://crl.yellowstone.local/pki/%1_%3%4.crt -Force
+Certutil -setreg CA\CRLPeriodUnits 2
+Certutil -setreg CA\CRLOverlapPeriodUnits 12
+Certutil -setreg CA\ValidityPeriodUnits 5
+certutil -setreg CA\AuditFilter 127
+restart-service certsvc
+certutil -crl
+```
 
 
 
