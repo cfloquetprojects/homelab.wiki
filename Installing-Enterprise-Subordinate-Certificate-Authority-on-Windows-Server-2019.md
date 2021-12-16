@@ -239,6 +239,12 @@ restart-service certsvc
 certutil -crl
 ```
 
+It'd be a good idea to **reboot** the `Subordinate CA` after applying these changes for them to take effect. 
+
+### Testing ADCS being hosted on IIS
+Upon reboot, we should be able to navigate to the hostname of our `Subordinate CA` appended by the `/certsrv` directory and be asked to authenticate using domain credentials before being greeted with the following screen:
+
+#33
 
 
 
