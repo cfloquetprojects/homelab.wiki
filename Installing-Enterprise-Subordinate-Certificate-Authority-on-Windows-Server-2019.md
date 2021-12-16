@@ -152,6 +152,72 @@ The next step allows us to configure the common and distinguished names of our C
 
 #20
 
+Specify the name of the `.req` file that we will send to our `Root CA` to be issued back to our `Subordinate CA` in the form of a `.crt` file. 
+
+#21
+
+Lastly, we will just need to confirm the settings that we configured throughout the process, and also close the dialog once the configuration for `ADCS` completed successfully. 
+
+> 💡 Note that the "configuration succeeded with warnings" is normal in these circumstances, and shouldn't present a serious issue within the context of this lab down the road. The reason it is warning us is that we still need to copy it to our parent `Root CA`, which is what we will do right now. 
+
+#22
+
+#23
+
+Now that we have our `.req` file, copy it to our `Root CA` host (preferably over a physical storage device like USB key) to create the certificate request on that server. 
+
+In order to create the new request, type the following command into an esclated powershell prompt on your `Root CA` server, which will use the `certreq` command to issue a new certificate request using the `.req` file you copied over from our `Subordinate CA`. 
+
+`PS> certreq -submit .\path\to\issuingca01.domain.local_domain-ISSUINGCA01-CA-1.req`
+
+#24
+
+Within `Server Manager`, or `MMC` (open some GUI based way to manage your pending and issued certificate requests) on your `Root CA` server, navigate to `Pending Requests` and choose the one corresponding to the Request # that was given in response to your `certreq` command. 
+
+There should only be one on your `Root CA`, or however many subordinate/issuing CAs you have. Right click before going to `All Tasks` and hit `Issue` to approve the pending request. 
+
+#25
+
+Now that we have approved the request from our `Subordinate CA`, we can retrieve the certificate from the same escalated PowerShell prompt using the following command: 
+
+`PS> certreq -retrieve 2 C:\issuingca01.yellowstone.local_issuingca.crt`
+
+This command will fetch the certificate of the corresponding `RequestID: 2`, and store it in the output directory of `C:\`
+
+#26
+
+Now all that is left to do is copy this certificate back to our `Subordinate CA` and install it onto the server using the commands shown below:
+
+```
+PS> certutil –installcert C:\issuingca01.yellowstone.local_issuingca.crt
+PS> start-service certsvc
+PS> copy C:\Windows\system32\certsrv\certenroll\*.cr* c:\pki\
+```
+
+#27
+
+### Configuring Certificate Enrollment Web Service:
+Within `Server Manager` on our `Subordinate CA` there should be a yellow notification/warning icon in the top right hand corner, which is prompting us to configure the installed `Certificate Enrollment Web Service (CES)`. 
+
+Click on the configuration button, same as earlier in the lab, and choose to configure the `Certificate Enrollment Web Service (CES)`, shown below:
+
+#28
+
+`Certificate Enrollment Web Service (CES)`, requires us to name a certificate authority that will be issuing the certificates requested through this `IIS Web Server`, which would be a different host if we were in a more complex or production environment. 
+
+#29
+
+These next two steps are critical for configuring the authentication mechanisms for getting access to the certificate request portal, which will be hosted on our `Subordinate CA`. 
+
+#30
+
+Ensure you use the `Built-in Application Pool Identity` option on the `Service Account` configuration step. 
+
+#31
+
+Hit `Configure` to confirm the configuration. 
+
+#32
 
 
 
