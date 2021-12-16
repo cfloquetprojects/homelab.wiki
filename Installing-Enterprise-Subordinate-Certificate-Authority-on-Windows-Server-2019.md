@@ -25,7 +25,7 @@ Log into your `Subordinate CA` as the local administrator and run the following 
 
 `PS> Install-WindowsFeature Web-WebServer -IncludeManagementTools`
 
-#2
+![2](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/2.png)
 
 Now open an elevated PowerShell prompt, and create a new directory called `pki` within the `C:\` directory using the following:
 
@@ -39,40 +39,40 @@ PS> new-smbshare -name pki C:\pki -FullAccess SYSTEM,"YELLOWSTONE\Domain Admins"
 ```
 Within `Server Manager` on your `Subordinate CA` open the `IIS Manager` and right click on `Default Web Site` to add a virtual directory, which is shown below:
 
-#3
+![3](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/3.png)
 
 Configure the virtual directory to map to the physical path of the directory we just created a few steps earlier, shown below:
 
-#4
+![4](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/4.png)
 
 Navigate to the `pki` folder under `Default Web Site` in `IIS Manager` and edit the permissions of the `Authentication` option on the middle menu, like below:
 
-#5
+![5](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/5.png)
 
 Under the `Security` tab choose to `Edit` the group permissions, and add the `Cert Publishers` group 
 
-#6
+![6](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/6.png)
 
 Click `OK` and then make sure to check the box to allow `Modify` permissions for the `Cert Publishers` group. 
 
-#7
+![7](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/7.png)
 
 Now that our `Cert Publishers` group is added, we need to add a user to have regular (read only) permissions for pki, which is the `DefaultAppPool` user within `IIS AppPool`, shown below:
 > 💡 Note: You will need to change the `Location` of the `User or Group` search from your domain to the local computer, which is also shown below. 
 
-#8
+![8](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/8.png)
 
 Confirm that the `DefaultAppPool` identity has been added to the permissions for pki, notably without modification privileges, finally click `Apply`:
 
-#9
+![9](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/9.png)
 
 It's a good time to quickly restart your IIS Webserver from the `Default Web Site` page, before checking that you've properly configured your `C:\pki` folder by viewing your CPS file through the web application. 
 
-#10
+![10](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/10.PNG)
 
 The last leg of configuring IIS is just enabling double escaping, which if you are curious of the security implications of there is a solid `Stack Overflow` post about this configuration on IIS [linked here](https://stackoverflow.com/questions/1453218/is-enabling-double-escaping-dangerous), however since this is just in a lab/learning environment, we will proceed normally. Execute the following commands in an escalated command prompt to enable double escaping, before finally resetting our `IIS Web Server`. 
 
-#11
+![11](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/11.PNG)
 
 ### Installing Active Directory Certificate Services on Subordinate CA:
 > 💡 Remember that our `Subordinate CA` will act as our online issuing CA, which will field requests from other domain-joined hosts on our network, and be online 100% of the time. It's important that we monitor the integrity of this system later on, ideally using an advanced Security Incident and Event Management (SIEM) platform like `Splunk`, which will be discussed and potentially deployed for this purpose in later articles down the road. 
@@ -104,7 +104,7 @@ PS> Add-WindowsFeature Adcs-web-enrollment
 PS> Add-WindowsFeature Adcs-Enroll-Web-Svc
 ```
 
-#12
+![12](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/12.png)
 
 After the installation has completed, open up `Server Manager` and click on the notification for `Post-deployment Configuration` of `Active Directory Certificate Services`. This process can be done via graphic user interface (GUI) or via a simple `powershell` command (which I have also included below):
 
@@ -120,49 +120,49 @@ PS> Install-ADCSCertificationAuthority –Credential (Get-Credential) -CAType [E
 **Graphical Installation using Windows Server Post-Deployment Configuration Wizard:**
 Now that the installation has completed, we need to configure the `ADCS` feature before we can begin to use it, as I mentioned above, we will begin the process by going into `Server Manager` and clicking on the notification for `Post-deployment Configuration` of `Active Directory Certificate Services`.
 
-#13
+![13](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/13.png)
 
 Configure the credentials that will be used for this configuration, since this is our `Enterprise Subordinate Certificate Authority`, we will be using domain-admin credentials for this installation, rather than local ones. 
 
-#14
+![14](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/14.png)
 
 Be sure to select the `Certificate Authority` as well as the `Certificate Authority Web Enrollment` role service so we are able to actually configure auto-enrollment for our domain clients down the road:
 
-#15
+![15](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/15.png)
 
 Our last lab covered the installation of the `Standalone CA`, so on this next step make sure that `Enterprise CA` is selected since that is what we are currently configuring. 
 
-#16
+![16](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/16.png)
 
 In a similar manner as the previous step, choose the option opposite of the previous lab, in this case we are installing the `Subordinate CA` rather than the `Root CA`, which has already been installed, and will be used later in this lab to complete the request that we will create at the end of the installation. 
 
-#17
+![17](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/17.png)
 
 Choose `Create a new private key`, if you do not already have one. 
 
-#18
+![18](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/18.png)
 
 For security purposes it's important to choose modern hash algorithms and robust key lengths to avoid potential issues down the road, I have chosen a 2048 bit key length along with the SHA256 hash algorithm, respectively.
 
-#19
+![19](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/19.png)
 
 The next step allows us to configure the common and distinguished names of our CA, which ultimately relies on your own organizations name convention policy, but a fairly standardized one is the default one, which works as follows:
 
 `<DomainName>-<CAHostName>-CA`
 
-#20
+![20](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/20.png)
 
 Specify the name of the `.req` file that we will send to our `Root CA` to be issued back to our `Subordinate CA` in the form of a `.crt` file. 
 
-#21
+![21](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/21.png)
 
 Lastly, we will just need to confirm the settings that we configured throughout the process, and also close the dialog once the configuration for `ADCS` completed successfully. 
 
 > 💡 Note that the "configuration succeeded with warnings" is normal in these circumstances, and shouldn't present a serious issue within the context of this lab down the road. The reason it is warning us is that we still need to copy it to our parent `Root CA`, which is what we will do right now. 
 
-#22
+![22](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/22.png)
 
-#23
+![23](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/23.png)
 
 Now that we have our `.req` file, copy it to our `Root CA` host (preferably over a physical storage device like USB key) to create the certificate request on that server. 
 
@@ -170,13 +170,13 @@ In order to create the new request, type the following command into an esclated 
 
 `PS> certreq -submit .\path\to\issuingca01.domain.local_domain-ISSUINGCA01-CA-1.req`
 
-#24
+![24](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/24.png)
 
 Within `Server Manager`, or `MMC` (open some GUI based way to manage your pending and issued certificate requests) on your `Root CA` server, navigate to `Pending Requests` and choose the one corresponding to the Request # that was given in response to your `certreq` command. 
 
 There should only be one on your `Root CA`, or however many subordinate/issuing CAs you have. Right click before going to `All Tasks` and hit `Issue` to approve the pending request. 
 
-#25
+![25](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/25.png)
 
 Now that we have approved the request from our `Subordinate CA`, we can retrieve the certificate from the same escalated PowerShell prompt using the following command: 
 
@@ -184,7 +184,7 @@ Now that we have approved the request from our `Subordinate CA`, we can retrieve
 
 This command will fetch the certificate of the corresponding `RequestID: 2`, and store it in the output directory of `C:\`
 
-#26
+![26](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/26.png)
 
 Now all that is left to do is copy this certificate back to our `Subordinate CA` and install it onto the server using the commands shown below:
 
@@ -194,30 +194,30 @@ PS> start-service certsvc
 PS> copy C:\Windows\system32\certsrv\certenroll\*.cr* c:\pki\
 ```
 
-#27
+![27](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/27.png)
 
 ### Configuring Certificate Enrollment Web Service:
 Within `Server Manager` on our `Subordinate CA` there should be a yellow notification/warning icon in the top right hand corner, which is prompting us to configure the installed `Certificate Enrollment Web Service (CES)`. 
 
 Click on the configuration button, same as earlier in the lab, and choose to configure the `Certificate Enrollment Web Service (CES)`, shown below:
 
-#28
+![28](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/28.png)
 
 `Certificate Enrollment Web Service (CES)`, requires us to name a certificate authority that will be issuing the certificates requested through this `IIS Web Server`, which would be a different host if we were in a more complex or production environment. 
 
-#29
+![29](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/29.png)
 
 These next two steps are critical for configuring the authentication mechanisms for getting access to the certificate request portal, which will be hosted on our `Subordinate CA`. 
 
-#30
+![30](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/30.png)
 
 Ensure you use the `Built-in Application Pool Identity` option on the `Service Account` configuration step. 
 
-#31
+![31](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/31.png)
 
 Hit `Configure` to confirm the configuration. 
 
-#32
+![32](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/32.png)
 
 ### Setting up Subordinate CA Distribution Points:
 One of the last big steps in this process is setting up `Certificate Distribution Points (CDPs)` for our `Enterprise Subordinate CA`, which are used to specify file locations for certificates as well as locations on LDAP directory servers where the `Subordinate CA` publishes the `CRL`.
@@ -244,26 +244,4 @@ It'd be a good idea to **reboot** the `Subordinate CA` after applying these chan
 ### Testing ADCS being hosted on IIS
 Upon reboot, we should be able to navigate to the hostname of our `Subordinate CA` appended by the `/certsrv` directory and be asked to authenticate using domain credentials before being greeted with the following screen:
 
-#33
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+![33](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/33.png)
