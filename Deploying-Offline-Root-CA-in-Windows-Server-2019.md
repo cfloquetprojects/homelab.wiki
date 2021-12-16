@@ -48,8 +48,6 @@ PS> Add-WindowsFeature Adcs-Cert-Authority -IncludeManagementTools
 PS> Install-AdcsCertificationAuthority –CAType StandaloneRootCA –CACommonName "LabRootCA" –KeyLength 4096 –HashAlgorithm SHA256 –CryptoProviderName "RSA#Microsoft Software Key Storage Provider"
 ```
 
-![1](https://github.com/cfloquetprojects/homelab/blob/main/ADCS/subca/2.png)
-
 Using the base url which you defined earlier, run the following commands to set the proper distribution point and avoid some tedious headache via the GUI menu in Server Manager. 
 
 > 💣 It may be tempting to employ the use of `HTTPS` here, but the reason we aren't is since it requires SSL and certificate validation. This insecure URL will only be used to download Certificate Practice Statements (CPS) as well as our Certificate Revocation List (CRL), and we will be able to configure SSL for web enrollment later on in a lab further down the road. 
