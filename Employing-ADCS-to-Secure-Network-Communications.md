@@ -4,7 +4,7 @@
 > Our main goal of securing these communications is achieved with ACDS using the CIA triad:  
 > 1. Ensuring the _Confidentiality_ of data through robust encryption
 > 2. Maintaining the _Integrity_ of our data using digital signatures and hashes
-> 3. Proper _Authentication_ by associating existing certificate keys with known devices on a network/domain. 
+> 3. Achieving lasting _Availability_ in part by securing our web servers against common attacks and eavesdropping.  
 
 > Our deployment will consist of two distinct Windows Server 2019 (Desktop) hosts, one being our dedicated `root` certificate authority (CA), and the other being the designated `issuing` CA. 
 
@@ -15,3 +15,4 @@
 [Image Source: The SSL Store](https://www.thesslstore.com)
 
 ### Pre-Flight Check:
+
