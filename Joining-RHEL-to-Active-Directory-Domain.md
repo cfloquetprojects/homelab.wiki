@@ -10,6 +10,8 @@ It's critical that we have already configured our RHEL 7 instance to receive pac
 
 Ensure that your `Active Directory Domain Controller` is functioning and online, as well as have an `A-record` on your local DNS server created for the host that you are attempting to join. 
 
+Make sure you've set your `Domain Controller (DC)` as the primary DNS server for the RHEL instance you will be joining to the domain using a tool like `nmtui`. 
+
 ### Configuring Proper Encryption Types on DC for RHEL (pre Windows 2016):
 `SSSD` is capable of supporting newer AES-128 and AES-256 Kerberos encryption types, while also supporting the older (and deprecated) RC4 encryption, which may not be true of older DCs on some legacy installations. 
 
@@ -23,5 +25,21 @@ ksetup /setenctypeattr FQDN>yourhost.domain.com RC4-HMAC-MD5 AES128-CTS-HMAC-SHA
 ```
 
 #1
+
+### Adjusting Firewall Rules using `firewall-cmd`
+Joining to Active Directory domains requires a plethora of different ports and protocols to be opened on the host system to be used for authentication, DNS, etc. We will be securing these rules a bit further using [rich rules](https://firewalld.org/documentation/man-pages/firewalld.richlanguage.html), rather than just opening our RHEL box up to everyone. 
+
+Firstly, let's escalate to our `root` user to complete these rule changes, and ensure that `firewalld` is both running and also enabled to start on boot with the following commands:
+
+We will need to add a variety of rules, all of which are covered in the Red Hat article that I linked above, so to save ourselves some time I won't be covering each one individually, and rather just providing you with the commands I used to add them. 
+
+> 💡 The granular "rich" rules that I set used 10.0.3.5 as the 'source address' because that is the IP for my local DC in my lab environment, configure this value to match with your own DC, as well as DNS server if you change the primary DNS server after joining the domain.  
+
+
+
+
+
+
+
 
 
