@@ -32,7 +32,14 @@ Using `SSH`, or whatever remote command line interface technology you prefer for
 
 `[splunk@splhf01 ~]$ openssl genrsa -aes256 -out spl_private.key 2048`
 
-Set whatever password you'd like for your private key, but make sure to save it somewhere or remember it, because you will need it shortly. Next up we need to generate our `.csr` to send to our `Subordinate CA` for approval. 
+Set whatever password you'd like for your private key, but it will only be temporary, because `Splunk` requires that this key not be encrypted with a password. The commands shown below will first remove the password that was required to be set during initial creation, and then displays the contents of the `.key` file for verification purposes. 
+
+```
+[splunk@splhf01 ~]$ /opt/splunk/bin/splunk cmd openssl rsa -in spl_private.key -out spl_private.key
+[splunk@splhf01 ~]$ /opt/splunk/bin/splunk cmd openssl rsa -in mySplunkWebPrivateKey.key -text
+```
+
+Next up we need to generate our `.csr` to send to our `Subordinate CA` for approval. 
 
 ```
 [splunk@splhf01 ~]$ openssl req -new -key spl_private.key -out splunk.csr
