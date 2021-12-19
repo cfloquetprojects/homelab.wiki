@@ -35,9 +35,28 @@ We will need to add a variety of rules, all of which are covered in the Red Hat 
 
 > 💡 The granular "rich" rules that I set used 10.0.3.5 as the 'source address' because that is the IP for my local DC in my lab environment, configure this value to match with your own DC, as well as DNS server if you change the primary DNS server after joining the domain.  
 
-`firewall-cmd --add-rich-rule='rule family=ipv4 source address="10.0.3.5" port port=53 protocol=udp accept'`
+```
+# firewall-cmd --add-port=464/tcp --permanent
+# firewall-cmd --add-port=464/udp --permanent
+# firewall-cmd --add-port=3268/tcp --permanent
+# firewall-cmd --add-rich-rule='rule family=ipv4 source address="10.0.3.5" port port=53 protocol=udp accept'
+# firewall-cmd --add-rich-rule='rule family=ipv4 source address="10.0.3.5" port port=53 protocol=tcp accept'
+# firewall-cmd --add-rich-rule='rule family=ipv4 source address="10.0.3.5" port port=389 protocol=udp accept'
+# firewall-cmd --add-rich-rule='rule family=ipv4 source address="10.0.3.5" port port=389 protocol=tcp accept'
+```
 
+### Installing Requisite Packages and Joining Domain:
+Now that we have our firewall rules configured we should install all of the requisite packages for LDAP authentication using SSSD and realmd with the following:
 
+`# yum -y install samba-common-tools realmd oddjob oddjob-mkhomedir sssd adcli krb5-workstation`
+
+Test your connection to the domain you'd like to join by using the `realm discover <domain>` command:
+
+`# realm discover domain.com`
+
+Join the existing domain by using `realm`, in combination with the `--user` flag so we can set the domain admin we will be using for authentication. 
+
+`# realm join --user=cfloquet-adm domain.com`
 
 
 
