@@ -35,8 +35,7 @@ We will need to add a variety of rules, all of which are covered in the Red Hat 
 
 > 💡 The granular "rich" rules that I set used 10.0.3.5 as the 'source address' because that is the IP for my local DC in my lab environment, configure this value to match with your own DC, as well as DNS server if you change the primary DNS server after joining the domain.  
 
-
-
+`firewall-cmd --add-rich-rule='rule family=ipv4 source address="10.0.3.5" port port=53 protocol=udp accept'`
 
 
 
