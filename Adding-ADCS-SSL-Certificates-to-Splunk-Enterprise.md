@@ -32,7 +32,9 @@ Using `SSH`, or whatever remote command line interface technology you prefer for
 
 `[splunk@splhf01 ~]$ openssl genrsa -aes256 -out spl_private.key 2048`
 
-Set whatever password you'd like for your private key, but it will only be temporary, because `Splunk` requires that this key not be encrypted with a password. The commands shown below will first remove the password that was required to be set during initial creation, and then displays the contents of the `.key` file for verification purposes. 
+Set whatever password you'd like for your private key, but **it will only be temporary**, because `Splunk` requires that this key not be encrypted with a password. The commands shown below will first remove the password that was required to be set during initial creation, and then displays the contents of the `.key` file for verification purposes. 
+
+> 💡 If you're concerned about the implications of this requirement, `Splunk` has [written an article](https://docs.splunk.com/Documentation/Splunk/8.1.3/Security/Thingstoknowaboutyourcertificates) about this practice here that you can refer to.
 
 ```
 [splunk@splhf01 ~]$ /opt/splunk/bin/splunk cmd openssl rsa -in spl_private.key -out spl_private.key
