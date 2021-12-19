@@ -52,8 +52,15 @@ We have now generated our certificate request that we will send to our issuing C
 [splunk@splhf01 ~]$ cat splunk.csr
 -----BEGIN CERTIFICATE REQUEST-----
 MIICuDCCAaACAQAwczELMAkGA1UEBhMCVVMxCzAJBgNVBAgMAk1BMQ8wDQYDVQQH
+<..>
 ```
 
-As mentioned, copy the certificate displayed from that command and open up the `
+As mentioned, copy the certificate displayed from that command and open up the `Microsoft Active Directory Certificate Services (ADCS)` to request a new certificate using that `.csr` file. 
+
+> While not required for this lab, if you have properly followed the steps from the other articles leading up to this point, your connection to your `ADCS` web server should be over HTTPS, shown below. 
+
+#2
+
+
 
 
