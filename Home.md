@@ -8,6 +8,8 @@
 
 > [Employing ADCS to Secure Web Server Communciations](https://github.com/cfloquetprojects/homelab/wiki/Employing-ADCS-to-Secure-Network-Communications)
 
+> [Adding SSL Certificates to Splunk Enterprise](https://github.com/cfloquetprojects/homelab/wiki/Adding-ADCS-SSL-Certificates-to-Splunk-Enterprise)
+
 **Ubiquiti EdgeMax:**
  > [EdgeRouter Initial Setup & Config](https://github.com/cfloquetprojects/homelab/wiki/Ubiquiti-EdgeRouter-X:-Initial-Setup-&-Config)  
 
