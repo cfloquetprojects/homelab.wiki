@@ -80,5 +80,23 @@ Move both the `.pem` as well as the `.key` file to the `ssl` directory at `/opt/
 [splunk@splhf01 ssl]$ mv ~/spl_private.key .
 ```
 
+### Modify Splunk Web.conf Configuration File:
+Now that we have our certificate set, we need to inform the splunk web.conf file that we'd like to use SSL and specify the certificate we will be using for it. 
+
+Create the `web.conf` file under `/opt/splunk/etc/system/local/` and add the following configuration to it:
+
+```
+[splunk@splhf01 ~]$ cat /opt/splunk/etc/system/local/web.conf
+[settings]
+enableSplunkWebSSL = true
+privKeyPath = /opt/splunk/etc/auth/ssl/spl_private.key
+serverCert = /opt/splunk/etc/auth/ssl/splunk.pem
+```
+
+Now all that's left to do is restart our splunk instance and check that our configuration applied successfully:
+
+`[splunk@splhf01 ~]$ /opt/splunk/bin/splunk restart`
+
+
 
 
