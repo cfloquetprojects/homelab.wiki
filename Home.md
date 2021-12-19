@@ -4,6 +4,8 @@
 
 > [Installing Subordinate Issuing Certificate Authority on Windows Server 2019](https://github.com/cfloquetprojects/homelab/wiki/Installing-Enterprise-Subordinate-Certificate-Authority-on-Windows-Server-2019)
 
+> [Configuring Auto-Enrollment for ADCS](https://github.com/cfloquetprojects/homelab/wiki/Configuring-Auto-Enrollment-for-ADCS)
+
 > [Employing ADCS to Secure Web Server Communciations](https://github.com/cfloquetprojects/homelab/wiki/Employing-ADCS-to-Secure-Network-Communications)
 
 **Ubiquiti EdgeMax:**
