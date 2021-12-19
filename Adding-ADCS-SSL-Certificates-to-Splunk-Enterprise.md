@@ -30,28 +30,30 @@ We will change this in the following steps by first enabling SSL based connectio
 ### Use OpenSSL to Generate Keys for Request:
 Using `SSH`, or whatever remote command line interface technology you prefer for RHEL server management, generate a new private key for the `Splunk` instance with the following command:
 
-`splunk@splhf01:/tmp/$ openssl genrsa -aes256 -out spl_privatekey.key 2048`
+`[splunk@splhf01 ~]$ openssl genrsa -aes256 -out spl_private.key 2048`
 
 Set whatever password you'd like for your private key, but make sure to save it somewhere or remember it, because you will need it shortly. Next up we need to generate our `.csr` to send to our `Subordinate CA` for approval. 
 
 ```
-splunk@splhf01:/tmp/$ openssl req -new -key spl_privatekey.key -out splunk.csr
+[splunk@splhf01 ~]$ openssl req -new -key spl_private.key -out splunk.csr
 <..>
 Country Name: US
-State or Province Name: 
-Locality Name: 
-Organization Name: 
-Organizational Unit Name:
-Common Name:
+State or Province Name: MA
+Locality Name: Boston
+Organization Name: Yellowstone
+Organizational Unit Name: Lab
+Common Name: splhf01.yellowstone.local
 Email Address:
 <..>
 ```
-
-We have now generated our certificate request that we will send to our issuing CA for approval, after which we can use that certificate for our Splunk web server. Decrypt & display the contents of the `.csr` that we will be sending to our `Subordinate CA` via web request using the command shown below:
-
+We have now generated our certificate request that we will send to our issuing CA for approval, after which we can use that certificate for our Splunk web server. Display the contents of the `.csr` that we will be sending to our `Subordinate CA` via web request using the command shown below:
 
 ```
+[splunk@splhf01 ~]$ cat splunk.csr
+-----BEGIN CERTIFICATE REQUEST-----
+MIICuDCCAaACAQAwczELMAkGA1UEBhMCVVMxCzAJBgNVBAgMAk1BMQ8wDQYDVQQH
+```
 
-
+As mentioned, copy the certificate displayed from that command and open up the `
 
 
