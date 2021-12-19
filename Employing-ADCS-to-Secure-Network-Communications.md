@@ -30,6 +30,6 @@ Restart your web server from within the `Default Web Site` page, and then naviga
 
 #2
 
-### Configure HTTPS for Splunk Enterprise Security:
+> In future labs, we will be adding SSL certificates to secure communications between our clients and many of our web-hosted infrastructure that we use and deploy in other labs, such as `Splunk ES`, `vCenter`, `Synology NAS`, etc. Keep an eye out for those articles in the future, and thank you for reading this one!
 
 
