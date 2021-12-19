@@ -37,8 +37,10 @@ Set whatever password you'd like for your private key, but **it will only be tem
 > 💡 If you're concerned about the implications of this requirement, `Splunk` has [written an article](https://docs.splunk.com/Documentation/Splunk/8.1.3/Security/Thingstoknowaboutyourcertificates) about this practice here that you can refer to.
 
 ```
-[splunk@splhf01 ~]$ /opt/splunk/bin/splunk cmd openssl rsa -in spl_private.key -out spl_private.key
-[splunk@splhf01 ~]$ /opt/splunk/bin/splunk cmd openssl rsa -in mySplunkWebPrivateKey.key -text
+[splunk@splhf01 ~]$ pwd
+/opt/splunk/bin/
+[splunk@splhf01 ~]$ ./splunk cmd openssl rsa -in spl_private.key -out spl_private.key
+[splunk@splhf01 ~]$ ./splunk cmd openssl rsa -in mySplunkWebPrivateKey.key -text
 ```
 
 Next up we need to generate our `.csr` to send to our `Subordinate CA` for approval. 
