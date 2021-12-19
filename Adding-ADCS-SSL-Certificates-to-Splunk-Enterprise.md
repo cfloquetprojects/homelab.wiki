@@ -6,4 +6,52 @@ We have also spent time installing and configuring `Splunk` to run on a RHEL 7 i
 I will be making a guide for setting up SAML authentication for easier authentication and user tracking shortly, however within the context of this lab we will only be discussing the process of configuring SSL certificates for Splunk ES using our existing two-tier ADCS infrastructure. 
 
 ### Pre-Flight Check:
+As I mentioned in the introduction, I've covered the requisite steps up until this point in guides that I've outlined in the correct order below:
+
+[Deploying an Offline Root CA on Windows Server 2019](https://github.com/cfloquetprojects/homelab/wiki/Deploying-Offline-Root-CA-in-Windows-Server-2019)
+
+[Installing Subordinate Issuing Certificate Authority on Windows Server 2019](https://github.com/cfloquetprojects/homelab/wiki/Installing-Enterprise-Subordinate-Certificate-Authority-on-Windows-Server-2019)
+
+[Configuring Auto-Enrollment for ADCS](https://github.com/cfloquetprojects/homelab/wiki/Configuring-Auto-Enrollment-for-ADCS)
+
+[Employing ADCS to Secure Web Server Communciations](https://github.com/cfloquetprojects/homelab/wiki/Employing-ADCS-to-Secure-Network-Communications)
+
+Additionally, you will need to complete the installation of `Splunk ES` on a RHEL based system prior to starting this lab, a guide for which can be [found here](https://github.com/cfloquetprojects/homelab/wiki/Install-Splunk-Enterprise-on-RHEL-7-as-Non-Root-User). 
+
+It's also good practice to make sure all of your systems are properly patched and updated prior to moving onto the next steps in this lab. 
+
+### Observe Certificate Warning on Current Splunk ES Instance
+When we navigate to our Splunk instance at `https://<splunk-ip>:8000` we are greeted with a nasty warning about an untrustworthy or insecure web page, since it is technically using a self-signed certificate rather than a CA-issued one. 
+
+#1
+
+We will change this in the following steps by first enabling SSL based connections to our Splunk ES instance, followed be changing the self-signed certificate to a more trustworthy CA signed certificate that we will use as an additional authentication measure for the web server. 
+
+### Use OpenSSL to Generate Keys for Request:
+Using `SSH`, or whatever remote command line interface technology you prefer for RHEL server management, generate a new private key for the `Splunk` instance with the following command:
+
+`splunk@splhf01:/tmp/$ openssl genrsa -aes256 -out spl_privatekey.key 2048`
+
+Set whatever password you'd like for your private key, but make sure to save it somewhere or remember it, because you will need it shortly. Next up we need to generate our `.csr` to send to our `Subordinate CA` for approval. 
+
+```
+splunk@splhf01:/tmp/$ openssl req -new -key spl_privatekey.key -out splunk.csr
+<..>
+Country Name: US
+State or Province Name: 
+Locality Name: 
+Organization Name: 
+Organizational Unit Name:
+Common Name:
+Email Address:
+<..>
+```
+
+We have now generated our certificate request that we will send to our issuing CA for approval, after which we can use that certificate for our Splunk web server. Decrypt & display the contents of the `.csr` that we will be sending to our `Subordinate CA` via web request using the command shown below:
+
+
+```
+
+
+
 
