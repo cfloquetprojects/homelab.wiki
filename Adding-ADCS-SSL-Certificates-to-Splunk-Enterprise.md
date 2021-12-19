@@ -61,6 +61,24 @@ As mentioned, copy the certificate displayed from that command and open up the `
 
 #2
 
+Once the certificate has downloaded, transfer it back to your `Splunk` instance in whichever way meets the needs of you/your organization. I have chosen to use `scp`, but there are also GUI-based tools like [WinSCP](https://winscp.net/eng/index.php) at your disposal should you choose. 
+
+`PS> scp certnew.cer cfloquet@splhf01:`
+
+Now that we have the `.cer` file back on our requesting host, we can again use `openssl` to convert the cert to the `.pem` format, as required by `Splunk`, we also need to create a directory to store both our private key as well as our `.pem` file for the `Splunk` web server, I named mine `ssl` and stored it under `/opt/splunk/etc/auth/ssl`. 
+
+```
+[splunk@splhf01 ~]$ openssl x509 -in certnew.cer -inform DER -out splunk.pem -outform PEM
+[splunk@splhf01 ~]$ mkdir -p /opt/splunk/etc/auth/ssl
+```
+Move both the `.pem` as well as the `.key` file to the `ssl` directory at `/opt/splunk/etc/auth/ssl`:
+
+```
+[splunk@splhf01 ssl]$ pwd
+/opt/splunk/etc/auth/ssl
+[splunk@splhf01 ssl]$ mv ~/splunk.pem .
+[splunk@splhf01 ssl]$ mv ~/spl_private.key .
+```
 
 
 
