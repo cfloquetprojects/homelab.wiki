@@ -29,5 +29,41 @@ Our next step is to find the `Workstation Authentication` template, and duplicat
 
 #5
 
+Under the `General` tab, we should choose a display name for our new template; this doesn't have any effect on the configuration itself so you can choose whatever you want. I just went with `Client-Server Authentication` to keep things simple. Make sure to `Publish certificate in Active Directory` to allow domain-joined clients to use this template. 
+
+#6
+
+Now navigate to the `Extensions` tab, and edit the `Application Policies` extension to allow for both `Client Authentication`, as well as `Server Authentication` by adding the latter using the `Add...` button. 
+
+#7
+
+Still within the same `Properties` menu of the new template, navigate to the `Security` tab, add the `Domain Computers` group to the existing security groups, and make sure it has both `Enroll` as well as `Autoenroll` permissions selected:
+
+#8
+
+Return to the console and right click on `Certificate Templates`, and select `New` and choose `Certificate Template to Issue`:
+
+#9
+
+Scroll until you find the name of the template you created earlier, like I showed earlier the name I've chosen is `Client-Server Authentication`, so that is the one I have found and chosen here, shown below:
+
+#10
+
+When we return to the `Certificate Templates` screen, we should see our `Client-Server Authentication` template shown within it, or whatever you named your template earlier. 
+
+#11
+
+On your `Subordinate CA` open up an elevated powershell prompt and execute the well known `gpupdate /force` command to push through the changes we have made to our domain-level group policy. 
+
+#12
+
+After a few minutes, if we use `mmc` and open up the `Certificates` snap-in we can view both the certificate issued to our `Subordinate CA` from our `Root CA` in the earlier guides, but also the certificate that was issued to the domain joined system from that same issuing CA host. 
+
+#13
+
+
+
+
+
 
 
