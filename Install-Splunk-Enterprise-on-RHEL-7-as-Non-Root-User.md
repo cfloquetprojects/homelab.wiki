@@ -29,7 +29,7 @@
 
 > 💡 It'd also be a good idea to create your own Splunk.com account using their [Get Started](https://www.splunk.com/page/sign_up?redirecturl=https://www.splunk.com/en_us/download/splunk-cloud.html) page, this will allow us to obtain links to the latest free version of `Splunk Enterprise`. 
 
-- As of this writing, the current version of `Splunk Enterprise` is v8.2.3, however you should use your newly created Splunk.com account to check out their [free download](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE) for `Splunk Enterprise`, or follow the command-line installation I will walk through below.
+- As of this writing, the current version of `Splunk Enterprise` is v8.2.4, however you should use your newly created Splunk.com account to check out their [free download](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE) for `Splunk Enterprise`, or follow the command-line installation I will walk through below.
 
 ### Installing Python v3.8 using Subscription Manager:
  - We need to be `root` to use `subscription-manager` to enable the correct repo before installing `Python v3.8`
@@ -69,16 +69,16 @@ PS> Compress-Archive -Path .\SplunkDL\ -DestinationPath .\SplunkDLComp.zip
 PS> scp -r SplunkDLComp.zip user@splunkHWF01:
 ```
 
-** Using WGET Tool to Fetch .tgz from Splunk Website: **
+**Using `wget` to fetch .tgz from Splunk Website:**
  - The slightly easier but less secure (since we will be installing wget onto this system) is simply installing and using `wget` to grab the latest version (as of writing v8.2.3) to install on the host:
 
 `# yum -y install wget `
 
-- Now we can use `wget` to pull down a specific version of Splunk defined within the URL, ensure this is the latest version for Splunk Enterprise by checking the [download page here](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE), as of this writing the version is v8.2.3, so the command for that version is as follows:
+- Now we can use `wget` to pull down a specific version of Splunk defined within the URL, ensure this is the latest version for Splunk Enterprise by checking the [download page here](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE), as of this writing the version is v8.2.4, so the command for that version is as follows:
 
 ```
 # sudo su - splunk
-$ wget -O splunk-8.2.3-cd0848707637-Linux-x86_64.tgz 'https://download.splunk.com/products/splunk/releases/8.2.3/linux/splunk-8.2.3-cd0848707637-Linux-x86_64.tgz'
+$ wget -O splunk-8.2.4.tgz 'https://download.splunk.com/products/splunk/releases/8.2.4/linux/splunk-8.2.4-87e2dda940d1-Linux-x86_64.tgz''
 ```
 
 > 💡 It's a good idea to download the MD5 checksum from Splunk's website as well for the specific version you downloaded, and check it against the MD5 of the `.tgz` file that you retrieved using `wget`, this can be done by viewing the MD5 hash of the `.tgz` using `md5sum`, as shown below:
