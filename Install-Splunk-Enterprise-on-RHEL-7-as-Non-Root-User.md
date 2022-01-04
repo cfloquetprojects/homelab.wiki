@@ -110,11 +110,28 @@ $ sudo -i
 # getfacl /opt
 ```
 
-Finally, our last action as the `root` user is to enable Splunk to start on boot under our `splunk` user:
+Our second to last action as the `root` user is to enable Splunk to start on boot under our `splunk` user:
 
 ```
 # /opt/splunk/bin/splunk enable boot-start -user splunk
 ```
+
+Now finally we can start and enable `firewalld` on our server and create some firewall rules to allow for web access to our Splunk application. 
+
+```
+$ sudo firewall-cmd --set-default-zone=public
+$ sudo firewall-cmd --add-port=8000/tcp --permanent
+$ sudo firewall-cmd --add-service=https --permanent
+```
+
+Lastly, we can add a rule that redirects normal HTTPS traffic to the necessary 8000 socket used for Splunk web, which cleans things up a bit for the user on the client side of things. 
+
+```
+$ sudo firewall-cmd --zone=public --add-forward- port=443:proto=tcp:toport=8000 --permanent
+$ sudo firewall-cmd --reload
+```
+
+
 
 
 
