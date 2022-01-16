@@ -42,6 +42,8 @@
 
 > [Install Splunk Universal Forwarder on Linux](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux)
 
+>[Configuring Deployment License Server on Splunk Enterprise](https://github.com/cfloquetprojects/homelab/wiki/Configuring-Deployment-License-Server-on-Splunk-Enterprise)
+
 > [Input Data to Splunk Enterprise from Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Configuring-Rsyslog-Data-Input-on-Splunk-Enterprise)
 
 > [Centralized Logging Server on RHEL 8 using Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Centralized-Logging-Server-on-RHEL-8-using-Rsyslog)
