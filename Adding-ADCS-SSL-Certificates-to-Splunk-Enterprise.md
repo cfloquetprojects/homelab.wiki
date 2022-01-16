@@ -43,20 +43,38 @@ Set whatever password you'd like for your private key, but **it will only be tem
 [splunk@splhf01 ~]$ ./splunk cmd openssl rsa -in mySplunkWebPrivateKey.key -text
 ```
 
-Next up we need to generate our `.csr` to send to our `Subordinate CA` for approval. 
+Next up we need to generate our `.csr` to send to our `Subordinate CA` for approval, most modern browsers require several fields to be present within the request that we submit, and it's often easier to store these in a static `*.cnf` file rather than write a long one-liner with many flags/options appended.
+
+While this is not optional, it's often easier for tracking and generating new CSRs in the future if we create a dedicated directory to store the various files associated with generating a `CSR` that will be used with Splunk. 
 
 ```
-[splunk@splhf01 ~]$ openssl req -new -key spl_private.key -out splunk.csr
+$ mkdir ssl
+$ cd ssl
+$ vi req.cnf
 <..>
-Country Name: US
-State or Province Name: MA
-Locality Name: Boston
-Organization Name: Yellowstone
-Organizational Unit Name: Lab
-Common Name: splhf01.yellowstone.local
-Email Address:
-<..>
+[ req ]
+default_bits       = 2048
+distinguished_name = req_distinguished_name
+req_extensions     = req_ext
+prompt = no
+
+[ req_distinguished_name ]
+countryName                = <country abbrev>
+stateOrProvinceName        = <state abbrev>
+localityName               = <city>
+organizationName           = <orgname>
+commonName                 = <FQDN of Splunk server>
+
+[ req_ext ]
+subjectAltName = @alt_names
+[alt_names]
+DNS.1   = <FQDN of Splunk server>
 ```
+
+Now we are able to generate the CSR using the `.cnf` file we just wrote with the following using `openssl`:
+
+`$ openssl req -out splunk_cert.csr -key spl_private.key -config san.cnf`
+
 We have now generated our certificate request that we will send to our issuing CA for approval, after which we can use that certificate for our Splunk web server. Display the contents of the `.csr` that we will be sending to our `Subordinate CA` via web request using the command shown below:
 
 ```
@@ -66,6 +84,7 @@ MIICuDCCAaACAQAwczELMAkGA1UEBhMCVVMxCzAJBgNVBAgMAk1BMQ8wDQYDVQQH
 <..>
 ```
 
+### Completing Certificate Signing Request on ADCS:
 As mentioned, copy the certificate displayed from that command and open up the `Microsoft Active Directory Certificate Services (ADCS)` to request a new certificate using that `.csr` file. 
 
 > While not required for this lab, if you have properly followed the steps from the other articles leading up to this point, your connection to your `ADCS` web server should be over HTTPS, shown below. 
