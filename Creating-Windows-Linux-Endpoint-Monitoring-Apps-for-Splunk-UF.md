@@ -69,8 +69,8 @@ Since we have already retrieved and installed the `Splunk Universal Forwarder` u
 Within the context of our test RHEL 7 instance that we will be monitoring using the previously created `nix_server_inputs` app, we will just need to grant the `splunk` user read access to our `/var/log/messages` file as well as our `/var/log/secure` file using the `setfacl` command. 
 
 ```
-$ setfacl -m g:splunk:r /var/log/messages
-$ setfacl -m g:splunk:r /var/log/secure
+# setfacl -m g:splunk:r /var/log/messages
+# setfacl -m g:splunk:r /var/log/secure
 ```
 
 Now that we have the proper permissions to read the files we will be monitoring, the last change we will need to make to the forwarder before starting it and setting our `admin` account credentials is defining the deployment server that will be administrating that host within the `/opt/splunkforwarder/etc/system/local/deploymentclient.conf` file. 
