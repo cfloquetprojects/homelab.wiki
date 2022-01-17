@@ -4,6 +4,8 @@ We have already configured SSL for HTTPS using certificates obtained from our AD
 This lab will cover the configuration of encrypting the data transfer between universal forwarders residing on different endpoints (in our case will be Windows and RHEL 7 servers) and on-premise `Splunk Enterprise` servers that will act as indexers in this scenario. 
 
 ### Resources Used:
+- [Securing Splunk Enterprise with SSL](https://docs.splunk.com/Documentation/Splunk/8.2.2/Security/AboutsecuringyourSplunkconfigurationwithSSL)
+
 - [How to obtain certificates signed by a third-party for inter-Splunk communication](https://docs.splunk.com/Documentation/Splunk/8.2.4/Security/Howtogetthird-partycertificates)
 
 - [Configure Splunk forwarding to use your own SSL certificates](https://docs.splunk.com/Documentation/Splunk/latest/Security/ConfigureSplunkforwardingtousesignedcertificates)
@@ -14,6 +16,8 @@ We will be building off of several previous guides for this lab, with many requi
 Also required for this lab are atleast one Windows server as well as one RHEL 7 (linux) server that will be used for testing connections and configurations using SSL between the UFs residing on those hosts and our primary indexer. 
 
 Lastly we will be using the same basic structure of deployment apps that was discussed in an [earlier article I wrote](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-&-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF), which covers the topic of creating custom apps for endpoints in more detail. 
+
+### Configuring Receiving Indexers to use Signed SSL Certificates:
 
 ### Creating `uf_outputs_ssl` app on Deployment Server:
 Navigate to your existing `Splunk Enterprise` instance (currently operating as a deployment/license server), where we will create a new custom app within `$SPLUNK_HOME/etc/deployment-apps` which will allow us to encrypt the forwarded data from the hosts where that app resides to their associated indexers. 
