@@ -46,6 +46,8 @@
 
 >[Creating Windows & Linux Endpoint Monitoring Apps for Splunk UF](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-&-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF)
 
+>[Securing Splunk UF Communications using ADCS Certificates](https://github.com/cfloquetprojects/homelab/wiki/Securing-Splunk-UF-Communications-using-ADCS-Certificates)
+
 > [Input Data to Splunk Enterprise from Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Configuring-Rsyslog-Data-Input-on-Splunk-Enterprise)
 
 > [Centralized Logging Server on RHEL 8 using Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Centralized-Logging-Server-on-RHEL-8-using-Rsyslog)
