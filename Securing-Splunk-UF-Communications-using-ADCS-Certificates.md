@@ -115,12 +115,12 @@ $ tree /opt/splunk/etc/auth/ssl
 ├── req.cnf
 ├── splhf01_private.key
 ├── splhf_cer.cer
-├── spl_private.key
 ├── splunkhf01.pem
-├── splunk.pem
 ├── subca_pub.cer
 └── subca_pub.pem
 ```
+
+Using the files shown above, we will be able to configure our `Universal Forwarders`, and even other `Splunk Enterprise` instances to encrypt splunk-to-splunk (or S2S) communications in the next part of this guide. 
 
 ### Creating `uf_outputs_ssl` app on Deployment Server:
 Navigate to your existing `Splunk Enterprise` instance (currently operating as a deployment/license server), where we will create a new custom app within `$SPLUNK_HOME/etc/deployment-apps` which will allow us to encrypt the forwarded data from the hosts where that app resides to their associated indexers. 
