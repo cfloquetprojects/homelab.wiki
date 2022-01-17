@@ -63,4 +63,11 @@ index = unix
 whitelist=(messages)
 ```
 
-### 
+### Configure Linux Host and UF for Log Forwarding:
+Since we have already retrieved and installed the `Splunk Universal Forwarder` using a guide online (or even the [article I wrote for this exact process](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux)) we can now move onto assigning the requisite (read) permissions to allow our dedicated `splunk` user to read critical system logs and files before sending them off. 
+
+
+
+
+
+
