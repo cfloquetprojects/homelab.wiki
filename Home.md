@@ -44,7 +44,7 @@
 
 >[Configuring Deployment License Server on Splunk Enterprise](https://github.com/cfloquetprojects/homelab/wiki/Configuring-Deployment-License-Server-on-Splunk-Enterprise)
 
->[Creating Windows Linux Endpoint Monitoring Apps for Splunk UF](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF)
+>[Creating Windows & Linux Endpoint Monitoring Apps for Splunk UF](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-&-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF)
 
 > [Input Data to Splunk Enterprise from Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Configuring-Rsyslog-Data-Input-on-Splunk-Enterprise)
 
