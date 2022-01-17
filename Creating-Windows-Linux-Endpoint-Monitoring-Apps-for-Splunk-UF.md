@@ -16,12 +16,49 @@ It's essential that we have already installed/configured `Splunk Enterprise` on 
 
 Each host should have the `Splunk Universal Forwarder` installed on that host, without the configuration completed since that requires a deployment server to connect to, while this isn't critical to the success of this lab it will be required for future ones that build off of it. 
 
-### Creating Basic Windows Event Monitoring App:
+### Creating Basic Splunk Deployment App:
 I've mentioned above that all it takes to activate the deployment server functionality on a `Splunk Enterprise` instance is simply placing an app within the `$SPLUNK_HOME/etc/deployment-apps/` folder on the target instances' filesystem. 
 
 > 💡 The bare minimum file structure required for a Splunk app is simply a named folder within the aforementioned `deployment-apps` folder, and a subfolder to store the configurations named either `local` or `default`, I tend to use `local` for custom apps. 
 
+Let's kick off the process of creating/configuring a `Splunk Deployment Server` by creating our first deployment app within the correct folder path (shown below), which will be called `win_client_inputs`:
 
+```
+$ pwd
+/opt/splunk/etc/deployment-apps
+$ mkdir -p win_client_inputs/local
+```
 
+Now that we have our first deployment app created within the proper directory, let's store an `inputs.conf` file within the `local` directory of that app, which will act as the configuration file dictating which files/folders we'd like to monitor on the clients where that app is deployed. 
 
-### Creating Basic Linux Monitoring App:
+> 💡 It's important to remember that not all of the clients we will be administrating/managing from this deployment server will have identical apps, with the appropriate apps being assigned to their associated clients/servers through the use of server classes, which we will explore later in the lab. 
+
+```
+$ pwd
+/opt/splunk/etc/deployment-apps/win_client_inputs/local
+$ vi inputs.conf
+[WinEventLog://Security]
+disabled=0
+index=wineventlog
+current_only=1
+```
+
+While we are on our deployment server, let's quickly also create an app that can be used to test the monitoring of our *nix based hosts as well
+
+```
+$ pwd
+/opt/splunk/etc/deployment-apps
+$ mkdir -p nix_server_inputs/local
+```
+
+For the purposes of this initial test we are just going to monitor the `/var/log/messages` file:
+
+```
+$ pwd
+/opt/splunk/etc/deployment-apps/nix_server_inputs/local
+$ vi inputs.conf
+[monitor:///var/log]
+disabled = 0
+index = unix
+whitelist=(messages)
+```
