@@ -92,7 +92,35 @@ Then choose again to `Download CA Certificate` on the following screen:
 
 Perform a secure copy of these certificates using a tool like `scp` to transmit them via command line back to the `Splunk Enterprise` instance that the request was initially from (aka the Splunk indexer/heavy forwarder that will be receiving traffic from the universal forwarders. 
 
+```
+PS> scp splhf01.cer user@splhf01:
+PS> scp subca_pub.cer user@splhf01:
+```
 
+Once the certificate has been successfully transferred back to the target system, make sure that the dedicated `splunk` user either has access to it or place it within it's home directory so that it is able to perform the necessary operations to transform the `DER` certificate to the `PEM` format that Splunk is expecting:
+
+```
+$ pwd
+/opt/splunk/etc/auth/ssl
+$ cp ~/*.cer .
+$ openssl x509 -in splhf01.cer -inform DER -out splhf01.pem -outform PEM
+$ openssl x509 -in subca_pub.cer -inform DER -out subca_pub.pem -outform PEM
+```
+
+Using the `tree` command we can view all the files that should be present within our `$SPLUNK_HOME/etc/auth/ssl` folder now that we have completed the configuration/installation of ADCS certificates on our primary indexer/heavy forwarder:
+
+```
+$ tree /opt/splunk/etc/auth/ssl
+/opt/splunk/etc/auth/ssl
+├── req.cnf
+├── splhf01_private.key
+├── splhf_cer.cer
+├── spl_private.key
+├── splunkhf01.pem
+├── splunk.pem
+├── subca_pub.cer
+└── subca_pub.pem
+```
 
 ### Creating `uf_outputs_ssl` app on Deployment Server:
 Navigate to your existing `Splunk Enterprise` instance (currently operating as a deployment/license server), where we will create a new custom app within `$SPLUNK_HOME/etc/deployment-apps` which will allow us to encrypt the forwarded data from the hosts where that app resides to their associated indexers. 
