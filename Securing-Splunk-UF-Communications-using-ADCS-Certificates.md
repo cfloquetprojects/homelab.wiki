@@ -43,9 +43,14 @@ Generating a new `CSR` from our dedicated indexer/heavy forwarder is relatively 
 ```
 $ pwd
 /opt/splunk/bin
-$ ./splunk cmd openssl req -new -key splhf01_private.key -out myServerCertificate.csr
-$ tree
+$ ./splunk cmd openssl req -new -key ../etc/auth/ssl/splhf01_private.key -out ../etc/auth/ssl/splhf01_req.csr
+$ tree /opt/splunk/etc/auth/ssl/
 ```
+
+Now that we have created our `.csr` file, submit this to your existing Windows Certificate Authority server using the web portal that was configured in previous labs of mine. 
+
+
+
 
 ### Creating `uf_outputs_ssl` app on Deployment Server:
 Navigate to your existing `Splunk Enterprise` instance (currently operating as a deployment/license server), where we will create a new custom app within `$SPLUNK_HOME/etc/deployment-apps` which will allow us to encrypt the forwarded data from the hosts where that app resides to their associated indexers. 
