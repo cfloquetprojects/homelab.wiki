@@ -18,6 +18,34 @@ Also required for this lab are atleast one Windows server as well as one RHEL 7 
 Lastly we will be using the same basic structure of deployment apps that was discussed in an [earlier article I wrote](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-&-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF), which covers the topic of creating custom apps for endpoints in more detail. 
 
 ### Configuring Receiving Indexers to use Signed SSL Certificates:
+First things first we need to configure the server acting as our indexer (or heavy forwarder) by creating a new directory to store our certificates in. For the purposes of this lab we will be using `$SPLUNK_HOME/etc/auth/ssl` as our folder to store SSL certificates in. 
+
+```
+$ pwd
+/opt/splunk/etc/auth
+$ mkdir ssl
+```
+
+The first step in creating a new certificate request that we will send to our `Issuing/Subordinate CA` for approval is the creation of a new private key, which can be done using the `openssl` binary that is prepackaged in Splunk for ease-of-use:
+
+> 💡 We are using the `Triple Data Encryption Algorithm (3DES)` with a 2048 key length within a lab environment, but it's worth considering switching to a more secure algorithm (like AES) and a longer key length like 4096 for the most secure installations.  
+
+```
+$ pwd
+/opt/splunk/bin
+$ ./splunk cmd openssl/bin/splunk cmd openssl genrsa -des3 -out ../etc/auth/ssl/splhf01_private.key 2048`
+```
+
+When prompted, enter a complex password that will protect that key from unauthorized viewing, the key that is generated from this command will be used to sign our `Certificate Signing Request (CSR)` in the next step. 
+
+Generating a new `CSR` from our dedicated indexer/heavy forwarder is relatively simple, using the `.key` file that was created in the previous step we can again employ the `openssl` command that comes natively within Splunk cmd to request a new `.csr`, shown below:
+
+```
+$ pwd
+/opt/splunk/bin
+$ ./splunk cmd openssl req -new -key splhf01_private.key -out myServerCertificate.csr
+$ tree
+```
 
 ### Creating `uf_outputs_ssl` app on Deployment Server:
 Navigate to your existing `Splunk Enterprise` instance (currently operating as a deployment/license server), where we will create a new custom app within `$SPLUNK_HOME/etc/deployment-apps` which will allow us to encrypt the forwarded data from the hosts where that app resides to their associated indexers. 
