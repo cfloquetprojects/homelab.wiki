@@ -15,17 +15,13 @@ Also required for this lab are atleast one Windows server as well as one RHEL 7 
 
 Lastly we will be using the same basic structure of deployment apps that was discussed in an [earlier article I wrote](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-&-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF), which covers the topic of creating custom apps for endpoints in more detail. 
 
-### Creating `*outputs_ssl` apps on Deployment Server:
+### Creating `uf_outputs_ssl` app on Deployment Server:
 Navigate to your existing `Splunk Enterprise` instance (currently operating as a deployment/license server), where we will create a new custom app within `$SPLUNK_HOME/etc/deployment-apps` which will allow us to encrypt the forwarded data from the hosts where that app resides to their associated indexers. 
 
-> 💡 App File Structure/Format:
-> 00_app_outputs_ssl
-> |-local
->  |-server.conf
->  |-outputs.conf
->  |-web.conf
-> |-certs
->  |-server.pem
->  |-cacert.pem
->  |-splunkweb.pem
->  |-splunkweb.key
+Use `mkdir` combined with the `-p` flag to recursively create the `uf_outputs_ssl` directory as well as two subdirectories `local` and `certs`, which will hold our `.conf`, `.pem`, and `.key` files, respectively. 
+
+```
+$ pwd
+/opt/splunk/etc/deployment-apps
+$ mkdir -p uf_outputs_ssl/{local,certs}
+```
