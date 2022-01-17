@@ -75,6 +75,25 @@ $ tree /opt/splunk/etc/auth/ssl/
 
 Now that we have created our `.csr` file, submit this to your existing Windows Certificate Authority server using the web portal that was configured in previous labs of mine. 
 
+Within the web portal for ADCS hosted by our `Subordinate/Issuing CA` navigate to `Request a Certificate` before choosing to submit an `Advanced Certificate Request` and finally copying and pasting the `.csr` file from your dedicated indexer/heavy forwarder into the dialog box (shown below):
+
+#2
+
+While we are signed into our certificate server, we will also need to retrieve the public CA of the `Subordinate/Issuing CA` itself, to validate the authenticity of the certificate it will provide us to the clients that our indexer/heavy forwarder will interact with regularly. 
+
+Do this by returning to the `Home` page of the ADCS web portal and choosing to `Download a CA Certificate` 
+
+#3
+
+
+Then choose again to `Download CA Certificate` on the following screen:
+
+#4
+
+Perform a secure copy of these certificates using a tool like `scp` to transmit them via command line back to the `Splunk Enterprise` instance that the request was initially from (aka the Splunk indexer/heavy forwarder that will be receiving traffic from the universal forwarders. 
+
+
+
 ### Creating `uf_outputs_ssl` app on Deployment Server:
 Navigate to your existing `Splunk Enterprise` instance (currently operating as a deployment/license server), where we will create a new custom app within `$SPLUNK_HOME/etc/deployment-apps` which will allow us to encrypt the forwarded data from the hosts where that app resides to their associated indexers. 
 
