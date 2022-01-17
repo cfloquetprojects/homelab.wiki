@@ -10,7 +10,7 @@ Endpoints are a major concern for any security specialist in the modern-era of r
 - Finally the [Splunk Security Essentials](https://splunkbase.splunk.com/app/3435/) is a terrific Splunk-built app to bolster the toolset of any Splunk security admin from the novice to the professional.
 
 ### Pre-Flight Check
-It's essential that we have already installed/configured `Splunk Enterprise` on a RHEL 7 (or any Linux based host), as well as have at least one Windows and Linux host to be able to populate and test our server classes. 
+It's essential that we have already installed/configured `Splunk Enterprise` on a RHEL 7 (or any Linux based host), as well as have at least one Windows and Linux host to be able to populate and test our server classes, if you are unsure how to install the Universal Forwarder give [the guide I wrote](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux) a try. 
 
 > 💡 Every `Splunk Enterprise` instance can be configured to be a deployment/license server, while it is recommended in larger environments to have a dedicated server for both/each of these functions. 
 
@@ -62,3 +62,5 @@ disabled = 0
 index = unix
 whitelist=(messages)
 ```
+
+### 
