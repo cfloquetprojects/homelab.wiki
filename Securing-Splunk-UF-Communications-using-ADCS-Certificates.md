@@ -163,11 +163,37 @@ uf_outputs_ssl
 ├─── outputs.conf
 ├─── web.conf
 ├─ certs
-├─── server.pem
+├─── fwcert.pem
 ├─── cacert.pem
 ├─── splunkweb.pem
-├─── splunkweb.key
+└─── splunkweb.key
 ```
+
+Within the `outputs.conf` file of the `local` directory of the deployment app enter the following parameters:
+
+```
+$ pwd
+/opt/splunk/etc/deployment-apps/uf_outputs_ssl/local
+$ vi outputs.conf
+[tcpout:splhf01]
+disabled=0
+server = splhf01:9997
+clientCert = ../certs/fwcert.pem
+useClientSSLCompression = true
+sslPassword = <certificatePassword> 
+sslCommonNametoCheck = splhf01.yellowstone.local
+sslVerifyServerCert = true
+```
+
+Lastly we need to add the location of our public certificate for our certificate authority to our `server.conf` file located within the `$SPLUNK_HOME/etc/deployment-apps/uf_outputs/local/` folder.
+
+```
+$ vi server.conf
+[sslConfig]
+sslRootCAPath = ../certs/subca_pub.pem
+$ /opt/splunk/bin/splunk restart
+```
+
 
 ### Creating `uf_outputs_ssl` app on Deployment Server:
 Navigate to your existing `Splunk Enterprise` instance (currently operating as a deployment/license server), where we will create a new custom app within `$SPLUNK_HOME/etc/deployment-apps` which will allow us to encrypt the forwarded data from the hosts where that app resides to their associated indexers. 
