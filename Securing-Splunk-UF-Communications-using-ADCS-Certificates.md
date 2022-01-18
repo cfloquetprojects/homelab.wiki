@@ -152,8 +152,22 @@ $ /opt/splunk/bin/splunk restart
 Now that we have successfully configured out `Splunk Enterprise` instance for SSL `Splunk to Splunk (S2S)` communication, we need to do the same for the forwarders residing on our endpoints to kick it into effect. 
 
 ### Configure Universal Forwarders to Use Signed SSL Certificates:
+We will need to generate a single certificate that will be used for all `Universal Forwarder` clients so we are able to quickly and easily deploy new certificates across many workstations once the existing one expires.
 
+On our designated deployment server, we will create a new app within the existing `$SPLUNK_HOME/etc/deployment-apps` folder entitled `uf_outputs_ssl`:
 
+```
+uf_outputs_ssl
+├─ local
+├─── server.conf
+├─── outputs.conf
+├─── web.conf
+├─ certs
+├─── server.pem
+├─── cacert.pem
+├─── splunkweb.pem
+├─── splunkweb.key
+```
 
 ### Creating `uf_outputs_ssl` app on Deployment Server:
 Navigate to your existing `Splunk Enterprise` instance (currently operating as a deployment/license server), where we will create a new custom app within `$SPLUNK_HOME/etc/deployment-apps` which will allow us to encrypt the forwarded data from the hosts where that app resides to their associated indexers. 
