@@ -122,6 +122,39 @@ $ tree /opt/splunk/etc/auth/ssl
 
 Using the files shown above, we will be able to configure our `Universal Forwarders`, and even other `Splunk Enterprise` instances to encrypt splunk-to-splunk (or S2S) communications in the next part of this guide. 
 
+### Configure Splunk Enterprise to use signed SSL Certificates:
+Before we configure our `Universal Forwarders` to connect to their forwarding targets we need to configure the certificates that we setup in the last step within the `inputs.conf` file of the designated indexer/heavy forwarder instance. 
+
+> 💡 While it is normally bad practice to store plaintext passwords in configuration files, Splunk Enterprise encrypts all certificate passwords from cleartext upon restart. Keep in mind this automatic encryption **does not occur** outside of the `$SPLUNK_HOME/etc/system/local` directory. 
+
+```
+$ vi /opt/splunk/etc/system/local/inputs.conf
+[splunktcp-ssl:<listeningPort>]
+disabled=0
+
+[SSL]
+serverCert = /opt/splunk/etc/auth/ssl/splunkhf01.pem
+sslPassword = <sslCertificatePassword>
+requireClientCert = true
+sslVersions *,-ssl2
+sslCommonNameToCheck = splhf01.yellowstone.local
+```
+
+Next we need to add a small configuration change to our `server.conf` file located within our `$SPLUNK_HOME/etc/system/local` directory.
+
+```
+$ vi server.conf
+[sslConfig]
+sslRootCAPath = /opt/splunk/etc/auth/ssl/subca_pub.pem
+$ /opt/splunk/bin/splunk restart
+```
+
+Now that we have successfully configured out `Splunk Enterprise` instance for SSL `Splunk to Splunk (S2S)` communication, we need to do the same for the forwarders residing on our endpoints to kick it into effect. 
+
+### Configure Universal Forwarders to Use Signed SSL Certificates:
+
+
+
 ### Creating `uf_outputs_ssl` app on Deployment Server:
 Navigate to your existing `Splunk Enterprise` instance (currently operating as a deployment/license server), where we will create a new custom app within `$SPLUNK_HOME/etc/deployment-apps` which will allow us to encrypt the forwarded data from the hosts where that app resides to their associated indexers. 
 
