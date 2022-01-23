@@ -115,8 +115,8 @@ Once the certificate has been successfully transferred back to the target system
 $ pwd
 /opt/splunk/etc/auth/ssl/s2s
 $ cp ~/*.cer .
-$ openssl x509 -in splhf01.cer -inform DER -out splhf01.pem -outform PEM
-$ openssl x509 -in subca_pub.cer -inform DER -out subca_pub.pem -outform PEM
+$ /opt/splunk/bin/splunk cmd openssl x509 -in splhf01_s2s.cer -inform DER -out splhf01_s2s.pem -outform PEM
+$ /opt/splunk/bin/splunk cmd openssl x509 -in subca_pub.cer -inform DER -out subca_pub.pem -outform PEM
 ```
 
 Using the `tree` command we can view all the files that should be present within our `$SPLUNK_HOME/etc/auth/ssl` folder now that we have completed the configuration/installation of ADCS certificates on our primary indexer/heavy forwarder:
