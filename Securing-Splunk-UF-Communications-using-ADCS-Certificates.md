@@ -229,3 +229,6 @@ sslRootCAPath = ../certs/subca_pub.pem
 $ /opt/splunk/bin/splunk restart
 ```
 
+### Requirements Verification Traceability Matrix (RVTM):
+ - Verification of a successful configuration can be done easily for SSL transmission, Splunk has created a helpful [Validate your Configuration](https://docs.splunk.com/Documentation/Splunk/8.2.4/Security/Validateyourconfiguration) article that is purpose built for this exact scenario.
+
