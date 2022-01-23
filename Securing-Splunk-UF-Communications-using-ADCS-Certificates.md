@@ -168,9 +168,11 @@ $ /opt/splunk/bin/splunk restart
 
 Now that we have successfully configured out `Splunk Enterprise` instance for SSL `Splunk to Splunk (S2S)` communication, we need to do the same for the forwarders residing on our endpoints to kick it into effect. 
 
-Our forwarders will need a concatenated certificate, or one `.pem` file that's composed of several certificates/keys used for authentication, prepare the certificate that will be used by the `Universal Forwarder` by combining three of the files within our `/opt/splunk/etc/auth/ssl/s2s` folder, in the following order:
+### Creating Concatenated Certificate for Splunk UF:
 
-1. The heavy forwarder/indexer server certificate (splunkhf01.pem).
+Our forwarders will need a `concatenated` certificate, or one `.pem` file that's composed of several certificates/keys used for authentication, prepare the certificate that will be used by the `Universal Forwarder` by combining three of the files within our `/opt/splunk/etc/auth/ssl/s2s` folder, in the following order:
+
+1. The heavy forwarder/indexer server certificate (splhf01_s2s.pem).
 2. The private key for your server certificate (splhf01_private.key)
 3. The public certificate authority, or root, certificate (subca_pub.pem)
 
