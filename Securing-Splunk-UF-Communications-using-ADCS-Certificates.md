@@ -224,13 +224,12 @@ $ pwd
 /opt/splunk/etc/deployment-apps/uf_outputs_ssl/local
 $ vi outputs.conf
 [tcpout]
+defaultGroup = splhf01
 [tcpout:splhf01]
 disabled=0
-server = splhf01:9997
-clientCert = ../certs/ufcert.pem
-sslPassword = <certificatePassword> 
+server = splhf01.yellowstone.local:9998
+clientCert = C:\Program Files\SplunkUniversalForwarder\etc\apps\uf_outputs_ssl\certs\ufcert.pem
 useClientSSLCompression = true
-sslCommonNametoCheck = splhf01.yellowstone.local
 sslVerifyServerCert = true
 ```
 
