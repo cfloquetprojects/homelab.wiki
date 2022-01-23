@@ -76,6 +76,16 @@ $ pwd
 $ ./splunk cmd openssl req -new -key ../etc/auth/ssl/s2s/splhf01_private.key -out ../etc/auth/ssl/s2s/splhf01_req.csr -config ../etc/auth/ssl/s2s/req.cnf
 ```
 
+Confirm that you have created/placed all of the requisite files in the proper folder prior to moving onto submitting your `.csr` to your `ADCS` server for approval. 
+
+```
+$ tree /opt/splunk/etc/auth/ssl/s2s
+/opt/splunk/etc/auth/ssl/s2s
+├── req.cnf
+├── splhf01_private.key
+└── splhf01_req.csr
+```
+
 Now that we have created our `.csr` file, submit this to your existing Windows Certificate Authority server using the web portal that was configured in previous labs of mine. 
 
 Within the web portal for ADCS hosted by our `Subordinate/Issuing CA` navigate to `Request a Certificate` before choosing to submit an `Advanced Certificate Request` and finally copying and pasting the `.csr` file from your dedicated indexer/heavy forwarder into the dialog box (shown below):
