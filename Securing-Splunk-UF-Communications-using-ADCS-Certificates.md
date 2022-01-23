@@ -125,7 +125,7 @@ $ tree /opt/splunk/etc/auth/ssl/s2s
 
 Using the files shown above, we will be able to configure our `Universal Forwarders`, and even other `Splunk Enterprise` instances to encrypt splunk-to-splunk (or S2S) communications in the next part of this guide. 
 
-### Configure Splunk Enterprise to use signed SSL Certificates for S2S:
+### Configure Splunk Enterprise Indexer to use signed SSL Certificates for S2S:
 Before we configure our `Universal Forwarders` to connect to their forwarding targets we need to configure the certificates that we setup in the last step within the `inputs.conf` file of the designated indexer/heavy forwarder instance. 
 
 > 💡 While it is normally bad practice to store plaintext passwords in configuration files, Splunk Enterprise encrypts all certificate passwords from cleartext upon restart. Keep in mind this automatic encryption **does not occur** outside of the `$SPLUNK_HOME/etc/system/local` directory. 
@@ -144,7 +144,7 @@ sslPassword = <sslCertificatePassword>
 requireClientCert = true
 sslVersions = "*,-ssl2"
 sslCommonNameToCheck = splhf01.yellowstone.local
-
+compressed = true
 ```
 
 Next we need to add a small configuration change to our `server.conf` file located within our `$SPLUNK_HOME/etc/system/local` directory.
@@ -152,11 +152,29 @@ Next we need to add a small configuration change to our `server.conf` file locat
 ```
 $ vi server.conf
 [sslConfig]
-sslRootCAPath = /opt/splunk/etc/auth/ssl/subca_pub.pem
+sslRootCAPath = /opt/splunk/etc/auth/ssl/s2s/subca_pub.pem
 $ /opt/splunk/bin/splunk restart
 ```
 
 Now that we have successfully configured out `Splunk Enterprise` instance for SSL `Splunk to Splunk (S2S)` communication, we need to do the same for the forwarders residing on our endpoints to kick it into effect. 
+
+Our forwarders will need a concatenated certificate, or one `.pem` file that's composed of several certificates/keys used for authentication, prepare the certificate that will be used by the `Universal Forwarder` by combining three of the files within our `/opt/splunk/etc/auth/ssl/s2s` folder, in the following order:
+
+1. The heavy forwarder/indexer server certificate (splunkhf01.pem).
+2. The private key for your server certificate (splhf01_private.key)
+3. The public certificate authority, or root, certificate (subca_pub.pem)
+
+Combine these three files into one `ufcert.pem` file before sending that to your primary deployment server to be deployed to various `Universal Forwarder` clients with the following command[s]:
+
+```
+$ pwd 
+/opt/splunk/etc/auth/ssl/s2s
+$ cat splunkhf01.pem splhf01_private.key subca_pub.pem > ufcert.pem
+$ zip certs.zip ufcert.pem subca_pub.pem
+$ scp certs.zip user@splds01:
+```
+
+Now log into your `Deployment Server` and move the copied `ufcert.pem` into the `/opt/splunk/etc/deployment-apps/uf_cert_ssl/certs` directory in order to 
 
 ### Configure Universal Forwarders to Use Signed SSL Certificates:
 We will need to generate a single certificate that will be used for all `Universal Forwarder` clients so we are able to quickly and easily deploy new certificates across many workstations once the existing one expires.
@@ -170,10 +188,8 @@ uf_outputs_ssl
 ├─── outputs.conf
 ├─── web.conf
 ├─ certs
-├─── fwcert.pem
+├─── ufcert.pem
 ├─── cacert.pem
-├─── splunkweb.pem
-└─── splunkweb.key
 ```
 
 Within the `outputs.conf` file of the `local` directory of the deployment app enter the following parameters:
@@ -182,17 +198,18 @@ Within the `outputs.conf` file of the `local` directory of the deployment app en
 $ pwd
 /opt/splunk/etc/deployment-apps/uf_outputs_ssl/local
 $ vi outputs.conf
+[tcpout]
 [tcpout:splhf01]
 disabled=0
 server = splhf01:9997
-clientCert = ../certs/fwcert.pem
+clientCert = ../certs/ufcert.pem
 useClientSSLCompression = true
 sslPassword = <certificatePassword> 
 sslCommonNametoCheck = splhf01.yellowstone.local
 sslVerifyServerCert = true
 ```
 
-Lastly we need to add the location of our public certificate for our certificate authority to our `server.conf` file located within the `$SPLUNK_HOME/etc/deployment-apps/uf_outputs/local/` folder.
+As the last step for prepping the `Universal Forwarder`,  we need to add the location of our public certificate for our certificate authority to our `server.conf` file located within the `$SPLUNK_HOME/etc/deployment-apps/uf_outputs/local/` folder.
 
 ```
 $ vi server.conf
@@ -200,7 +217,6 @@ $ vi server.conf
 sslRootCAPath = ../certs/subca_pub.pem
 $ /opt/splunk/bin/splunk restart
 ```
-
 
 ### Creating `uf_outputs_ssl` app on Deployment Server:
 Navigate to your existing `Splunk Enterprise` instance (currently operating as a deployment/license server), where we will create a new custom app within `$SPLUNK_HOME/etc/deployment-apps` which will allow us to encrypt the forwarded data from the hosts where that app resides to their associated indexers. 
