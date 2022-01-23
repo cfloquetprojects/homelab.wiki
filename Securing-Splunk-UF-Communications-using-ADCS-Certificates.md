@@ -1,7 +1,9 @@
 ### Introduction:
-We have already configured SSL for HTTPS using certificates obtained from our ADCS web server in a [previous guide](https://github.com/cfloquetprojects/homelab/wiki/Adding-ADCS-SSL-Certificates-to-Splunk-Enterprise) so today we will be configuring the traffic encryption of a different segment of the Splunk data architecture. 
+We have already configured SSL for HTTPS using certificates obtained from our `Active Directory Certificate Services (ADCS)` web server in a [previous guide](https://github.com/cfloquetprojects/homelab/wiki/Adding-ADCS-SSL-Certificates-to-Splunk-Enterprise) so today we will be configuring the traffic encryption of a different segment of the Splunk Enterprise data collection architecture. 
 
-This lab will cover the configuration of encrypting the data transfer between universal forwarders residing on different endpoints (in our case will be Windows and RHEL 7 servers) and on-premise `Splunk Enterprise` servers that will act as indexers in this scenario. 
+This lab will cover the configuration of encrypting the data transfer between universal forwarders residing on different endpoints (in our case will be Windows and RHEL 7 servers) and on-premise `Splunk Enterprise` servers that will act as indexers/heavy forwarders in this scenario. 
+
+While Splunk does a good job of shipping with default self-signed certificates as a means of encrypting important communications like `splunkd` out of the box, this is not up to snuff when it comes to production grade environments, especially if you already have `ADCS` (or another pki solution) installed within your given environment.
 
 ### Resources Used:
 - [Securing Splunk Enterprise with SSL](https://docs.splunk.com/Documentation/Splunk/8.2.2/Security/AboutsecuringyourSplunkconfigurationwithSSL)
