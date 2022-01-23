@@ -18,31 +18,35 @@ Also required for this lab are atleast one Windows server as well as one RHEL 7 
 Lastly we will be using the same basic structure of deployment apps that was discussed in an [earlier article I wrote](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-&-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF), which covers the topic of creating custom apps for endpoints in more detail. 
 
 ### Configuring Receiving Indexers to use Signed SSL Certificates:
-First things first we need to configure the server acting as our indexer (or heavy forwarder) by creating a new directory to store our certificates in. For the purposes of this lab we will be using `$SPLUNK_HOME/etc/auth/ssl` as our folder to store SSL certificates in. 
+First things first we need to configure the server acting as our indexer (or heavy forwarder) by creating a new directory to store our certificates in. Since we have already generated certificates in a previous lab to apply employ an HTTPS connection for Splunk web instances, we will be using the `$SPLUNK_HOME/etc/auth/ssl/s2s` directory as our folder to store SSL certificates in. 
+
+> 💡 Splunk-to-Splunk (S2S) communication is part of the validated architectures document created and distributed by Splunk in January of 2021 to help give Splunk Admins a better idea of best practices, with this including the idea of encrypting said `S2S` communications using non-default (ADCS) certificates. 
 
 ```
 $ pwd
 /opt/splunk/etc/auth
-$ mkdir ssl
+$ mkdir -p ssl/s2s
 ```
 
 The first step in creating a new certificate request that we will send to our `Issuing/Subordinate CA` for approval is the creation of a new private key, which can be done using the `openssl` binary that is prepackaged in Splunk for ease-of-use:
 
-> 💡 We are using the `Triple Data Encryption Algorithm (3DES)` with a 2048 key length within a lab environment, but it's worth considering switching to a more secure algorithm (like AES) and a longer key length like 4096 for the most secure installations.  
+> 💡 While you are able to use the `Triple Data Encryption Algorithm (3DES)` with a 2048 key length if this is your preferred method, it's worth considering switching to a more secure algorithm (like AES), or a longer key length like 4096 for the most secure installations.  
 
 ```
 $ pwd
 /opt/splunk/bin
-$ ./splunk cmd openssl genrsa -des3 -out ../etc/auth/ssl/splhf01_private.key 2048`
+$ ./splunk cmd openssl genrsa -aes256 -out ../etc/auth/ssl/s2s/splhf01_private.key 2048`
 ```
 
 When prompted, enter a complex password that will protect that key from unauthorized viewing, the key that is generated from this command will be used to sign our `Certificate Signing Request (CSR)` in the next step. 
+
+> 💣 A great way to screw things up fast is to forget this private key password, so make sure you have written it down somewhere safe or stored it in a dedicated password manager.
 
 Before we create our new `CSR` request, let's make things easier on ourselves by defining all of the important configurations and parameters within a dedicated `.cnf` file stored within our `ssl` folder that will dictate to `openssl` the options we'd like for the `.csr` file:
 
 ```
 $ pwd
-/opt/splunk/etc/auth/ssl
+/opt/splunk/etc/auth/ssl/s2s
 $ vi req.cnf
 <..>
 [ req ]
@@ -69,8 +73,8 @@ Now that we have our `.cnf` file created, generating a new `CSR` for our dedicat
 ```
 $ pwd
 /opt/splunk/bin
-$ ./splunk cmd openssl req -new -key ../etc/auth/ssl/splhf01_private.key -out ../etc/auth/ssl/splhf01_req.csr -config ../etc/auth/ssl/req.cnf
-$ tree /opt/splunk/etc/auth/ssl/
+$ ./splunk cmd openssl req -new -key ../etc/auth/ssl/s2s/splhf01_private.key -out ../etc/auth/ssl/s2s/splhf01_req.csr -config ../etc/auth/ssl/s2s/req.cnf
+$ tree /opt/splunk/etc/auth/ssl/s2s
 ```
 
 Now that we have created our `.csr` file, submit this to your existing Windows Certificate Authority server using the web portal that was configured in previous labs of mine. 
@@ -84,7 +88,6 @@ While we are signed into our certificate server, we will also need to retrieve t
 Do this by returning to the `Home` page of the ADCS web portal and choosing to `Download a CA Certificate` 
 
 #3
-
 
 Then choose again to `Download CA Certificate` on the following screen:
 
@@ -101,7 +104,7 @@ Once the certificate has been successfully transferred back to the target system
 
 ```
 $ pwd
-/opt/splunk/etc/auth/ssl
+/opt/splunk/etc/auth/ssl/s2s
 $ cp ~/*.cer .
 $ openssl x509 -in splhf01.cer -inform DER -out splhf01.pem -outform PEM
 $ openssl x509 -in subca_pub.cer -inform DER -out subca_pub.pem -outform PEM
@@ -110,8 +113,8 @@ $ openssl x509 -in subca_pub.cer -inform DER -out subca_pub.pem -outform PEM
 Using the `tree` command we can view all the files that should be present within our `$SPLUNK_HOME/etc/auth/ssl` folder now that we have completed the configuration/installation of ADCS certificates on our primary indexer/heavy forwarder:
 
 ```
-$ tree /opt/splunk/etc/auth/ssl
-/opt/splunk/etc/auth/ssl
+$ tree /opt/splunk/etc/auth/ssl/s2s
+/opt/splunk/etc/auth/ssl/s2s
 ├── req.cnf
 ├── splhf01_private.key
 ├── splhf_cer.cer
@@ -122,22 +125,26 @@ $ tree /opt/splunk/etc/auth/ssl
 
 Using the files shown above, we will be able to configure our `Universal Forwarders`, and even other `Splunk Enterprise` instances to encrypt splunk-to-splunk (or S2S) communications in the next part of this guide. 
 
-### Configure Splunk Enterprise to use signed SSL Certificates:
+### Configure Splunk Enterprise to use signed SSL Certificates for S2S:
 Before we configure our `Universal Forwarders` to connect to their forwarding targets we need to configure the certificates that we setup in the last step within the `inputs.conf` file of the designated indexer/heavy forwarder instance. 
 
 > 💡 While it is normally bad practice to store plaintext passwords in configuration files, Splunk Enterprise encrypts all certificate passwords from cleartext upon restart. Keep in mind this automatic encryption **does not occur** outside of the `$SPLUNK_HOME/etc/system/local` directory. 
 
 ```
 $ vi /opt/splunk/etc/system/local/inputs.conf
+[default]
+host=splhf01
+
 [splunktcp-ssl:<listeningPort>]
 disabled=0
 
 [SSL]
-serverCert = /opt/splunk/etc/auth/ssl/splunkhf01.pem
+serverCert = /opt/splunk/etc/auth/ssl/s2s/splunkhf01.pem
 sslPassword = <sslCertificatePassword>
 requireClientCert = true
-sslVersions *,-ssl2
+sslVersions = "*,-ssl2"
 sslCommonNameToCheck = splhf01.yellowstone.local
+
 ```
 
 Next we need to add a small configuration change to our `server.conf` file located within our `$SPLUNK_HOME/etc/system/local` directory.
