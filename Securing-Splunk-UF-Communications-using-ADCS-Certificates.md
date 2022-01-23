@@ -125,10 +125,10 @@ Using the `tree` command we can view all the files that should be present within
 $ tree /opt/splunk/etc/auth/ssl/s2s
 /opt/splunk/etc/auth/ssl/s2s
 ├── req.cnf
-├── splhf01_req.csr
 ├── splhf01_private.key
-├── splhf_cer.cer
-├── splunkhf01.pem
+├── splhf01_req.csr
+├── splhf01_s2s.cer
+├── splhf01_s2s.pem
 ├── subca_pub.cer
 └── subca_pub.pem
 ```
@@ -149,8 +149,8 @@ host=splhf01
 disabled=0
 
 [SSL]
-serverCert = /opt/splunk/etc/auth/ssl/s2s/splunkhf01.pem
-sslPassword = <sslCertificatePassword>
+serverCert = /opt/splunk/etc/auth/ssl/s2s/splhf01_s2s.pem
+sslPassword = <sslPrivateKeyPassword>
 requireClientCert = true
 sslVersions = "*,-ssl2"
 sslCommonNameToCheck = splhf01.yellowstone.local
