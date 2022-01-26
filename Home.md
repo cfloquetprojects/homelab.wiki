@@ -50,8 +50,6 @@
 
 > [Input Data to Splunk Enterprise from Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Configuring-Rsyslog-Data-Input-on-Splunk-Enterprise)
 
-> [Centralized Logging Server on RHEL 8 using Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Centralized-Logging-Server-on-RHEL-8-using-Rsyslog)
-
 **Zeek Network Security Monitor:**
 > [Installing & Configuring Zeek NSM and Suricata IDS on RHEL 8](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Zeek-NSM-and-Suricata-IDS-on-RHEL-8)
 
@@ -66,6 +64,8 @@
 
 **Other:**
 > [Installing & Configuring Sysmon on Windows Server 2019](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Sysmon-on-Windows-Server-2019)
+
+> [Centralized Logging Server on RHEL 8 using Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Centralized-Logging-Server-on-RHEL-8-using-Rsyslog)
 
 > [Configure API for AlienVault OTX Feeds](https://github.com/cfloquetprojects/homelab/wiki/Configure-API-for-AlienVault-OTX-Feeds)
 
