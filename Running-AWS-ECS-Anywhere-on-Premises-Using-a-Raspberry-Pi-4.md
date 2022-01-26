@@ -15,35 +15,35 @@ Ensure you have created a free AWS account, and have applied basic IAM principle
 ### Creating a Cluster 
 Now that we have our named user account with proper permissions to access the `ECS` service, we can begin the configuration, but be sure to check your current region within the AWS console. Currently I am operating within the `us-east-1` region, just pick the one that suits your geographic region best:
 
-#1
+![1](https://github.com/cfloquetprojects/homelab/blob/main/AWS/ECS/1.png)
 
 Once you have confirmed the correct region for your purposes, and `Create Cluster` to begin the process. 
 
-#2
+![2](https://github.com/cfloquetprojects/homelab/blob/main/AWS/ECS/2.png)
 
 Since we will be using an externally hosted system (Raspberry Pi 4), we should choose `Networking Only`
 
-#3
+![3](https://github.com/cfloquetprojects/homelab/blob/main/AWS/ECS/3.png)
 
 Now we get the chance to name our cluster, which I have done using a fairly basic nomenclature, and also create a VPC for our cluster to use. I've chosen to create some specific subnets within the larger CIDR block, but this is entirely up to you and what your personal preferences or requirements are. 
 
-#4
+![4](https://github.com/cfloquetprojects/homelab/blob/main/AWS/ECS/4.png)
 
 After clicking `Create Cluster` we should be greeted with a `ECS Status` screen, which outlines the resources being created for that particular cluster, as well as the status of the cluster and CloudFormation Stack. 
 
-#5
+![5](https://github.com/cfloquetprojects/homelab/blob/main/AWS/ECS/5.png)
 
 Once it is complete, we can hit `View Cluster` which  will take us back to the Clusters page, where we need to then navigate to the `ECS Instances` tab, where we can then choose to `Register External Instances`:
 
-#6
+![6](https://github.com/cfloquetprojects/homelab/blob/main/AWS/ECS/6.png)
 
 This page we can keep default, but just outlines the choices we are given for activation key period, number of instances we will be registering (which is only one in our case) as well as the specific role for that instance.
 
-#7
+![7](https://github.com/cfloquetprojects/homelab/blob/main/AWS/ECS/7.png)
 
 After hitting next we are provided with a `curl` command to download the necessary scripts from AWS to complete the external instance registration process. You will need to run the command as root on your Raspberry Pi, the easiest method to do so would be to establish a CLI connection over SSH. 
 
-#8
+![8](https://github.com/cfloquetprojects/homelab/blob/main/AWS/ECS/8.png)
 
 > 💡 [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) is a terrific SSH client for Windows that is jam-packed with helpful features, but is also completely free. I'd recommend using this to connect to your Raspberry Pi 4 host over the network to run these commands, rather than typing them in by hand manually. 
 
