@@ -20,4 +20,24 @@ Amazon Linux has provided a publicly accessible index of both the requisite `.is
 
 > 💡 While this can be done on essentially any ESXi host, I'm choosing to do it on vSphere vCenter since that's the appliance that I've already installed and prefer to use in these scenarios. 
 
-### Configuring  
+### Configuring Seed.iso:
+Once you have downloaded `seed.iso`, mount the file on your local desktop and navigate to the mounted disk to verify the following two files are present:
+
+#1
+
+Open up `meta-data`, where we will configure the hostname for the virtual machine, as well as any static network settings we'd like to apply before the initial boot. 
+
+#2
+
+
+
+
+
+
+
+
+
+
+
+
+
