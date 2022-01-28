@@ -76,6 +76,8 @@
 > [ZeroTier VPN Basics](https://github.com/cfloquetprojects/homelab/wiki/ZeroTier-Initial-Config-&-Network-Creation)
 
 ### AWS Solutions Architect & ECS Anywhere
+> [Running Amazon Linux (AL2) on VMware vSphere](https://github.com/cfloquetprojects/homelab/wiki/Running-Amazon-Linux-2-(AL2)-on-VMware-vSphere)
+
 > [Running AWS ECS Anywhere on Premises Using a Raspberry Pi 4](https://github.com/cfloquetprojects/homelab/wiki/Running-AWS-ECS-Anywhere-on-Premises-Using-a-Raspberry-Pi-4)
 
 ### Automation & Scripting:
