@@ -1,15 +1,28 @@
-### Introduction
+### Introduction 
 [Powershell](https://en.wikipedia.org/wiki/PowerShell) is a tool commonly used by attackers and sysadmins alike to gather information from a specific host or environment, and is built-in to nearly every installation of windows so it's often readily available to be exploited for those already in your network. 
 
 That is why today we will be leveraging domain-level group policy objects as well as a `Splunk` universal forwarder to both transcribe and centralize logs from distinct systems on any & all `Powershell` commands. 
 
 This will allow us to have much greater visibility into the movements and intentions of our adversaries and detect them much more quickly before they are able to achieve lateral movement or establish a foothold. 
 
+In order for us to truly begin to "win" investigations into `Powershell` usage in our environment, we will need to accomplish the following, all of which will be covered in this lab:
+1. Edit domain-level GPOs to enable logging for the following Event IDs:
+ - Process Creation Auditing (4688), as well as processes started using CLI
+ - Module Logging (4103), which records the pipeline execution details, as well as Script Block Logging (4104)
+ - Transcription, which will write all `Powershell` events (commands/results) to text files for analysis.
+2. Configure write-only permissions for domain-level users to `Powershell` transcript folder
+3. Monitoring folder/files where `Powershell` event logs will be stored using Splunks' `Universal Forwarder`  
+4. Using `props.conf` and `regex` on the `Indexer/Heavy Forwarder` in order to parse fields. 
+5. Identifying malicious `Powershell` using Splunk 
+6. Create advanced searches which leverage the `DECRYPT2` app (see resources) to decrypt encoded commands.
+
 ### Resources
 
 - [Powershell Power Hell: Hunting For Malicious Powershell With Splunk](https://conf.splunk.com/files/2016/slides/powershell-power-hell-hunting-for-malicious-use-of-powershell-with-splunk.pdf)
 
- - Malware Archaeology: [Windows Logging Cheat Sheet](https://static1.squarespace.com/static/552092d5e4b0661088167e5c/t/5c586681f4e1fced3ce1308b/1549297281905/Windows+Logging+Cheat+Sheet_ver_Feb_2019.pdf)
+- Malware Archaeology: [Windows Logging Cheat Sheet](https://static1.squarespace.com/static/552092d5e4b0661088167e5c/t/5c586681f4e1fced3ce1308b/1549297281905/Windows+Logging+Cheat+Sheet_ver_Feb_2019.pdf)
+
+- Splunkbase: [DECRYPT2 App For Splunk](https://splunkbase.splunk.com/app/5565/)
 
  - Splunk Docs: [Admin Manual for Props.conf](https://docs.splunk.com/Documentation/Splunk/8.2.4/Admin/Propsconf)
 
