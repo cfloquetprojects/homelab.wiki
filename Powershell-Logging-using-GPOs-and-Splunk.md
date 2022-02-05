@@ -7,9 +7,9 @@ This will allow us to have much greater visibility into the movements and intent
 
 In order for us to truly begin to "win" investigations into `Powershell` usage in our environment, we will need to accomplish the following, all of which will be covered in this lab:
 1. Edit domain-level GPOs to enable logging for the following Event IDs:
- - Process Creation Auditing (4688), as well as processes started using CLI
- - Module Logging (4103), which records the pipeline execution details, as well as Script Block Logging (4104)
- - Transcription, which will write all `Powershell` events (commands/results) to text files for analysis.
+   - Process Creation Auditing (4688), as well as processes started using CLI
+   - Module Logging (4103), which records the pipeline execution details, as well as Script Block Logging (4104)
+   - Transcription, which will write all `Powershell` events (commands/results) to text files for analysis.
 2. Configure write-only permissions for domain-level users to `Powershell` transcript folder
 3. Monitoring folder/files where `Powershell` event logs will be stored using Splunks' `Universal Forwarder`  
 4. Using `props.conf` and `regex` on the `Indexer/Heavy Forwarder` in order to parse fields. 
