@@ -1,3 +1,11 @@
+### Introduction
+[Docker](https://www.docker.com/) is an immensely popular platform as a service (PaaS) product that essentially delivers OS-level virtualization to run software or apps within `containers` for high scalability and isolation/security. 
+
+
+
+
+### Resources
+
 ### Pre-Flight Check:
  > Ensure you have an properly patched, updated, and networked Ubuntu 20.04 LTS Core host. 
  
