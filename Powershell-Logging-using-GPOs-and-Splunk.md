@@ -11,4 +11,6 @@ This will allow us to have much greater visibility into the movements and intent
 
  - Malware Archaeology: [Windows Logging Cheat Sheet](https://static1.squarespace.com/static/552092d5e4b0661088167e5c/t/5c586681f4e1fced3ce1308b/1549297281905/Windows+Logging+Cheat+Sheet_ver_Feb_2019.pdf)
 
+ - Splunk Docs: [Admin Manual for Props.conf](https://docs.splunk.com/Documentation/Splunk/8.2.4/Admin/Propsconf)
+
 ### 
