@@ -26,4 +26,13 @@ In order for us to truly begin to "win" investigations into `Powershell` usage i
 
  - Splunk Docs: [Admin Manual for Props.conf](https://docs.splunk.com/Documentation/Splunk/8.2.4/Admin/Propsconf)
 
-### 
+### Pre-Flight Check:
+- We will be using essentially two distinct machines in todays lab, but this is built upon previous labs where we have configured `Active Directory`, `Splunk Enterprise`, and other important infrastructure on servers that will not be covered in todays lab. 
+
+- The machines I am using involve a management server running on `Windows Server 2016`, with a Splunk Universal forwarder configured on it that has a separate `Deployment Server` for installing/removing apps, but this is not entirely necessary and the edits we will do later can be done at `$SPLUNK_HOME/etc/system/local/inputs.conf`. 
+
+Make sure you have an `indexer` or `heavy forwarder` configured to listening for the data that we will be sending to it prior to continuing as well. 
+
+### Configuring Domain-Level GPOs for Powershell Audit & Logging:
+
+<to be continued..>
