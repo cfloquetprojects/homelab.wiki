@@ -69,6 +69,8 @@ $ sudo firewall-cmd --add-service=https --permanent
 $ sudo firewall-cmd --add-service=http --permanent
 $ sudo firewall-cmd --add-port=5673/tcp --permanent
 $ sudo firewall-cmd --reload
+$ sudo firewall-cmd --list-all
+```
 
 **Ubuntu:**
 ```
