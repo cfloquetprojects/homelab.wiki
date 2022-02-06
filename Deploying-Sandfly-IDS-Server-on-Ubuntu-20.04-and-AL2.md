@@ -5,7 +5,7 @@ Sandfly has an intuitive web interface which, in later guides we will be adding 
 
 [Amazon Linux 2](https://aws.amazon.com/amazon-linux-2/?amazon-linux-whats-new.sort-by=item.additionalFields.postDateTime&amazon-linux-whats-new.sort-order=desc) is based on the long time enterprise staple of Red Hat Enterprise Linux (RHEL), but is essentially free to download and use in your own environment, as well as running in AWS ECS, aside from the normal costs of operating an EC2 instance, that is. 
 
-[Ubuntu](https://ubuntu.com/) has been the bedrock for many servers for many years given that it is open-source, and rather stable while being extremely compatible/flexible. In this case we will be using `Ubuntu v20.04] given it has support until 2030. 
+[Ubuntu](https://ubuntu.com/) has been the bedrock for many servers for many years given that it is open-source, and rather stable while being extremely compatible/flexible. In this case we will be using `Ubuntu v20.04` given it has support until 2030. 
 
 
 
