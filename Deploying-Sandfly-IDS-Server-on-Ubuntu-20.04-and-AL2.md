@@ -23,7 +23,7 @@ I will be showing how to install `Docker` as well as `Sandfly IDS` on both types
 ### Pre-flight Check:
 - I will be showing instructions for both `AL2` as well as `Ubuntu v20.04` operating systems, but technically you only will need two hosts of a one or the other, and only one for what we will be doing in todays lab. 
 
-- Ensure that both hosts have been networked with static IPv4 addresses within your internal lab environment, if you have a DHCP server with reservations created thats terrific, but if not you can set your static IPv4 address for `Ubuntu` using the `/etc/netplan/*.yaml` file and for `AL2` [I used cloud-inits docs](https://cloudinit.readthedocs.io/en/latest/topics/network-config-format-v1.html#network-config-v1) to set a static IP within `/etc/cloud/cloud.cfg.d/99_onprem.cfg`. 
+- Ensure that both hosts have been networked with static IPv4 addresses within your internal lab environment, if you have a DHCP server with reservations created thats terrific, but if not you can set your static IPv4 address for `Ubuntu` using the `/etc/netplan/*.yaml` file and for `AL2` I used [cloud-inits docs](https://cloudinit.readthedocs.io/en/latest/topics/network-config-format-v1.html#network-config-v1) to set a static IP within `/etc/cloud/cloud.cfg.d/99_onprem.cfg`. 
 
 - Make sure that your host that will be acting as your server has a **resolveable DNS entry in your local DNS server**, this will play a role in the `Sandfly IDS` installation process, as well as is good practice for private networks. 
 
