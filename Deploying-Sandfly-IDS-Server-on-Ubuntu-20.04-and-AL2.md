@@ -21,6 +21,11 @@ I will be showing how to install `Docker` as well as `Sandfly IDS` on both types
  - [AWS Docs: Installing Docker on ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html)
 
 ### Pre-flight Check:
+- I will be showing instructions for both `AL2` as well as `Ubuntu v20.04` operating systems, but technically you only will need two hosts of a one or the other, and only one for what we will be doing in todays lab. 
+
+- Make sure that your host that will be acting as your server has a **resolveable DNS entry in your local DNS server**, this will play a role in the `Sandfly IDS` installation process, as well as is good practice for private networks. 
+
+- It's a good idea to get Sandflys' 12-month free [starter license](https://www.sandflysecurity.com/get-sandfly/#plan-starter), since it is free for up to 500 hosts which well exceeds the volume of our lab environment. 
 
 ### Installing Docker on AL2 and Ubuntu 20.04:
 The first step is to install `Docker` on the system that will be acting as our server within the server/scanning node architecture that I referred to earlier. 
