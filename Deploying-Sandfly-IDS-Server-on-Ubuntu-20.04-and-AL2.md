@@ -31,11 +31,11 @@ I will be showing how to install `Docker` as well as `Sandfly IDS` on both types
 
 - Prior to moving onto the guide, make sure you have retrieved the latest packages from their respective distributors with the following:
 
-AL2:
+**AL2:**
 `$ sudo yum -y update`
 
-`Ubuntu v20.04`
-`
+**Ubuntu v20.04**
+```
 $ sudo apt-get -y update
 $ sudo apt-get -y upgrade
 ```
