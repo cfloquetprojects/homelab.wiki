@@ -14,9 +14,21 @@ I will be showing how to install `Docker` as well as `Sandfly IDS` on both types
 ### Resources:
  - [Sandfly Installation Docs](https://support.sandflysecurity.com/support/solutions/folders/72000044380)
 
+ - [Sandfly Standard vs. Maximum Security Installation](https://support.sandflysecurity.com/support/solutions/articles/72000078450-standard-security-vs-maximum-security-install)
+
  - [Sandfly GitHub](https://github.com/sandflysecurity)
 
  - [AWS Docs: Installing Docker on ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html)
 
+### Pre-flight Check:
+
 ### Installing Docker on AL2 and Ubuntu 20.04:
-The first step is to install `Docker
+The first step is to install `Docker` on the system that will be acting as our server within the server/scanning node architecture that I referred to earlier. 
+
+### Setting Firewall Rules for Web Access and REST API:
+
+### Installing Sandfly IDS:
+
+
+
+
