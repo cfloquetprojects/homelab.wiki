@@ -9,7 +9,7 @@ Sandfly has an intuitive web interface which, in later guides we will be adding 
 
 
 
-I will be showing how to install `Docker` as well as `Sandfly IDS` on both types of systems using their [maximum security installation architecture](https://support.sandflysecurity.com/support/solutions/articles/72000078450-standard-security-vs-maximum-security-install) in a series of tutorials going forward, since I've found `Sandfly IDS` to be a remarkably useful and effective tool for any investigator/engineer tasked with monitoring/maintaining the security of Linux systems. 
+I will be showing how to install `Docker` as well as `Sandfly IDS` on both types of systems using their maximum security [installation architecture guide](https://support.sandflysecurity.com/support/solutions/articles/72000078450-standard-security-vs-maximum-security-install) in a series of tutorials going forward, since I've found `Sandfly IDS` to be a remarkably useful and effective tool for any investigator/engineer tasked with monitoring/maintaining the security of Linux systems. 
 
 ### Resources:
  - [Sandfly Installation Docs](https://support.sandflysecurity.com/support/solutions/folders/72000044380)
