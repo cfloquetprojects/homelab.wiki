@@ -27,10 +27,44 @@ I will be showing how to install `Docker` as well as `Sandfly IDS` on both types
 
 - It's a good idea to get Sandflys' 12-month free [starter license](https://www.sandflysecurity.com/get-sandfly/#plan-starter), since it is free for up to 500 hosts which well exceeds the volume of our lab environment. 
 
+- Prior to moving onto the guide, make sure you have retrieved the latest packages from their respective distributors with the following:
+
+AL2:
+`$ sudo yum -y update`
+
+`Ubuntu v20.04`
+`
+$ sudo apt-get -y update
+$ sudo apt-get -y upgrade
+```
+
 ### Installing Docker on AL2 and Ubuntu 20.04:
 The first step is to install `Docker` on the system that will be acting as our server within the server/scanning node architecture that I referred to earlier. 
 
+Log into your AL2/Ubuntu instance as a user with `sudoer` privileges, we will be creating a `sandfly` user to add to the `docker` group to perform the installation without `sudoer` privileges but for the initial installation we will need them. 
+
+`$  sudo amazon-linux-extras install docker`
+
+Next, as a matter of convenience, we will be installing both `net-tools` as well a `firewalld` to both apply firewall rules as well as manage listening connections and confirm our containers are working properly. 
+
+`$  sudo yum install -y net-tools firewalld`
+
+Now we will create our `sandfly` user and add them to the `docker` group in order for them to be able to run and manage the containers that will be used to run `Sandfly IDS`. 
+
+```
+$ sudo useradd sandfly
+$ sudo usermod -aG docker sandfly
+```
+
 ### Setting Firewall Rules for Web Access and REST API:
+Since `ufw` is built into `Ubuntu`, we will be using that for simple firewalling, whereas on `AL2` we will be using the more complex but far more robust `firewalld`. 
+
+Below are shown the commands to install/enable firewalls on their respective distributions:
+ **AL2:**
+
+**Ubuntu:**
+
+
 
 ### Installing Sandfly IDS:
 
