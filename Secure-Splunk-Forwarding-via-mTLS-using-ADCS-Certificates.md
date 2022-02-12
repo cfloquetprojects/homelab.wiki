@@ -25,9 +25,9 @@ We will be building off of several previous guides for this lab, with many requi
 
 Also required for this lab are at least one Windows server as well as one RHEL 7 (linux) server that will be used for testing connections and configurations using SSL between the UFs residing on those hosts and our primary indexer. 
 
-Some helpful tools for troubleshooting and checking our progress along the way are `tree` (which recursively shows files within a certain folder & subfolders) as well as `net-tools` which allows us to check if certain ports are mapped to the correct applications and are indeed listening. Install both of these tools if you haven't already with the command below:
+Some helpful tools for troubleshooting and checking our progress along the way are `tree` (which recursively shows files within a certain folder & subfolders) as well as `net-tools` which allows us to check if certain ports are mapped to the correct applications and are indeed listening. We should also grab `zip` to compress some of the certificate files before sending them off to our `Subordinate CA` to be approved. Install all three of these tools if you haven't already with the command below:
 
-`$ sudo yum install -y net-tools tree`
+`$ sudo yum install -y net-tools tree zip`
 
 Lastly we will be using the same basic structure of deployment apps that was discussed in an [earlier article I wrote](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-&-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF), which covers the topic of creating custom apps for endpoints in more detail. 
 
