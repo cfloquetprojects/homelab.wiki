@@ -238,7 +238,10 @@ defaultGroup = splhf01
 disabled=0
 server = splhf01.yellowstone.local:9998
 clientCert = C:\Program Files\SplunkUniversalForwarder\etc\apps\uf_outputs_ssl\certs\ufcert.pem
+sslPassword = $7$xKL..
+sendCookedData = true
 useClientSSLCompression = true
+sslCommonNameToCheck - splhf01.yellowstone.local
 sslVerifyServerCert = true
 ```
 
