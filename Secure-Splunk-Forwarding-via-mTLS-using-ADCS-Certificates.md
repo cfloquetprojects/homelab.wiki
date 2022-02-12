@@ -54,6 +54,8 @@ When prompted, enter a complex password that will protect that key from unauthor
 
 Before we create our new `CSR` request, let's make things easier on ourselves by defining all of the important configurations and parameters within a dedicated `.cnf` file stored within our `ssl` folder that will dictate to `openssl` the options we'd like for the `.csr` file:
 
+> 💡 We are essentially required to do this because I couldn't find any other way to embed our desired name for SSL name checking other than creating a `.cnf` file that holds this information. 
+
 ```
 $ pwd
 /opt/splunk/etc/auth/ssl/s2s
@@ -75,7 +77,7 @@ commonName                 = <FQDN of Splunk server>
 [ req_ext ]
 subjectAltName = @alt_names
 [alt_names]
-DNS.1   = <FQDN of Splunk reciever> 
+DNS.1   = <FQDN of Splunk server> 
 ```
 
 Now that we have our `.cnf` file created, generating a new `CSR` for our dedicated indexer/heavy forwarder is very simple, using the `.key` file that was created in the previous step we can again employ the `openssl` command that comes natively within Splunk cmd to request a new `.csr`, shown below:
