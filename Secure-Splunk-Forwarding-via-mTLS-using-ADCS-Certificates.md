@@ -5,6 +5,10 @@ This lab will cover the configuration of encrypting the data transfer between un
 
 While Splunk does a good job of shipping with default self-signed certificates as a means of encrypting important communications like `splunkd` out of the box, this is not up to snuff when it comes to production grade environments, especially if you already have `ADCS` (or another pki solution) installed within your given environment.
 
+We will be taking the extra step of leveraging [Mutual TLS (mTLS)](https://www.cloudflare.com/learning/access-management/what-is-mutual-tls/) as a means of authenticating between our universal forwarder (clients) and our servers. In addition to this, we will be configuring SSL over mTLS in a load-balanced fashion between two distinct heavy forwarders/indexers, which will provide failover capabilities without sacrificing security. 
+
+I'd be remiss not to mention that from my conversations with Splunk Enterprise experts, this level of security is not common among even the largest Splunk customers, and thus explains the lack of detailed documentation that properly outlines all of the parameters that are required to pull this off, both on the ADCS, UF, and HF sides of things. Please reach out if you have any questions, as I have not seen any other documentation online that attempts to delve into this process in the same depth that we will do today. 
+
 ### Resources Used:
 - [Securing Splunk Enterprise with SSL](https://docs.splunk.com/Documentation/Splunk/8.2.2/Security/AboutsecuringyourSplunkconfigurationwithSSL)
 
