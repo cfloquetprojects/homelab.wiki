@@ -39,7 +39,7 @@ First things first we need to configure the server acting as our indexer (or hea
 ```
 $ pwd
 /opt/splunk/etc/auth
-$ mkdir -p ssl/s2s
+$ mkdir -p ssl/s2s/{certreq,keys,config}
 ```
 
 The first step in creating a new certificate request that we will send to our `Issuing/Subordinate CA` for approval is the creation of a new private key, which can be done using the `openssl` binary that is prepackaged in Splunk for ease-of-use:
