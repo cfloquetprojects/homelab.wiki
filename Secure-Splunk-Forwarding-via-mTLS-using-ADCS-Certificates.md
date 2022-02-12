@@ -44,8 +44,8 @@ The first step in creating a new certificate request that we will send to our `I
 
 ```
 $ pwd
-/opt/splunk/bin
-$ ./splunk cmd openssl genrsa -aes256 -out ../etc/auth/ssl/s2s/splhf01_private.key 2048
+/opt/splunk/etc/auth/s2s
+$ /opt/splunk/bin/splunk cmd openssl genrsa -aes256 -out ./splhf01_private.key 2048
 ```
 
 When prompted, enter a complex password that will protect that key from unauthorized viewing, the key that is generated from this command will be used to sign our `Certificate Signing Request (CSR)` in the next step. 
