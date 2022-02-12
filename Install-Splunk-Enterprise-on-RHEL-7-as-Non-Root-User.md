@@ -89,7 +89,7 @@ $ wget -O splunk-8.2.4.tgz 'https://download.splunk.com/products/splunk/releases
 ```
 $ whoami
 splunk
-$ tar xvzf splunk-8.2.4-cd0848707637-Linux-x86_64.tgz -C /opt
+$ tar xvzf splunk-8.2.4.tgz -C /opt
 ```
 
 - Once it has finished extracting, navigate to the installation directory (`/opt/splunk`) and execute the following commands as `splunk` to complete the installation. This will require you to define the login credentials for the local splunk application administrator, which should be stored in a secure location after the initial installation.
