@@ -78,7 +78,7 @@ PS> scp -r SplunkDLComp.zip user@splunkHWF01:
 
 ```
 # sudo su - splunk
-$ wget -O splunk-8.2.4.tgz 'https://download.splunk.com/products/splunk/releases/8.2.4/linux/splunk-8.2.4-87e2dda940d1-Linux-x86_64.tgz''
+$ wget -O splunk-8.2.4.tgz 'https://download.splunk.com/products/splunk/releases/8.2.4/linux/splunk-8.2.4-87e2dda940d1-Linux-x86_64.tgz'
 ```
 
 > 💡 It's a good idea to download the MD5 checksum from Splunk's website as well for the specific version you downloaded, and check it against the MD5 of the `.tgz` file that you retrieved using `wget`, this can be done by viewing the MD5 hash of the `.tgz` using `md5sum`, as shown below:
@@ -89,7 +89,7 @@ $ wget -O splunk-8.2.4.tgz 'https://download.splunk.com/products/splunk/releases
 ```
 $ whoami
 splunk
-$ tar xvzf splunk-8.2.3-cd0848707637-Linux-x86_64.tgz -C /opt
+$ tar xvzf splunk-8.2.4-cd0848707637-Linux-x86_64.tgz -C /opt
 ```
 
 - Once it has finished extracting, navigate to the installation directory (`/opt/splunk`) and execute the following commands as `splunk` to complete the installation. This will require you to define the login credentials for the local splunk application administrator, which should be stored in a secure location after the initial installation.
