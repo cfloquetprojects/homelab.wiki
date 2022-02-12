@@ -30,7 +30,7 @@ Lastly we will be using the same basic structure of deployment apps that was dis
 ### Creating CSR using OpenSSL on Splunk Enterprise Server:
 First things first we need to configure the server acting as our indexer (or heavy forwarder) by creating a new directory to store our certificates in. Since we have already generated certificates in a previous lab to apply employ an HTTPS connection for Splunk web instances, we will be using the `$SPLUNK_HOME/etc/auth/ssl/s2s` directory as our folder to store SSL certificates in. 
 
-> 💡 Splunk-to-Splunk (S2S) communication is part of the validated architectures document created and distributed by Splunk in January of 2021 to help give Splunk Admins a better idea of best practices, with this including the idea of encrypting said `S2S` communications using non-default (ADCS) certificates. 
+> 💡 Splunk-to-Splunk (S2S) communication is part of the [validated architectures document](https://www.splunk.com/pdfs/technical-briefs/splunk-validated-architectures.pdf) created and distributed by Splunk in January of 2021 to help give Splunk Admins a better idea of best practices, with this including the idea of encrypting said `S2S` communications using non-default (ADCS) certificates. 
 
 ```
 $ pwd
