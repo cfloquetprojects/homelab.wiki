@@ -16,6 +16,8 @@ I'd be remiss not to mention that from my conversations with Splunk Enterprise e
 
 - [Configure Splunk forwarding to use your own SSL certificates](https://docs.splunk.com/Documentation/Splunk/latest/Security/ConfigureSplunkforwardingtousesignedcertificates)
 
+- [Securing Splunk Enterprise with SSL](https://medium.com/@vikashtalanki/securing-splunk-enterprise-with-ssl-eb2fb568c90e)
+
 ### Pre-Flight Check:
 We will be building off of several previous guides for this lab, with many requisite pieces of infrastructure in place such as an operational ADCS instance capable of issuing certificates via web portal, as well as a Splunk Enterprise instance installed on RHEL 7. 
 
@@ -151,6 +153,10 @@ $ vi /opt/splunk/etc/system/local/inputs.conf
 [default]
 host=splhf01
 
+#optional cleartext SSL input as backup, or for troubleshooting, disabled for now
+[splunktcp:9997]
+disabled=1
+
 [splunktcp-ssl:<listeningPort>]
 disabled=0
 
@@ -160,7 +166,6 @@ sslPassword = <sslPrivateKeyPassword>
 requireClientCert = true
 sslVersions = "*,-ssl2"
 sslCommonNameToCheck = splhf01.yellowstone.local
-compressed = true
 ```
 
 Next we need to add a small configuration change to our `server.conf` file located within our `$SPLUNK_HOME/etc/system/local` directory.
@@ -179,8 +184,8 @@ Now that we have successfully configured out `Splunk Enterprise` instance for SS
 Our forwarders will need a `concatenated` certificate, or one `.pem` file that's composed of several certificates/keys used for authentication, prepare the certificate that will be used by the `Universal Forwarder` by combining three of the files within our `/opt/splunk/etc/auth/ssl/s2s` folder, in the following order:
 
 1. The heavy forwarder/indexer server certificate (splhf01_s2s.pem).
-2. The private key for your server certificate (splhf01_private.key)
-3. The public certificate authority, or root, certificate (subca_pub.pem)
+2. The encrypted private key for your server certificate (splhf01_private.key)
+3. Concatenated certificate chain for intermediary and root certificates (adcs_pub.pem)
 
 Combine these three files into one `ufcert.pem` file before sending that to your primary deployment server to be deployed to various `Universal Forwarder` clients with the following command[s]:
 
