@@ -21,7 +21,9 @@ I'd be remiss not to mention that from my conversations with Splunk Enterprise e
 ### Pre-Flight Check:
 We will be building off of several previous guides for this lab, with many requisite pieces of infrastructure in place such as an operational ADCS instance capable of issuing certificates via web portal, as well as a Splunk Enterprise instance installed on RHEL 7. 
 
-Also required for this lab are atleast one Windows server as well as one RHEL 7 (linux) server that will be used for testing connections and configurations using SSL between the UFs residing on those hosts and our primary indexer. 
+> 💡 If you are unsure how to install Splunk as a dedicated non-root user I've written a fairly in depth guide on this practice which can be [found here](https://github.com/cfloquetprojects/homelab/wiki/Install-Splunk-Enterprise-on-RHEL-7-as-Non-Root-User)
+
+Also required for this lab are at least one Windows server as well as one RHEL 7 (linux) server that will be used for testing connections and configurations using SSL between the UFs residing on those hosts and our primary indexer. 
 
 Lastly we will be using the same basic structure of deployment apps that was discussed in an [earlier article I wrote](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-&-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF), which covers the topic of creating custom apps for endpoints in more detail. 
 
