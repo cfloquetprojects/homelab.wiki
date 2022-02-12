@@ -101,6 +101,8 @@ $ tree /opt/splunk/etc/auth/ssl/s2s
 └── splhf01_req.csr
 ```
 
+### Submit Certificate Request & Download Public Certificates of Root and Subordinate CA:
+
 Now that we have created our `.csr` file, submit this to your existing Windows Certificate Authority server using the web portal that was configured in previous labs of mine. 
 
 Within the web portal for ADCS hosted by our `Subordinate/Issuing CA` navigate to `Request a Certificate` before choosing to submit an `Advanced Certificate Request` and finally copying and pasting the `.csr` file from your dedicated indexer/heavy forwarder into the dialog box (shown below):
@@ -117,14 +119,18 @@ Then choose again to `Download CA Certificate` on the following screen:
 
 #4
 
+> 💣 Ensure you grab the public certificate for both your `Root CA` as well as every subordinate CA in the PKI hierarchy between your Splunk server and the `Root CA`, since we we will need to build a "chain" of concatenated certificates for our internal PKI authentication architecture. 
+
 Perform a secure copy of these certificates using a tool like `scp` to transmit them via command line back to the `Splunk Enterprise` instance that the request was initially from (aka the Splunk indexer/heavy forwarder that will be receiving traffic from the universal forwarders. 
 
+> 💡 To simplify things a bit it makes the most sense to put all of the aforementioned certificates within a folder, and then simply compress that folder and use `scp` to transfer the `.zip` file to our `Deployment Server` in order to deploy them via apps to our `Heavy Forwarder` and `Universal Forwarder` instances later on.
+
 ```
-PS> scp splhf01.cer user@splhf01:
-PS> scp subca_pub.cer user@splhf01:
+PS> Compress-Archive -Path .\SplunkS2SCerts\ -DestinationPath .\SplunkS2SCerts.zip
+PS> scp -r SplunkS2SCerts.zip user@splds01:
 ```
 
-Once the certificate has been successfully transferred back to the target system, make sure that the dedicated `splunk` user either has access to it or place it within it's home directory so that it is able to perform the necessary operations to transform the `DER` certificate to the `PEM` format that Splunk is expecting:
+Once the certificate has been successfully transferred back to the deployment server, make sure that the dedicated `splunk` user either has access to it or place it within it's home directory so that it is able to perform the necessary operations to transform the `DER` certificate to the `PEM` format that Splunk is expecting:
 
 ```
 $ pwd
