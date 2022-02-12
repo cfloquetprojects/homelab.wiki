@@ -131,6 +131,7 @@ $ sudo firewall-cmd --zone=public --add-forward- port=443:proto=tcp:toport=8000 
 $ sudo firewall-cmd --reload
 ```
 
+At this point after a `reboot` you should be all set to run and manage Splunk enterprise from your non-root `splunk` account, and access the web dashboard from `https://yourSplunkServerDN.domain.com:8000`
 
 
 
