@@ -25,6 +25,10 @@ We will be building off of several previous guides for this lab, with many requi
 
 Also required for this lab are at least one Windows server as well as one RHEL 7 (linux) server that will be used for testing connections and configurations using SSL between the UFs residing on those hosts and our primary indexer. 
 
+Some helpful tools for troubleshooting and checking our progress along the way are `tree` (which recursively shows files within a certain folder & subfolders) as well as `net-tools` which allows us to check if certain ports are mapped to the correct applications and are indeed listening. Install both of these tools if you haven't already with the command below:
+
+`$ sudo yum install -y net-tools tree`
+
 Lastly we will be using the same basic structure of deployment apps that was discussed in an [earlier article I wrote](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-&-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF), which covers the topic of creating custom apps for endpoints in more detail. 
 
 ### Creating CSR using OpenSSL on Splunk Enterprise Server:
@@ -60,7 +64,6 @@ Before we create our new `CSR` request, let's make things easier on ourselves by
 $ pwd
 /opt/splunk/etc/auth/ssl/s2s
 $ vi req.cnf
-<..>
 [ req ]
 default_bits       = 2048
 distinguished_name = req_distinguished_name
@@ -84,8 +87,8 @@ Now that we have our `.cnf` file created, generating a new `CSR` for our dedicat
 
 ```
 $ pwd
-/opt/splunk/bin
-$ ./splunk cmd openssl req -new -key ../etc/auth/ssl/s2s/splhf01_private.key -out ../etc/auth/ssl/s2s/splhf01_req.csr -config ../etc/auth/ssl/s2s/req.cnf
+/opt/splunk/etc/auth/s2s
+$ /opt/splunk/bin/splunk cmd openssl req -new -key ./splhf01_private.key -out ./splhf01_req.csr -config ./req.cnf
 ```
 
 Confirm that you have created/placed all of the requisite files in the proper folder prior to moving onto submitting your `.csr` to your `ADCS` server for approval. 
