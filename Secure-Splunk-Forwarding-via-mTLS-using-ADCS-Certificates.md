@@ -177,8 +177,8 @@ disabled=0
 serverCert = /opt/splunk/etc/auth/ssl/s2s/splhf01_s2s.pem
 sslPassword = <sslPrivateKeyPassword>
 requireClientCert = true
-sslVersions = "*,-ssl2"
-sslCommonNameToCheck = splhf01.yellowstone.local
+sslVersions *,-ssl2
+sslCommonNameToCheck = spluf.yellowstone.local
 ```
 
 Next we need to add a small configuration change to our `server.conf` file located within our `$SPLUNK_HOME/etc/system/local` directory.
