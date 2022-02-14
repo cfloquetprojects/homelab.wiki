@@ -31,16 +31,21 @@ Some helpful tools for troubleshooting and checking our progress along the way a
 
 Lastly we will be using the same basic structure of deployment apps that was discussed in an [earlier article I wrote](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-&-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF), which covers the topic of creating custom apps for endpoints in more detail. 
 
-### Creating CSR using OpenSSL on Splunk Enterprise Server:
-First things first we need to configure the server acting as our indexer (or heavy forwarder) by creating a new directory to store our certificates in. Since we have already generated certificates in a previous lab to apply employ an HTTPS connection for Splunk web instances, we will be using the `$SPLUNK_HOME/etc/auth/ssl/s2s` directory as our folder to store SSL certificates in. 
+### Creating CSR using OpenSSL on Splunk Deployment Server:
+First things first, we need to organize the various files that we will be using to generate, secure, and distribute certificates within a single directory. This is not strictly necessary Splunk, but will help us organize and more easily access the different files we will need when we need them. 
 
-> 💡 Splunk-to-Splunk (S2S) communication is part of the [validated architectures document](https://www.splunk.com/pdfs/technical-briefs/splunk-validated-architectures.pdf) created and distributed by Splunk in January of 2021 to help give Splunk Admins a better idea of best practices, with this including the idea of encrypting said `S2S` communications using non-default (ADCS) certificates. 
+
+As our splunk user within the deployment server, create the following directory structure under `/opt/splunk/etc/auth`:
 
 ```
 $ pwd
 /opt/splunk/etc/auth
-$ mkdir -p ssl/s2s/{certreq,keys,config}
+$ mkdir -p ssl/s2s/{certs,keys,requests,configs}
 ```
+
+This will create a new `ssl` directory, as well as four subdirectories that are just to help organize the different types of files that we need to create in order to generate and concatenate our certificates later on. 
+
+> 💡 Splunk-to-Splunk (S2S) communication is part of the [validated architectures document](https://www.splunk.com/pdfs/technical-briefs/splunk-validated-architectures.pdf) created and distributed by Splunk in January of 2021 to help give Splunk Admins a better idea of best practices, with this including the idea of encrypting said `S2S` communications using non-default (ADCS) certificates. 
 
 The first step in creating a new certificate request that we will send to our `Issuing/Subordinate CA` for approval is the creation of a new private key, which can be done using the `openssl` binary that is prepackaged in Splunk for ease-of-use:
 
