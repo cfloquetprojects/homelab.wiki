@@ -164,51 +164,100 @@ PS> Compress-Archive -Path .\SplunkS2SCerts\ -DestinationPath .\SplunkS2SCerts.z
 PS> scp -r SplunkS2SCerts.zip user@splds01:
 ```
 
-Once the certificate has been successfully transferred back to the deployment server, make sure that the dedicated `splunk` user either has access to it or place it within it's home directory so that it is able to perform the necessary operations to transform the `DER` certificate to the `PEM` format that Splunk is expecting:
+Once the certificate has been successfully transferred back to the deployment server, make sure that the dedicated `splunk` user either has access to it or place it within Splunks` home directory so that it is able to perform the necessary operations to transform the `DER` certificate to the `PEM` format that Splunk is expecting:
+
+> 💣 Since the `.zip` file was transferred to a user other than `splunk`, you will need to use something like `chown` to transfer ownership of the `.zip` file to `splunk` before moving the files to the home directory. 
+
+```
+$ whoami
+splunk
+$ unzip *.zip
+$ cp ~/*.cer /opt/splunk/etc/auth/ssl/s2s/certs
+```
+
+Now would be a good time to ensure that we've gotten all of the requisite certificates that we need from our `Subordinate/Issuing CA`, which can be done by simply issuing another `tree` command to the extracted folder sitting in our `/opt/splunk/etc/auth/ssl/s2s/certs` folder:
+
+> 💡 Keep in mind, that if you only have a single root CA, you will only need that `.cer` file when you concatenate the certs later on, however if you are operating with a two or three (or more) tier PKI hierarchy (for this lab we are just using two) you will need the public certificate of both the `Root CA` as well as the `Issuing CA` for proper concatenation. 
+
+```
+[splunk@splds01 certs]$ tree
+.
+├── rootca_pub.cer
+├── splhf01_pub.cer
+├── splhf02_pub.cer
+├── spluf_pub.cer
+└── subca_pub.cer
+```
+
+Splunk strictly uses the `Privacy Enhanced Mail (PEM)` certificate format, so we will need to again use `openssl` to modify our existing `.cer` files into the proper `.pem` format that Splunk is expecting, after which we can remove the original `.cer` files:
 
 ```
 $ pwd
-/opt/splunk/etc/auth/ssl/s2s
-$ cp ~/*.cer .
-$ /opt/splunk/bin/splunk cmd openssl x509 -in splhf01_s2s.cer -inform DER -out splhf01_s2s.pem -outform PEM
+/opt/splunk/etc/auth/ssl/s2s/certs
+$ /opt/splunk/bin/splunk cmd openssl x509 -in splhf01_pub.cer -inform DER -out splhf01_pub.pem -outform PEM
+$ /opt/splunk/bin/splunk cmd openssl x509 -in splhf02_pub.cer -inform DER -out splhf02_pub.pem -outform PEM
+$ /opt/splunk/bin/splunk cmd openssl x509 -in spluf_pub.cer -inform DER -out spluf_pub.pem -outform PEM
+$ /opt/splunk/bin/splunk cmd openssl x509 -in rootca_pub.cer -inform DER -out rootca_pub.pem -outform PEM
 $ /opt/splunk/bin/splunk cmd openssl x509 -in subca_pub.cer -inform DER -out subca_pub.pem -outform PEM
+$ rm -rf *.cer
 ```
 
-Using the `tree` command we can view all the files that should be present within our `$SPLUNK_HOME/etc/auth/ssl` folder now that we have completed the configuration/installation of ADCS certificates on our primary indexer/heavy forwarder:
+Using the `tree` command we can view all the files that should be present within our `$SPLUNK_HOME/etc/auth/ssl/s2s/certs` folder now that we have completed the transfer of ADCS certificates onto our `Deployment Server`, and changed them into the proper `.pem` format before removing the unusable `.cer` files:
 
 ```
-$ tree /opt/splunk/etc/auth/ssl/s2s
-/opt/splunk/etc/auth/ssl/s2s
-├── req.cnf
-├── splhf01_private.key
-├── splhf01_req.csr
-├── splhf01_s2s.cer
-├── splhf01_s2s.pem
-├── subca_pub.cer
+[splunk@splds01 certs]$ tree
+.
+├── rootca_pub.pem
+├── splhf01_pub.pem
+├── splhf02_pub.pem
+├── spluf_pub.pem
 └── subca_pub.pem
 ```
 
 Using the files shown above, we will be able to configure our `Universal Forwarders`, and even other `Splunk Enterprise` instances to encrypt splunk-to-splunk (or S2S) communications in the next part of this guide. 
 
+### Create Certificate Chains using Concatenation:
+In order to prepare our certificates to be used by Splunk in a fairly turn-key manner, we need to first "concatenate" these certificates into certificate "chains", which will allow Splunk to read them easily and use them for authenticating both clients as well as the forwarders/indexers. 
+
+> 💡 If you are more curious about this process, or having trouble getting it working, the notes for this particular section are taken primarily from [this Splunk Docs post](https://docs.splunk.com/Documentation/Splunk/8.2.4/Security/HowtoprepareyoursignedcertificatesforSplunk), concerning the preparation of third party certs for SSL communication.
+
+First, let's combine our `Root CA` and `Subordinate CA` certificates in the proper order (root certificate should always be at the bottom) in order to append them to other certificates easily:
+
+```
+$ pwd
+/opt/splunk/etc/auth/ssl/s2s/certs
+$ cat subca_pub.pem rootca_pub.pem > adcs.pem
+```
+
+Now, we will be combining our issued `.pem` files, along with their associated encrypted private keys, with our existing `ADCS` certificate chain in order to create our final server cert for each indexer/forwarder. 
+
+```
+$ cat splhf01_pub.pem ../keys/splhf01_private.key adcs.pem > splhf01.pem
+$ cat splhf02_pub.pem ../keys/splhf02_private.key adcs.pem > splhf02.pem
+$ cat spluf_pub.pem ../keys/spluf_private.key adcs.pem > spluf.pem
+```
+
+
+
 ### Configure Splunk Enterprise Indexer to use signed SSL Certificates for S2S:
 Before we configure our `Universal Forwarders` to connect to their forwarding targets we need to configure the certificates that we setup in the last step within the `inputs.conf` file of the designated indexer/heavy forwarder instance. 
 
-> 💡 While it is normally bad practice to store plaintext passwords in configuration files, Splunk Enterprise encrypts all certificate passwords from cleartext upon restart. Keep in mind this automatic encryption **does not occur** outside of the `$SPLUNK_HOME/etc/system/local` directory. 
+> 💡 While it is normally bad practice to store plaintext passwords in configuration files, Splunk Enterprise encrypts all certificate passwords from cleartext upon restart. Keep in mind this automatic encryption **does not occur** outside of the `$SPLUNK_HOME/etc/system/local` directory, aside from the apps we will be deploying.
 
 ```
 $ vi /opt/splunk/etc/system/local/inputs.conf
 [default]
-host=splhf01
+host=<name of Splunk heavy forwarder>
 
 #optional cleartext SSL input as backup, or for troubleshooting, disabled for now
 [splunktcp:9997]
 disabled=1
 
-[splunktcp-ssl:<listeningPort>]
+[splunktcp-ssl:<listening port, I chose 9998>]
 disabled=0
 
 [SSL]
-serverCert = /opt/splunk/etc/auth/ssl/s2s/splhf01_s2s.pem
+serverCert = /opt/splunk/etc/auth/ssl/s2s/<name of concatenated splunk heavy forwarder cert>.pem
 sslPassword = <sslPrivateKeyPassword>
 requireClientCert = true
 sslVersions *,-ssl2
