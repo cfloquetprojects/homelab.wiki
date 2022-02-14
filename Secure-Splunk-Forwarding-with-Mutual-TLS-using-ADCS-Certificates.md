@@ -31,9 +31,10 @@ Some helpful tools for troubleshooting and checking our progress along the way a
 
 Lastly we will be using the same basic structure of deployment apps that was discussed in an [earlier article I wrote](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-&-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF), which covers the topic of creating custom apps for endpoints in more detail. 
 
-### Creating CSR using OpenSSL on Splunk Deployment Server:
+### Creating Certificate Request Directory Structure on Splunk Deployment Server:
 First things first, we need to organize the various files that we will be using to generate, secure, and distribute certificates within a single directory. This is not strictly necessary Splunk, but will help us organize and more easily access the different files we will need when we need them. 
 
+Since we have already generated certificates in a [previous lab](https://github.com/cfloquetprojects/homelab/wiki/Adding-ADCS-SSL-Certificates-to-Splunk-Enterprise) to apply employ an HTTPS connection for Splunk web instances, we will be using the `$SPLUNK_HOME/etc/auth/ssl/s2s` directory as our folder to store SSL certificates in. 
 
 As our splunk user within the deployment server, create the following directory structure under `/opt/splunk/etc/auth`:
 
@@ -43,11 +44,15 @@ $ pwd
 $ mkdir -p ssl/s2s/{certs,keys,requests,configs}
 ```
 
-This will create a new `ssl` directory, as well as four subdirectories that are just to help organize the different types of files that we need to create in order to generate and concatenate our certificates later on. 
+This will create a new `s2s` directory, as well as four subdirectories that are just to help organize the different types of files that we need to create in order to generate and concatenate our certificates later on. 
 
 > 💡 Splunk-to-Splunk (S2S) communication is part of the [validated architectures document](https://www.splunk.com/pdfs/technical-briefs/splunk-validated-architectures.pdf) created and distributed by Splunk in January of 2021 to help give Splunk Admins a better idea of best practices, with this including the idea of encrypting said `S2S` communications using non-default (ADCS) certificates. 
 
-The first step in creating a new certificate request that we will send to our `Issuing/Subordinate CA` for approval is the creation of a new private key, which can be done using the `openssl` binary that is prepackaged in Splunk for ease-of-use:
+### Generate Private Keys using OpenSSL
+
+Now that we have our directory structure created, the next step is the creation of new private keys, which we will use to generate certificate requests (.csr) which will be sent to our `Issuing/Subordinate CA` for approval, which can be done using the `openssl` binary that is prepackaged in Splunk for ease-of-use:
+
+> 💣 Important: Generate private keys **for each of the certificate requests we will creating**, which in our case is one for our primary HF, one for the secondary HF, and one for the shared client (UF) certificate. 
 
 > 💡 While you are able to use the `Triple Data Encryption Algorithm (3DES)` with a 2048 key length if this is your preferred method, it's worth considering switching to a more secure algorithm (like AES), or a longer key length like 4096 for the most secure installations.  
 
@@ -55,20 +60,24 @@ The first step in creating a new certificate request that we will send to our `I
 $ pwd
 /opt/splunk/etc/auth/s2s
 $ /opt/splunk/bin/splunk cmd openssl genrsa -aes256 -out ./splhf01_private.key 2048
+$ /opt/splunk/bin/splunk cmd openssl genrsa -aes256 -out ./splhf02_private.key 2048
+$ /opt/splunk/bin/splunk cmd openssl genrsa -aes256 -out ./spluf_private.key 2048
 ```
 
 When prompted, enter a complex password that will protect that key from unauthorized viewing, the key that is generated from this command will be used to sign our `Certificate Signing Request (CSR)` in the next step. 
 
 > 💣 A great way to screw things up fast is to forget this private key password, so make sure you have written it down somewhere safe or stored it in a dedicated password manager.
 
-Before we create our new `CSR` request, let's make things easier on ourselves by defining all of the important configurations and parameters within a dedicated `.cnf` file stored within our `ssl` folder that will dictate to `openssl` the options we'd like for the `.csr` file:
+### Create Certificate Requests:
+
+Before we create our new `CSR` requests, let's make things easier on ourselves by defining all of the important configurations and parameters within dedicated `.cnf` files stored within our `configs` folder that will dictate to `openssl` the options we'd like for each of the `.csr` files:
 
 > 💡 We are essentially required to do this because I couldn't find any other way to embed our desired name for SSL name checking other than creating a `.cnf` file that holds this information. 
 
 ```
 $ pwd
-/opt/splunk/etc/auth/ssl/s2s
-$ vi req.cnf
+/opt/splunk/etc/auth/ssl/s2s/configs
+$ cat splhf01_req.cnf
 [ req ]
 default_bits       = 2048
 distinguished_name = req_distinguished_name
@@ -88,33 +97,53 @@ subjectAltName = @alt_names
 DNS.1   = <FQDN of Splunk server> 
 ```
 
-Now that we have our `.cnf` file created, generating a new `CSR` for our dedicated indexer/heavy forwarder is very simple, using the `.key` file that was created in the previous step we can again employ the `openssl` command that comes natively within Splunk cmd to request a new `.csr`, shown below:
+Now that we have our `.cnf` files created, generating some CSRs for our dedicated indexer/heavy forwarders is very simple, using the `.key` file that was created in the previous step we can again employ the `openssl` command that comes natively within Splunk cmd to request a new `.csr`, shown below:
 
 ```
 $ pwd
 /opt/splunk/etc/auth/s2s
-$ /opt/splunk/bin/splunk cmd openssl req -new -key ./splhf01_private.key -out ./splhf01_req.csr -config ./req.cnf
+$ /opt/splunk/bin/splunk cmd openssl req -new -key ./splhf01_private.key -out ./splhf01_req.csr -config ./splhf01_req.cnf
+$ /opt/splunk/bin/splunk cmd openssl req -new -key ./splhf02_private.key -out ./splhf02_req.csr -config ./splhf02_req.cnf
+$ /opt/splunk/bin/splunk cmd openssl req -new -key ./spluf_private.key -out ./spluf_req.csr -config ./spluf_req.cnf
 ```
 
 Confirm that you have created/placed all of the requisite files in the proper folder prior to moving onto submitting your `.csr` to your `ADCS` server for approval. 
 
+> 💣 Check the directory and file structure shown below to ensure that you have all of the requisite files (needed for your own installation) to proceed forward. If you proceed forward with some of these files missing you will receive errors at some point or another!
+
 ```
-$ tree /opt/splunk/etc/auth/ssl/s2s
+[splunk@splds01 s2s]$ pwd
 /opt/splunk/etc/auth/ssl/s2s
-├── req.cnf
-├── splhf01_private.key
-└── splhf01_req.csr
+[splunk@splds01 s2s]$ tree
+.
+├── certs
+├── configs
+│   ├── splhf01_req.cnf
+│   ├── splhf02_req.cnf
+│   └── spluf_req.cnf
+├── keys
+│   ├── splhf01_private.key
+│   ├── splhf02_private.key
+│   └── spluf_private.key
+└── requests
+    ├── splhf01_req.csr
+    ├── splhf02_req.csr
+    └── spluf_req.csr
 ```
 
 ### Submit Certificate Request & Download Public Certificates of Root and Subordinate CA:
 
-Now that we have created our `.csr` file, submit this to your existing Windows Certificate Authority server using the web portal that was configured in previous labs of mine. 
+Now that we have created our `.csr` files, submit them to your existing Windows Certificate Authority server using the web portal that was configured in previous labs of mine. 
 
-Within the web portal for ADCS hosted by our `Subordinate/Issuing CA` navigate to `Request a Certificate` before choosing to submit an `Advanced Certificate Request` and finally copying and pasting the `.csr` file from your dedicated indexer/heavy forwarder into the dialog box (shown below):
+> 💡 An easy way to get these certificates transferred to a Windows based host that has access to this web-enrollment is simply using SSH to remotely access your `Deployment Server` from that host, and just copy the `.csr` files directly from the command line into the dialog box using `cat` to display them. 
+
+Within the web portal for ADCS hosted by our `Subordinate/Issuing CA` navigate to `Request a Certificate` before choosing to submit an `Advanced Certificate Request` and finally copying and pasting each `.csr` file from our dedicated deployment server into the dialog box (shown below):
+
+> 💣 Warning: It is absolutely critical that you choose the proper certificate templates prior to submitting the request. Certificates for each heavy forwarder should only have the `server` role/purpose defined, while the Universal Forwarder certificate needs to be multi-purpose, with both `server` and `client` roles. 
 
 #2
 
-While we are signed into our certificate server, we will also need to retrieve the public CA of the `Subordinate/Issuing CA` itself, to validate the authenticity of the certificate it will provide us to the clients that our indexer/heavy forwarder will interact with regularly. 
+While we are signed into our certificate server, we will also need to retrieve the public CA of the `Subordinate/Issuing CA` itself, as well as the `Root CA` public cert, and any intermediary CAs in between them in the PKI hierarchy. These will be used to to validate the authenticity of the certificates it will provide us to the clients that our indexer/heavy forwarder will interact with regularly. 
 
 Do this by returning to the `Home` page of the ADCS web portal and choosing to `Download a CA Certificate` 
 
