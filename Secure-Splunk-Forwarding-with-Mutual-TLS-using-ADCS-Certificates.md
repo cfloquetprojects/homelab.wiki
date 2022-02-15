@@ -239,11 +239,67 @@ $ cat splhf02_pub.pem ../keys/splhf02_private.key adcs.pem > splhf02.pem
 $ cat spluf_pub.pem ../keys/spluf_private.key adcs.pem > spluf.pem
 ```
 
-### Configure Deployment Apps for HF/UF to Use SSL:
+### Configure Deployment App for Universal Forwarder to Use SSL:
 
-Before we configure our `Universal Forwarders` to connect to their forwarding targets we need to configure the certificates that we setup in the last step within the `inputs.conf` file of the designated indexer/heavy forwarder instance. 
+In order to effectively control and deploy both the HF/UF sides of communication without having to directly "touch" either party, we will need to use our existing deployment server to distribute similar but distinctly different `apps` to them. 
+
+> 💣 It's very important to have opened up port 8089/tcp on our designated deployment server, as this is the port that clients (UF/HF) will be reaching out to for configuration updates. 
+
+Until now, our `Deployment Server` hasn't actually been activated as a deployment server, and has essentially just been a normal Splunk enterprise instance, the way that we "activate" our deployment server is placing/creating an app within the `deployment-apps` folder, shown below:
+
+```
+$ pwd 
+/opt/splunk/etc/deployment-apps
+$ mkdir -p uf_outputs_ssl/{local,certs}
+```
+
+The `local` directory is mandatory for all `apps` distributed by Splunk, both native and custom, and will store important config files like `inputs.conf` as well as `server.conf`, to name a few. 
+
+Now that we have our `uf_outputs_ssl` app created, add our existing `spluf.pem` concatenated certificate as well as the ADCS PKI certificate chain to that app `/certs` folder with the following commands:
+
+```
+$ cd /opt/splunk/etc/deployment-server/uf_outputs_ssl/certs
+$ cp ../../../auth/ssl/s2s/certs/adcs.pem .
+$ cp ../../../auth/ssl/s2s/certs/spluf.pem .
+```
+
+Now that we have our certificates placed within the `uf_outputs_ssl`, we need to move onto configuring both the `outputs.conf` file as well as our `server.conf` file within the `local` directory:
 
 > 💡 While it is normally bad practice to store plaintext passwords in configuration files, Splunk Enterprise encrypts all certificate passwords from cleartext upon restart. Keep in mind this automatic encryption **does not occur** outside of the `$SPLUNK_HOME/etc/system/local` directory, aside from the apps we will be deploying.
+
+```
+$ pwd
+/opt/splunk/etc/deployment-server/uf_outputs_ssl/local
+$ vi outputs.conf
+[tcpout]
+defaultGroup = splhf_ssl_lb
+autoLB = true
+autoLBFrequency=60
+
+[tcpout:splhf_ssl_lb]
+disabled=0
+server = <FQDN of Splunk Primary Indexer/HF>:9998,<FQDN of Splunk Secondary Indexer/HF>:9998
+clientCert = C:\Program Files\SplunkUniversalForwarder\etc\apps\win_uf_outputs_ssl\certs\spluf.pem
+sslPassword = <redacted>
+sendCookedData = true
+useClientSSLCompression = true
+sslCommonNameToCheck = <FQDN of Splunk Primary Indexer/HF>,<FQDN of Splunk Secondary Indexer/HF>
+sslVerifyServerCert = true
+```
+
+Now that we have our `outputs.conf` configured, let's move onto `server.conf`, which only requires a few lines of configuration:
+
+> 💡 Notice how in both configuration files I have designated absolute file paths, rather than setting relative paths. While this is generally considered bad practice, in my own testing I have found that relative paths are not supported for these configurations, and the only time I got it to work was using absolute paths. This means that forwarders on different operating systems/file structures will likely need their own forwarding apps. 
+
+```
+$ pwd
+/opt/splunk/etc/deployment-server/uf_outputs_ssl/local
+$ vi server.conf
+[sslConfig]
+sslRootCAPath = C:\Program Files\SplunkUniversalForwarder\etc\apps\uf_outputs_ssl\certs\adcs.pem
+```
+
+### Configure Deployment App for Primary/Secondary Heavy Forwarders to Use SSL:
 
 ```
 $ vi /opt/splunk/etc/system/local/inputs.conf
