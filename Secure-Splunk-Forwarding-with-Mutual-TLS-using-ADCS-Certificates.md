@@ -322,13 +322,15 @@ uf_outputs_ssl
 ### Configure Deployment App for Primary/Secondary Heavy Forwarders to Use SSL:
 In a similar manner to our `Universal Forwarder` app `uf_outputs_ssl`, we need to create another app within `deployment-apps` for the inputs for each of our `Heavy Forwarders`:
 
+> 💣 Ensure that you perform each of the following steps in accordance to the number of heavy forwarders you have, I will be repeating it twice for hf01 and hf02, but you may only have one. 
+
 ```
 $ pwd 
 /opt/splunk/etc/deployment-apps
-$ mkdir -p uf_outputs_ssl/{local,certs}
+$ mkdir -p hf01_inputs_ssl/{local,certs}
 ```
 
-Now
+Now that we have created our app designated for our primary heavy forwarder (iterated for however many HFs you are deploying) we need to add a `inputs.conf` in order to specify what port we'd like our Splunk indexer/heavy forwarder to listen on, as well as many other configurations supporting our load-balancing/ssl focused deployment. 
 
 ```
 $ vi /opt/splunk/etc/system/local/inputs.conf
@@ -344,13 +346,13 @@ disabled=0
 
 [SSL]
 serverCert = /opt/splunk/etc/apps/hf01_inputs_ssl/certs/splhf01.pem
-sslPassword = 413Norton
+sslPassword = <redacted>
 requireClientCert = true
 sslVersions *,-ssl2
 sslCommonNameToCheck = spluf.yellowstone.local
 ```
 
-Next we need to add a small configuration change to our `server.conf` file located within our `$SPLUNK_HOME/etc/system/local` directory.
+Next we need to again add the all-important `server.conf` file located within our `$SPLUNK_HOME/etc/system/local` directory, along with a single configuration line:
 
 ```
 $ vi server.conf
@@ -359,10 +361,18 @@ sslRootCAPath = /opt/splunk/etc/auth/ssl/s2s/subca_pub.pem
 $ /opt/splunk/bin/splunk restart
 ```
 
-Now that we have successfully configured out `Splunk Enterprise` instance for SSL `Splunk to Splunk (S2S)` communication, we need to do the same for the forwarders residing on our endpoints to kick it into effect. 
 
+### Configure Deployment Server for HF/UF:
+Now that we have all of our deployment apps ready to go, we can configure existing Splunk forwarders or servers to connect to our deployment server for updates with the following command:
 
+```
+$ pwd
+/opt/splunk/bin
+$ ./splunk set deploy-poll 10.0.3.13:8089
+**enter splunk credentials**
+```
 
+If you are unsure about how to create server classes and or add clients/apps to these classes, here's a [link to a decent article by Splunk](https://www.splunk.com/en_us/blog/platform/adding-a-deployment-server-forwarder-management-to-a-new-or-existing-splunk-cloud-or-splunk-enterprise-deployment.html) that outlines the general functionality of forwarder management on Splunk Web. 
 
 ### Requirements Verification Traceability Matrix (RVTM):
  - Verification of a successful configuration can be done easily for SSL transmission, Splunk has created a helpful [Validate your Configuration](https://docs.splunk.com/Documentation/Splunk/8.2.4/Security/Validateyourconfiguration) article that is purpose built for this exact scenario.
