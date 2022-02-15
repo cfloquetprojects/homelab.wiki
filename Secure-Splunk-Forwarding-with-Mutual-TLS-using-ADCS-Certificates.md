@@ -52,16 +52,16 @@ This will create a new `s2s` directory, as well as four subdirectories that are 
 
 Now that we have our directory structure created, the next step is the creation of new private keys, which we will use to generate certificate requests (.csr) which will be sent to our `Issuing/Subordinate CA` for approval, which can be done using the `openssl` binary that is prepackaged in Splunk for ease-of-use:
 
-> 💣 Important: Generate private keys **for each of the certificate requests we will creating**, which in our case is one for our primary HF, one for the secondary HF, and one for the shared client (UF) certificate. 
+> 💣 **Important:** Generate private keys **for each of the certificate requests we will creating**, which in our case is one for our primary HF, one for the secondary HF, and one for the shared client (UF) certificate. 
 
 > 💡 While you are able to use the `Triple Data Encryption Algorithm (3DES)` with a 2048 key length if this is your preferred method, it's worth considering switching to a more secure algorithm (like AES), or a longer key length like 4096 for the most secure installations.  
 
 ```
 $ pwd
 /opt/splunk/etc/auth/s2s
-$ /opt/splunk/bin/splunk cmd openssl genrsa -aes256 -out ./splhf01_private.key 2048
-$ /opt/splunk/bin/splunk cmd openssl genrsa -aes256 -out ./splhf02_private.key 2048
-$ /opt/splunk/bin/splunk cmd openssl genrsa -aes256 -out ./spluf_private.key 2048
+$ /opt/splunk/bin/splunk cmd openssl genrsa -aes256 -out ./keys/splhf01_private.key 2048
+$ /opt/splunk/bin/splunk cmd openssl genrsa -aes256 -out ./keys/splhf02_private.key 2048
+$ /opt/splunk/bin/splunk cmd openssl genrsa -aes256 -out ./keys/spluf_private.key 2048
 ```
 
 When prompted, enter a complex password that will protect that key from unauthorized viewing, the key that is generated from this command will be used to sign our `Certificate Signing Request (CSR)` in the next step. 
@@ -73,6 +73,8 @@ When prompted, enter a complex password that will protect that key from unauthor
 Before we create our new `CSR` requests, let's make things easier on ourselves by defining all of the important configurations and parameters within dedicated `.cnf` files stored within our `configs` folder that will dictate to `openssl` the options we'd like for each of the `.csr` files:
 
 > 💡 We are essentially required to do this because I couldn't find any other way to embed our desired name for SSL name checking other than creating a `.cnf` file that holds this information. 
+
+> 💣 **Important:** Create unique `.cnf` files **for each of the certificate requests we will creating**, which in our case is one for our primary HF, one for the secondary HF, and one for the shared client (UF) certificate.
 
 ```
 $ pwd
@@ -102,9 +104,9 @@ Now that we have our `.cnf` files created, generating some CSRs for our dedicate
 ```
 $ pwd
 /opt/splunk/etc/auth/s2s
-$ /opt/splunk/bin/splunk cmd openssl req -new -key ./splhf01_private.key -out ./splhf01_req.csr -config ./splhf01_req.cnf
-$ /opt/splunk/bin/splunk cmd openssl req -new -key ./splhf02_private.key -out ./splhf02_req.csr -config ./splhf02_req.cnf
-$ /opt/splunk/bin/splunk cmd openssl req -new -key ./spluf_private.key -out ./spluf_req.csr -config ./spluf_req.cnf
+$ /opt/splunk/bin/splunk cmd openssl req -new -key ./keys/splhf01_private.key -out ./requests/splhf01_req.csr -config ./configs/splhf01_req.cnf
+$ /opt/splunk/bin/splunk cmd openssl req -new -key ./keys/splhf02_private.key -out ./requests/splhf02_req.csr -config ./configs/splhf02_req.cnf
+$ /opt/splunk/bin/splunk cmd openssl req -new -key ./keys/spluf_private.key -out ./requests/spluf_req.csr -config ./configs/spluf_req.cnf
 ```
 
 Confirm that you have created/placed all of the requisite files in the proper folder prior to moving onto submitting your `.csr` to your `ADCS` server for approval. 
@@ -237,9 +239,8 @@ $ cat splhf02_pub.pem ../keys/splhf02_private.key adcs.pem > splhf02.pem
 $ cat spluf_pub.pem ../keys/spluf_private.key adcs.pem > spluf.pem
 ```
 
+### Configure Deployment Apps for HF/UF to Use SSL:
 
-
-### Configure Splunk Enterprise Indexer to use signed SSL Certificates for S2S:
 Before we configure our `Universal Forwarders` to connect to their forwarding targets we need to configure the certificates that we setup in the last step within the `inputs.conf` file of the designated indexer/heavy forwarder instance. 
 
 > 💡 While it is normally bad practice to store plaintext passwords in configuration files, Splunk Enterprise encrypts all certificate passwords from cleartext upon restart. Keep in mind this automatic encryption **does not occur** outside of the `$SPLUNK_HOME/etc/system/local` directory, aside from the apps we will be deploying.
