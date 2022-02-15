@@ -320,22 +320,31 @@ uf_outputs_ssl
 ```
 
 ### Configure Deployment App for Primary/Secondary Heavy Forwarders to Use SSL:
+In a similar manner to our `Universal Forwarder` app `uf_outputs_ssl`, we need to create another app within `deployment-apps` for the inputs for each of our `Heavy Forwarders`:
+
+```
+$ pwd 
+/opt/splunk/etc/deployment-apps
+$ mkdir -p uf_outputs_ssl/{local,certs}
+```
+
+Now
 
 ```
 $ vi /opt/splunk/etc/system/local/inputs.conf
 [default]
-host=<name of Splunk heavy forwarder>
+host=splhf01
 
-# optional cleartext SSL input as backup, or for troubleshooting, disabled for now
+#optional cleartext SSL input as backup, or for troubleshooting, disabled for now
 [splunktcp:9997]
 disabled=1
 
-[splunktcp-ssl:<listening port, I chose 9998>]
+[splunktcp-ssl:9998]
 disabled=0
 
 [SSL]
-serverCert = /opt/splunk/etc/auth/ssl/s2s/<name of concatenated splunk heavy forwarder cert>.pem
-sslPassword = <sslPrivateKeyPassword>
+serverCert = /opt/splunk/etc/apps/hf01_inputs_ssl/certs/splhf01.pem
+sslPassword = 413Norton
 requireClientCert = true
 sslVersions *,-ssl2
 sslCommonNameToCheck = spluf.yellowstone.local
@@ -353,40 +362,7 @@ $ /opt/splunk/bin/splunk restart
 Now that we have successfully configured out `Splunk Enterprise` instance for SSL `Splunk to Splunk (S2S)` communication, we need to do the same for the forwarders residing on our endpoints to kick it into effect. 
 
 
-### Configure Universal Forwarders to Use Signed SSL Certificates:
-We will need to unzip and copy the existing `ufcert.pem` as well as the `subca_pub.pem` file, from our `splunk` user home directory to our new `uf_outputs_ssl` app, which will be used for all `Universal Forwarder` clients so we are able to quickly and easily deploy new certificates (as well as a variety of configurations) across many workstations/servers once the existing one expires.
 
-On our designated deployment server, using the `tree` command, make sure that the `uf_outputs_ssl` app matches up with the existing `$SPLUNK_HOME/etc/deployment-apps` folder entitled `uf_outputs_ssl`:
-
-
-
-Within the `outputs.conf` file of the `local` directory of the deployment app enter the following parameters:
-
-```
-$ pwd
-/opt/splunk/etc/deployment-apps/uf_outputs_ssl/local
-$ vi outputs.conf
-[tcpout]
-defaultGroup = splhf01
-[tcpout:splhf01]
-disabled=0
-server = splhf01.yellowstone.local:9998
-clientCert = C:\Program Files\SplunkUniversalForwarder\etc\apps\uf_outputs_ssl\certs\ufcert.pem
-sslPassword = $7$xKL..
-sendCookedData = true
-useClientSSLCompression = true
-sslCommonNameToCheck - splhf01.yellowstone.local
-sslVerifyServerCert = true
-```
-
-As the last step for prepping the `Universal Forwarder`,  we need to add the location of our public certificate for our certificate authority to our `server.conf` file located within the `$SPLUNK_HOME/etc/deployment-apps/uf_outputs/local/` folder.
-
-```
-$ vi server.conf
-[sslConfig]
-sslRootCAPath = ../certs/subca_pub.pem
-$ /opt/splunk/bin/splunk restart
-```
 
 ### Requirements Verification Traceability Matrix (RVTM):
  - Verification of a successful configuration can be done easily for SSL transmission, Splunk has created a helpful [Validate your Configuration](https://docs.splunk.com/Documentation/Splunk/8.2.4/Security/Validateyourconfiguration) article that is purpose built for this exact scenario.
