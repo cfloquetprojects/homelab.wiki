@@ -368,7 +368,7 @@ Now that we have all of our deployment apps ready to go, we can configure existi
 ```
 $ pwd
 /opt/splunk/bin
-$ ./splunk set deploy-poll 10.0.3.13:8089
+$ ./splunk set deploy-poll <DN of deployment server>:8089
 **enter splunk credentials**
 ```
 
