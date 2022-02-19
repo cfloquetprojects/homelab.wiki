@@ -46,7 +46,7 @@
 
 >[Creating Windows & Linux Endpoint Monitoring Apps for Splunk UF](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-&-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF)
 
->[Secure Splunk Forwarding via mTLS using ADCS Certificates](https://github.com/cfloquetprojects/homelab/wiki/Secure-Splunk-Forwarding-via-mTLS-using-ADCS-Certificates)
+> [Secure Splunk Forwarding with Mutual TLS using ADCS Certificates](https://github.com/cfloquetprojects/homelab/wiki/Secure-Splunk-Forwarding-with-Mutual-TLS-using-ADCS-Certificates)
 
 > [Input Data to Splunk Enterprise from Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Configuring-Rsyslog-Data-Input-on-Splunk-Enterprise)
 
