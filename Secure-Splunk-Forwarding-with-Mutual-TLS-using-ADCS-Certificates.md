@@ -153,7 +153,7 @@ Do this by returning to the `Home` page of the ADCS web portal and choosing to `
 
 Then choose again to `Download CA Certificate` on the following screen:
 
-![4](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/SSL-PKI/3.png)
+![4](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/SSL-PKI/4.png)
 
 > 💣 Ensure you grab the public certificate for both your `Root CA` as well as every subordinate CA in the PKI hierarchy between your Splunk server and the `Root CA`, since we we will need to build a "chain" of concatenated certificates for our internal PKI authentication architecture. 
 
