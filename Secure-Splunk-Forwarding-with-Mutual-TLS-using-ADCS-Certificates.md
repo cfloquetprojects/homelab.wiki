@@ -143,17 +143,17 @@ Within the web portal for ADCS hosted by our `Subordinate/Issuing CA` navigate t
 
 > 💣 Warning: It is absolutely critical that you choose the proper certificate templates prior to submitting the request. Certificates for each heavy forwarder should only have the `server` role/purpose defined, while the Universal Forwarder certificate needs to be multi-purpose, with both `server` and `client` roles. 
 
-#2
+![2](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/SSL-PKI/2.PNG)
 
 While we are signed into our certificate server, we will also need to retrieve the public CA of the `Subordinate/Issuing CA` itself, as well as the `Root CA` public cert, and any intermediary CAs in between them in the PKI hierarchy. These will be used to to validate the authenticity of the certificates it will provide us to the clients that our indexer/heavy forwarder will interact with regularly. 
 
 Do this by returning to the `Home` page of the ADCS web portal and choosing to `Download a CA Certificate` 
 
-#3
+![3](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/SSL-PKI/3.png)
 
 Then choose again to `Download CA Certificate` on the following screen:
 
-#4
+![4](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/SSL-PKI/3.png)
 
 > 💣 Ensure you grab the public certificate for both your `Root CA` as well as every subordinate CA in the PKI hierarchy between your Splunk server and the `Root CA`, since we we will need to build a "chain" of concatenated certificates for our internal PKI authentication architecture. 
 
