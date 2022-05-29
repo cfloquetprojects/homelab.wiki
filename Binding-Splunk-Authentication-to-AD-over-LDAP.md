@@ -1,5 +1,7 @@
 ### Introduction:
-
+ - Large organizations strive to adopt a centralized authentication system (usually in the form of Active Directory (AD)) to promote better access control, logging, and cut down on password fatigue. 
+ - While there are a plethora of different authentication options that Splunk offers, we will strictly be covering the integration of Splunk Enterprise authentication with Microsoft AD using LDAPs. 
+ - This will involve the use of TLS certificates from both our `Root` and `Subordinate` certificate authorities, the configuration and deployment of which has been covered in previous guides and will not be included in todays' lab. 
 
 ### Resources:
  - Splunk Docs: [Configure LDAP with Splunk Web](https://docs.splunk.com/Documentation/SplunkCloud/latest/Security/ConfigureLDAPwithSplunkWeb)
