@@ -10,3 +10,14 @@
 
 ### Pre-Flight Check:
 
+### Splunk Authentication Overview:
+ - Splunk has several options for authentication, the one we will be proceeding with configuring today is `Lightweight Domain Access Protocol (LDAP)`, which will tie into our existing AD identity structure for easier more centralized credentialed access management. 
+ - The LDAP configurations for Splunk are stored in two distinct separate files, `authentication.conf` and `authorize.conf`, which can be deployed via an app, or saved within each Splunk Enterprise instance `$SPLUNK_HOME/etc/system/local` folder. 
+   > 💡 For larger deployments, it makes sense to deploy these changes to a fleet of indexers, heavy forwarders, or even search heads by storing these configs in an app which is then pushed from your deployment server, however this will not be covered in today's lab. 
+ - **authentication.conf**:
+    - This file stores the LDAP configuration (including user bind information, target LDAP server, port, etc.)
+ - **authorize.conf**
+    - This file outlines the different roles within the Splunk Enterprise server, and how they will be mapped to different LDAP (AD) users that are usually already defined. 
+
+
+
