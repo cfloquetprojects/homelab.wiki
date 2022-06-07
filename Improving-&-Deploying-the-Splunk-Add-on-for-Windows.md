@@ -2,6 +2,7 @@
 Endpoints are a major concern for any security specialist in the modern-era of remote work and thus remote network access. Today we will be creating custom apps to be distributed by our `deployment server` (which we will cover in a later lab) to various different server classes composed of `Windows` and `Linux` hosts. 
 
 ### Resources:
+- Splunkbase: [Splunk Add-on for Microsoft Windows](https://splunkbase.splunk.com/app/742/)
 
 - [Securing a New Way of Working: Monitoring Those Endpoints](https://www.splunk.com/en_us/blog/security/securing-a-new-way-of-working-monitoring-those-endpoints.html) is a great article that helped me get my footing in the world of endpoint monitoring using `Universal Forwarders`. 
 
