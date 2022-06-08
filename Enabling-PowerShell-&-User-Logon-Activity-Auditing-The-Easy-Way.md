@@ -1,9 +1,25 @@
 ### Introduction 
-[Powershell](https://en.wikipedia.org/wiki/PowerShell) is a tool commonly used by attackers and sysadmins alike to gather information from a specific host or environment, and is built-in to nearly every installation of windows so it's often readily available to be exploited for those already in your network. 
+It's not often we defenders embed tools beloved by our adversaries on systems they wish to compromise, but with such a powerful and prevalent tool, we aren't given much of a choice. [PowerShell](https://en.wikipedia.org/wiki/PowerShell) is a Windows command-line utility commonly used by attackers and sysadmins alike to gather information from a specific host or environment, and often readily available to be exploited for those already in your network. 
 
-That is why today we will be leveraging domain-level group policy objects as well as a `Splunk` universal forwarder to both transcribe and centralize logs from distinct systems on any & all `Powershell` commands. 
+That is why today we will be leveraging domain-level group policy objects as well as a `Splunk Universal Forwarder` to both transcribe and centralize logs from distinct systems on any & all `PowerShell` commands. 
+
+In addition to this, we will also be configuring auditing of all user logon/logoff events to better track authentication events, as well as get alerts for potentially suspicious activity like lockouts. 
 
 This will allow us to have much greater visibility into the movements and intentions of our adversaries and detect them much more quickly before they are able to achieve lateral movement or establish a foothold. 
+
+### Resources
+
+- [Powershell Power Hell: Hunting For Malicious Powershell With Splunk](https://conf.splunk.com/files/2016/slides/powershell-power-hell-hunting-for-malicious-use-of-powershell-with-splunk.pdf)
+
+- Malware Archaeology: [Windows Logging Cheat Sheet](https://static1.squarespace.com/static/552092d5e4b0661088167e5c/t/5c586681f4e1fced3ce1308b/1549297281905/Windows+Logging+Cheat+Sheet_ver_Feb_2019.pdf)
+
+- Splunkbase: [DECRYPT2 App For Splunk](https://splunkbase.splunk.com/app/5565/)
+
+- Splunkbase: [Splunk Add-on for Microsoft Windows](https://splunkbase.splunk.com/app/742/)
+
+ - Splunk Docs: [Admin Manual for Props.conf](https://docs.splunk.com/Documentation/Splunk/8.2.4/Admin/Propsconf)
+
+###
 
 In order for us to truly begin to "win" investigations into `Powershell` usage in our environment, we will need to accomplish the following, all of which will be covered in this lab:
 1. Edit domain-level GPOs to enable logging for the following Event IDs:
@@ -15,16 +31,6 @@ In order for us to truly begin to "win" investigations into `Powershell` usage i
 4. Using `props.conf` and `regex` on the `Indexer/Heavy Forwarder` in order to parse fields. 
 5. Identifying malicious `Powershell` using Splunk 
 6. Create advanced searches which leverage the `DECRYPT2` app (see resources) to decrypt encoded commands.
-
-### Resources
-
-- [Powershell Power Hell: Hunting For Malicious Powershell With Splunk](https://conf.splunk.com/files/2016/slides/powershell-power-hell-hunting-for-malicious-use-of-powershell-with-splunk.pdf)
-
-- Malware Archaeology: [Windows Logging Cheat Sheet](https://static1.squarespace.com/static/552092d5e4b0661088167e5c/t/5c586681f4e1fced3ce1308b/1549297281905/Windows+Logging+Cheat+Sheet_ver_Feb_2019.pdf)
-
-- Splunkbase: [DECRYPT2 App For Splunk](https://splunkbase.splunk.com/app/5565/)
-
- - Splunk Docs: [Admin Manual for Props.conf](https://docs.splunk.com/Documentation/Splunk/8.2.4/Admin/Propsconf)
 
 ### Pre-Flight Check:
 - We will be using essentially two distinct machines in todays lab, but this is built upon previous labs where we have configured `Active Directory`, `Splunk Enterprise`, and other important infrastructure on servers that will not be covered in todays lab. 
