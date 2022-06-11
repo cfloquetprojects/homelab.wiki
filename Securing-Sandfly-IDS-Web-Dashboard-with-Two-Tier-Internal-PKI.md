@@ -5,8 +5,10 @@
    > 💡 If you're wondering what two-tier PKI is, or how to deploy it, I've covered this in a couple different wiki posts, which also have reference links to other great tutorials/guides as well. 
 
 ### Resources:
+ - [Sandfly Support Docs](https://support.sandflysecurity.com/support/home)
+ - [OpenSSL Docs](https://www.openssl.org/docs/)
 
-### Writing CSR Config File:
+### Creating Folder Hierarchy & Writing CSR Config File:
  - While it's possible to use prompts to manually configure a certificate signing request (.CSR) file, I've always thought it was easier to just have a static config (.CNF) file on hand that can be imported into the certificate request generation process using the `-config` flag on the `openssl` command. 
 
 ```
@@ -43,18 +45,9 @@ $ openssl req -new -key ubnt-sandfly01_private.key -out ubnt-sandfly01.csr -conf
 
 $ openssl x509 -in ubnt-sandfly01_pub.cer -inform DER -out ubnt-sandfly01_pub.pem -outform PEM
 
+$ openssl x509 -in subca_pub.cer -inform DER -out subca_pub.pem -outform PEM
+
+$ cat ubnt-sandfly01_pub.pem subca_pub.pem YellowstoneRootCA.pem > sandfly-cert.pem
+
 $ openssl x509 -in YellowstoneRootCA.crt -out YellowstoneRootCA.pem
 
-$ base64 ubnt-sandfly01.cer > ubnt-sandfly01.cer.txt
-
-$ base64 subca_pub.cer > subca_pub.cer.txt
-
-$ base64 ubnt-sandfly01_private.key > ubnt-sandfly01_private.key.txt
-
-### convert all base64 encoded certificates into single line:
-
-$ cat /home/sandfly/certs/ubnt-sandfly01_private.key.txt | tr -d '\n' > ubnt-sandfly01_private.key.txt.line
-
-$ cat /home/sandfly/certs/ubnt-sandfly01.cer.txt | tr -d '\n' > ubnt-sandfly01.cer.txt.line
-
-$ cat /home/sandfly/certs/subca_pub.cer.txt | tr -d '\n' > subca_pub.cer.txt.line
