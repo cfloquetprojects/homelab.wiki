@@ -8,6 +8,12 @@
  - [Sandfly Support Docs](https://support.sandflysecurity.com/support/home)
  - [OpenSSL Docs](https://www.openssl.org/docs/)
 
+### Pre-Flight Check:
+ - As mentioned in the introduction, it's absolutely essential that you have already stood up a two-tier PKI environment for testing. This should consist of an offline `RootCA`, as well as an online `SubCA`, which fields, and issues certificate requests sent to it by local clients and servers. 
+ - Additionally, I will be using commands such as `tree`, and `unzip` which do not come default with the base image of Ubuntu, and can be downloaded using the command below:
+
+`$ sudo apt-get install -y tree zip unzip`
+
 ### Creating Folder Hierarchy & Writing CSR Config File:
  - While it's possible to use prompts to manually configure a certificate signing request (.CSR) file, I've always thought it was easier to just have a static config (.CNF) file on hand that can be imported into the certificate request generation process using the `-config` flag on the `openssl` command. 
 
@@ -39,8 +45,6 @@ $ openssl genrsa -out ubnt-sandfly01_private.key 2048
 
 $ openssl req -new -key ubnt-sandfly01_private.key -out ubnt-sandfly01.csr -config ubnt-sandfly01.cnf
 
-
-
 ### submit CSR to subca and copy back the base64 encoded .cer file, as well as subca_pub.cer
 
 $ openssl x509 -in ubnt-sandfly01_pub.cer -inform DER -out ubnt-sandfly01_pub.pem -outform PEM
@@ -51,3 +55,8 @@ $ cat ubnt-sandfly01_pub.pem subca_pub.pem YellowstoneRootCA.pem > sandfly-cert.
 
 $ openssl x509 -in YellowstoneRootCA.crt -out YellowstoneRootCA.pem
 
+
+
+$ base64 -w0 sandflyCert.pem > sandflyCert.pem.line
+
+$ base64 -w0 ubnt-sandfly01_private.key > ubnt-sandfly01_private.key.line
