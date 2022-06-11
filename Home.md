@@ -56,7 +56,7 @@
 > [Installing & Configuring Zeek on Ubuntu 20.04 (w/ GeoIP Dataset)](https://github.com/cfloquetprojects/homelab/wiki/Install-Zeek-on-Ubuntu-20.04-(w---GeoIP-Data))
 
 **Sandfly Agentless IDS for Linux**
-> []()
+> [Deploying Sandfly IDS Server on Ubuntu 20.04 and AL2](https://github.com/cfloquetprojects/homelab/wiki/Deploying-Sandfly-IDS-Server-on-Ubuntu-20.04-and-AL2)
 
 > []()
 
