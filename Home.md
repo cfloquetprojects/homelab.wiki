@@ -55,6 +55,11 @@
 
 > [Installing & Configuring Zeek on Ubuntu 20.04 (w/ GeoIP Dataset)](https://github.com/cfloquetprojects/homelab/wiki/Install-Zeek-on-Ubuntu-20.04-(w---GeoIP-Data))
 
+**Sandfly Agentless IDS for Linux**
+> []()
+
+> []()
+
 **DNS Ad-Blocking with Pi-Hole:**
 > [Install & Configure Pi-Hole on Ubuntu 20.04 Core](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Pi-Hole-on-Ubuntu-20.04)
 
