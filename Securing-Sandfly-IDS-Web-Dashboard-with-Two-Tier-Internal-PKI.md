@@ -10,11 +10,19 @@
 
 ### Pre-Flight Check:
  - As mentioned in the introduction, it's absolutely essential that you have already stood up a two-tier PKI environment for testing. This should consist of an offline `RootCA`, as well as an online `SubCA`, which fields, and issues certificate requests sent to it by local clients and servers. 
- - Additionally, I will be using commands such as `tree`, and `unzip` which do not come default with the base image of Ubuntu, and can be downloaded using the command below:
+ - Additionally, I will be using commands such as `tree`, and `unzip` which do not come default with the base image of Ubuntu, and can be downloaded as the root user of the Sandfly server with the command below:
 
-`$ sudo apt-get install -y tree zip unzip`
+`# apt-get install -y tree zip unzip`
+
+ - It's also important to have Sandfly already installed on the host, with a `sandfly` user created with permissions to execute docker commands (e.g: member of the `docker` group)
 
 ### Creating Folder Hierarchy & Writing CSR Config File:
+ - First things first, for organization purposes and to better visualize the different required files later on, let's create a folder hierarchy to store our respective certificate, config, request, and private key files. 
+
+```
+$ mkdir -p sandfly-certs/{requests,certs,keys,config}
+```
+
  - While it's possible to use prompts to manually configure a certificate signing request (.CSR) file, I've always thought it was easier to just have a static config (.CNF) file on hand that can be imported into the certificate request generation process using the `-config` flag on the `openssl` command. 
 
 ```
