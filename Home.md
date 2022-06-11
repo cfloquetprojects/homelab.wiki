@@ -58,7 +58,7 @@
 **Sandfly Agentless IDS for Linux**
 > [Deploying Sandfly IDS Server on Ubuntu 20.04 and AL2](https://github.com/cfloquetprojects/homelab/wiki/Deploying-Sandfly-IDS-Server-on-Ubuntu-20.04-and-AL2)
 
-> []()
+> [Securing Sandfly IDS Web Dashboard with Two Tier Internal PKI](https://github.com/cfloquetprojects/homelab/wiki/Securing-Sandfly-IDS-Web-Dashboard-with-Two-Tier-Internal-PKI)
 
 **DNS Ad-Blocking with Pi-Hole:**
 > [Install & Configure Pi-Hole on Ubuntu 20.04 Core](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Pi-Hole-on-Ubuntu-20.04)
