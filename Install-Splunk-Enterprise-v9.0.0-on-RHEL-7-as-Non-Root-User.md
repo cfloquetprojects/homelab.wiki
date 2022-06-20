@@ -106,8 +106,34 @@ $ whoami
 splunk
 $ tar -xvzf splunk-9.0.0-x86_64.tgz -C /opt
 ```
-### Hardening Splunk Enterprise Instance
+### Hardening Splunk Enterprise v9.0 Instance
+ - We will be using a static `server.conf` file to disable our `splunkd` service from listening on port `8089/tcp`, since this is only necessary for deployment servers. We will do this by essentially overriding this default setting and configuring Splunk to just bind to our local loopback interface. 
+   > 💣 Keep in mind if you are configuring this setting on a deployment server **you will break critical functionality**, this should only be done on heavy/universal forwarders. 
 
+```
+[httpServer]
+disableDefaultPort = true
+
+[httpServerListener:127.0.0.1:8089]
+ssl = true
+```
+
+- Now that we have our `splunkd` listening issue resolved, we can start and enable `firewalld` on our server and create some firewall rules to allow for web access to our Splunk application. 
+  > 💡 If you are configuring a deployment server here, make sure you enable either `8089/tcp` or a different port dedicated for fielding `splunkd` communications from clients. 
+
+```
+$ sudo firewall-cmd --set-default-zone=public
+$ sudo firewall-cmd --add-service=https --permanent
+```
+
+Lastly, we can add a rule that redirects normal HTTPS traffic to the necessary 8000 socket used for Splunk web, which cleans things up a bit for the user on the client side of things. 
+
+```
+$ sudo firewall-cmd --zone=public --add-forward- port=443:proto=tcp:toport=8000 --permanent
+$ sudo firewall-cmd --reload
+```
+
+At this point after a `reboot` you should be all set to run and manage Splunk enterprise from your non-root `splunk` account, and access the web dashboard from `https://yourSplunkServerDN.domain.com:8000`
 
 ### Complete Installation of Splunk
 - Navigate to the installation directory (`/opt/splunk`) and execute the following commands as `splunk` to complete the installation. This will require you to define the login credentials for the local splunk application administrator, which should be stored in a secure location after the initial installation.
