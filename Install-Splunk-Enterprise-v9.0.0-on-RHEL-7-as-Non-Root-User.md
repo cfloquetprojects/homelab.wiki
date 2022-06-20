@@ -1,7 +1,11 @@
 ### Introduction
- - Today we will be using a free Splunk enterprise instance as a primary heavy forwarder in an example enterprise logging environment. Later labs will cover the use of custom APIs, integrations, and apps that we will implement to achieve more value from these tools. 
+ - On June 16th, 2022 Splunk disclosed a nasty vulnerability (CVE-2022-32158) affecting all existing Splunk Enterprise Deployment Servers (prior to the most recently version v9.0.0) which could be used to execute arbitrary code on any & all clients connecting to vulnerable assets, fetching a [CVSS Meta Temp Score of 8.3](https://vuldb.com/?id.202139) by VulnDB. 
 
- - We will be performing the initial installation steps for `Splunk` as a dedicated `splunk` user, rather than running through the commands using the `root` account. Installing any third party program onto a linux machine as a root user should always be considered very carefully from a security perspective, if not outright disallowed.  
+ - The [security advisory](https://www.splunk.com/en_us/product-security/announcements/svd-2022-0608.html) by Splunk states that the only mitigation/fix is to upgrade Splunk Enterprise deployment servers to `v9.0.0` or higher immediately. 
+
+ - In light of this disappointing news, I have decided to update my article on installing Splunk Enterprise to exclusively reflect the configs for `v9.0.0`, since prior versions will fall out of use soon as more vulnerabilities are disclosed. Later labs will cover the use of custom APIs, integrations, and apps that we will implement to achieve more value from these tools. 
+
+ - We will be performing the initial installation steps for `Splunk` as a dedicated `splunk` user, rather than running through the commands using the `root` account. Installing any third party program onto a Linux machine as a `root` user should always be considered very carefully from a security perspective, if not outright disallowed.  
 
 ### Pre-Flight Check
  > 💡 We will be registering our host for updates, so ensure you have created a valid [Red Hat Developer Account](https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/registrations?client_id=rhd-web&redirect_uri=https%3A%2F%2Fdevelopers.redhat.com&state=3f6b0055-5ecb-4291-b0d4-2d44693ee41e&response_mode=fragment&response_type=code&scope=openid&nonce=2a42f4ef-ef32-476b-8fe6-85d4be794d86), which is not only free, but includes up to 16 different licenses for personal use, which is more than enough for us to get by in our lab environment. 
@@ -16,8 +20,13 @@
 ```
 
 - Now that we have our host registered, we can update our system using `yum -y update`, and while it's updating make sure you read on about creating a Splunk.com account for downloading the free enterprise installer. 
+> 💡 I've also included an install command for utilities we will be using later in this guide, these are explicitly required for the installation of Splunk, but helpful nevertheless. 
 
-`# yum -y update`
+```
+# yum -y update
+# yum -y upgrade
+# yum install -y zip unzip wget tree 
+```
 
 - While we are still `root` user, it's important that we create our designated `splunk` user, and use the `setfacl` to set our Splunk installation directory access controls (`/opt/splunk`):
 
@@ -29,7 +38,7 @@
 
 > 💡 It'd also be a good idea to create your own Splunk.com account using their [Get Started](https://www.splunk.com/page/sign_up?redirecturl=https://www.splunk.com/en_us/download/splunk-cloud.html) page, this will allow us to obtain links to the latest free version of `Splunk Enterprise`. 
 
-- As of this writing, the current version of `Splunk Enterprise` is v8.2.4, however you should use your newly created Splunk.com account to check out their [free download](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE) for `Splunk Enterprise`, or follow the command-line installation I will walk through below.
+- As of this writing, the current version of `Splunk Enterprise` is v9.0.0, however you should use your newly created Splunk.com account to check out their [free download](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE) for `Splunk Enterprise`, or follow the command-line installation I will walk through below.
 
 ### Installing Python v3.8 using Subscription Manager:
  - We need to be `root` to use `subscription-manager` to enable the correct repo before installing `Python v3.8`
@@ -70,15 +79,15 @@ PS> scp -r SplunkDLComp.zip user@splunkHWF01:
 ```
 
 **Using `wget` to fetch .tgz from Splunk Website:**
- - The slightly easier but less secure (since we will be installing wget onto this system) is simply installing and using `wget` to grab the latest version (as of writing v8.2.3) to install on the host:
+ - The slightly easier but less secure (since we will be installing wget onto this system) is simply installing and using `wget` to grab the latest version (as of writing v9.0.0) to install on the host:
 
 `# yum -y install wget `
 
-- Now we can use `wget` to pull down a specific version of Splunk defined within the URL, ensure this is the latest version for Splunk Enterprise by checking the [download page here](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE), as of this writing the version is v8.2.4, so the command for that version is as follows:
+- Now we can use `wget` to pull down a specific version of Splunk defined within the URL, ensure this is the latest version for Splunk Enterprise by checking the [download page here](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE), as of this writing the version is v9.0.0, so the command for that version is as follows:
 
 ```
 # sudo su - splunk
-$ wget -O splunk-8.2.4.tgz 'https://download.splunk.com/products/splunk/releases/8.2.4/linux/splunk-8.2.4-87e2dda940d1-Linux-x86_64.tgz'
+$ wget -O splunk-9.0.0.tgz 'https://download.splunk.com/products/splunk/releases/9.0.0/linux/splunk-9.0.0-87e2dda940d1-Linux-x86_64.tgz'
 ```
 
 > 💡 It's a good idea to download the MD5 checksum from Splunk's website as well for the specific version you downloaded, and check it against the MD5 of the `.tgz` file that you retrieved using `wget`, this can be done by viewing the MD5 hash of the `.tgz` using `md5sum`, as shown below:
