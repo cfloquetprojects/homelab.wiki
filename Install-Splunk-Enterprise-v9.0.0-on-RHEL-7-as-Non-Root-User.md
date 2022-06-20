@@ -11,6 +11,7 @@
  - [Splunk Enterprise Download](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE)
  - Aplura: [Securing Splunk Cheat Sheet](https://www.aplura.com/assets/pdf/securing-splunk-cheatsheet.pdf)
  - Splunk Docs: [Upgrade to Splunk Enterprise v9.0 on UNIX](https://docs.splunk.com/Documentation/Splunk/9.0.0/Installation/UpgradeonUNIX)
+ - Splunk .conf20: [Hardened Splunk: Crash Course in Making Splunk Environments More Secure](https://conf.splunk.com/files/2020/slides/TRU1537C.pdf)
 
 ### Pre-Flight Check
  > 💡 We will be registering our host for updates, so ensure you have created a valid [Red Hat Developer Account](https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/registrations?client_id=rhd-web&redirect_uri=https%3A%2F%2Fdevelopers.redhat.com&state=3f6b0055-5ecb-4291-b0d4-2d44693ee41e&response_mode=fragment&response_type=code&scope=openid&nonce=2a42f4ef-ef32-476b-8fe6-85d4be794d86), which is not only free, but includes up to 16 different licenses for personal use, which is more than enough for us to get by in our lab environment. 
