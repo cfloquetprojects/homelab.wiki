@@ -7,6 +7,11 @@
 
  - We will be performing the initial installation steps for `Splunk` as a dedicated `splunk` user, rather than running through the commands using the `root` account. Installing any third party program onto a Linux machine as a `root` user should always be considered very carefully from a security perspective, if not outright disallowed.  
 
+### Resources:
+ - [Splunk Enterprise Download](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE)
+ - Aplura: [Securing Splunk Cheat Sheet](https://www.aplura.com/assets/pdf/securing-splunk-cheatsheet.pdf)
+ - Splunk Docs: [Upgrade to Splunk Enterprise v9.0 on UNIX](https://docs.splunk.com/Documentation/Splunk/9.0.0/Installation/UpgradeonUNIX)
+
 ### Pre-Flight Check
  > 💡 We will be registering our host for updates, so ensure you have created a valid [Red Hat Developer Account](https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/registrations?client_id=rhd-web&redirect_uri=https%3A%2F%2Fdevelopers.redhat.com&state=3f6b0055-5ecb-4291-b0d4-2d44693ee41e&response_mode=fragment&response_type=code&scope=openid&nonce=2a42f4ef-ef32-476b-8fe6-85d4be794d86), which is not only free, but includes up to 16 different licenses for personal use, which is more than enough for us to get by in our lab environment. 
 
@@ -100,8 +105,11 @@ $ whoami
 splunk
 $ tar -xvzf splunk-9.0.0-x86_64.tgz -C /opt
 ```
+### Hardening Splunk Enterprise Instance
 
-- Once it has finished extracting, navigate to the installation directory (`/opt/splunk`) and execute the following commands as `splunk` to complete the installation. This will require you to define the login credentials for the local splunk application administrator, which should be stored in a secure location after the initial installation.
+
+### Complete Installation of Splunk
+- Navigate to the installation directory (`/opt/splunk`) and execute the following commands as `splunk` to complete the installation. This will require you to define the login credentials for the local splunk application administrator, which should be stored in a secure location after the initial installation.
 
 ```
 $ cd /opt/splunk/bin
@@ -125,22 +133,7 @@ Our second to last action as the `root` user is to enable Splunk to start on boo
 # /opt/splunk/bin/splunk enable boot-start -user splunk
 ```
 
-Now finally we can start and enable `firewalld` on our server and create some firewall rules to allow for web access to our Splunk application. 
 
-```
-$ sudo firewall-cmd --set-default-zone=public
-$ sudo firewall-cmd --add-port=8000/tcp --permanent
-$ sudo firewall-cmd --add-service=https --permanent
-```
-
-Lastly, we can add a rule that redirects normal HTTPS traffic to the necessary 8000 socket used for Splunk web, which cleans things up a bit for the user on the client side of things. 
-
-```
-$ sudo firewall-cmd --zone=public --add-forward- port=443:proto=tcp:toport=8000 --permanent
-$ sudo firewall-cmd --reload
-```
-
-At this point after a `reboot` you should be all set to run and manage Splunk enterprise from your non-root `splunk` account, and access the web dashboard from `https://yourSplunkServerDN.domain.com:8000`
 
 
 
