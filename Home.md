@@ -38,7 +38,7 @@
 
 ### Security & Monitoring:
 **Splunk Enterprise:**
-> [Install Splunk Enterprise on RHEL 7 as Non-Root User](https://github.com/cfloquetprojects/homelab/wiki/Install-Splunk-Enterprise-on-RHEL-7-as-Non-Root-User)
+> [Install Splunk Enterprise v9.0.0 on RHEL 7 as Non-Root User](https://github.com/cfloquetprojects/homelab/wiki/Install-Splunk-Enterprise-v9.0.0-on-RHEL-7-as-Non-Root-User)
 
 > [Install Splunk Universal Forwarder on Linux](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux)
 
