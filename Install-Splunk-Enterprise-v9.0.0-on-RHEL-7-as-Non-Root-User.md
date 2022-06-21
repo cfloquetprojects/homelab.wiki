@@ -104,12 +104,22 @@ $ tar -xvzf splunk-9.0.0-x86_64.tgz -C /opt
 ```
 
 
-### Complete Installation of Splunk
+### Begin Installation of Splunk Enterprise
 - Navigate to the installation directory (`/opt/splunk`) and execute the following commands as `splunk` to complete the installation. This will require you to define the login credentials for the local splunk application administrator, which should be stored in a secure location after the initial installation.
 
 ```
 $ cd /opt/splunk/bin
 $ ./splunk ftr --no-prompt --accept-license 
+```
+
+### Generating Splunk Enterprise Admin Credential Set
+ - Since we opted not to manually create a credential set, we should do that now using the `openssl` utility built into our newly installed Splunk Enterprise `cmd` feature. 
+
+`$ /opt/splunk/bin/splunk cmd openssl rand -base64 12`
+
+
+### Completing Installation of Splunk Enterprise v9.0
+```
 $ ./splunk start
 $ ./splunk status
 ```
