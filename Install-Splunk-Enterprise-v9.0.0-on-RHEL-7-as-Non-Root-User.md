@@ -122,25 +122,28 @@ $ echo -e "[user_info]\nUSERNAME = spladmin\nPASSWORD = $complexPW" > /opt/splun
 ```
 
 ### Completing Installation of Splunk Enterprise v9.0
-```
-$ ./splunk start
-$ ./splunk status
-```
-
-- Now that we have confirmed a working install of `Splunk Enterprise`, let's go back and walk back our permissions for the entire `/opt` directory, which is overly permissive now that we already have permissions just for `/opt/splunk`
+ - Before we go any further, let's go back and walk back our permissions for the entire `/opt` directory, which is overly permissive now that we already have permissions just for `/opt/splunk` since that user extracted the file there. 
 
 ```
-$ ./splunk stop
 $ sudo -i
 # setfacl -x u:splunk /opt
 # getfacl /opt
 ```
 
-Our second to last action as the `root` user is to enable Splunk to start on boot under our `splunk` user:
+ - Our last action as the `root` user is to enable Splunk to start on boot under our `splunk` user:
 
 ```
 # /opt/splunk/bin/splunk enable boot-start -user splunk
 ```
+
+- Now that we have enabled boot start and corrected the permissions for our installation directory, let's confirm a working install of `Splunk Enterprise v9.0` by issuing the following commands within `$SPLUNK_HOME/bin/`:
+
+```
+$ ./splunk start
+$ ./splunk status
+```
+
+
 
 ### Hardening Splunk Enterprise v9.0 Instance
  - We will be using a static `server.conf` file to disable our `splunkd` service from listening on port `8089/tcp`, since this is only necessary for deployment servers. We will do this by essentially overriding this default setting and configuring Splunk to just bind to our local loopback interface. 
