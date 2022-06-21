@@ -114,9 +114,12 @@ $ ./splunk ftr --no-prompt --accept-license
 
 ### Generating Splunk Enterprise Admin Credential Set
  - Since we opted not to manually create a credential set, we should do that now using the `openssl` utility built into our newly installed Splunk Enterprise `cmd` feature. 
+  > 💡 Generating the Splunk Enterprise admin credential set using `user-seed.conf` is currently the most secure way of creating privileged credentials. Other methods often introduce security risks in the form of accessing command-line history, or even process output. 
 
-`$ /opt/splunk/bin/splunk cmd openssl rand -base64 12`
-
+```
+$ complexPW=$(/opt/splunk/bin/splunk cmd openssl rand -base64 12)
+$ echo -e "[user_info]\nUSERNAME = spladmin\nPASSWORD = $complexPW" > /opt/splunk/etc/system/local/user-seed.conf
+```
 
 ### Completing Installation of Splunk Enterprise v9.0
 ```
@@ -168,9 +171,5 @@ $ sudo firewall-cmd --reload
 
 At this point after a `reboot` you should be all set to run and manage Splunk enterprise from your non-root `splunk` account, and access the web dashboard from `https://yourSplunkServerDN.domain.com:8000`
 
-
-
-
-
-
+  > 💡 In future labs, we will investigate using our established two-tier PKI infrastructure in order to better secure the communications between the different pieces of our Splunk infrastructure, namely Universal/Heavy Forwarders and Deployment Servers.  
 
