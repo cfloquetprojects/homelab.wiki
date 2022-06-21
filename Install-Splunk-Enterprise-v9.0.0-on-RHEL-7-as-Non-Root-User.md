@@ -85,11 +85,7 @@ PS> scp -r SplunkDLComp.zip user@splunkHWF01:
 ```
 
 **Using `wget` to fetch .tgz from Splunk Website:**
- - The slightly easier but less secure (since we will be installing wget onto this system) is simply installing and using `wget` to grab the latest version (as of writing v9.0.0) to install on the host:
-
-`# yum -y install wget `
-
-- Now we can use `wget` to pull down a specific version of Splunk defined within the URL, ensure this is the latest version for Splunk Enterprise by checking the [download page here](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE), as of this writing the version is v9.0.0, so the command for that version is as follows:
+- We can use `wget` to pull down a specific version of Splunk defined within the URL, ensure this is the latest version for Splunk Enterprise by checking the [download page here](https://www.splunk.com/en_us/download/splunk-enterprise.html?utm_campaign=google_amer_en_search_brand&utm_source=google&utm_medium=cpc&utm_content=Splunk_Enterprise_Demo&utm_term=splunk%20enterprise%20download&_bk=splunk%20enterprise%20download&_bt=439715964910&_bm=p&_bn=g&_bg=43997960527&device=c&gclid=EAIaIQobChMIk9jfrc3N9AIV9MmUCR3iJghrEAAYASAAEgIlaPD_BwE), as of this writing the version is v9.0.0, so the command for that version is as follows:
 
 ```
 # sudo su - splunk
@@ -140,7 +136,7 @@ At this point after a `reboot` you should be all set to run and manage Splunk en
 
 ```
 $ cd /opt/splunk/bin
-$ ./splunk ftr --accept-license
+$ ./splunk ftr --no-prompt --accept-license 
 $ ./splunk start
 $ ./splunk status
 ```
