@@ -41,4 +41,10 @@ Make sure you have an `indexer` or `heavy forwarder` configured to listening for
 
 ### Configuring Domain-Level GPOs for Powershell Audit & Logging:
 
+`PS> $basePath = 'HKLM:\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging'`
+
+
+`PS> Set-ItemProperty $basePath -Name EnableScriptBlockLogging -Value "1"`
+
+
 <to be continued..>
