@@ -11,6 +11,8 @@ This will allow us to have much greater visibility into the movements and intent
 
 - [Powershell Power Hell: Hunting For Malicious Powershell With Splunk](https://conf.splunk.com/files/2016/slides/powershell-power-hell-hunting-for-malicious-use-of-powershell-with-splunk.pdf)
 
+- Mandiant Threat Research: [Greater Visibility Through Powershell Logging](https://www.mandiant.com/resources/greater-visibilityt)
+
 - Malware Archaeology: [Windows Logging Cheat Sheet](https://static1.squarespace.com/static/552092d5e4b0661088167e5c/t/5c586681f4e1fced3ce1308b/1549297281905/Windows+Logging+Cheat+Sheet_ver_Feb_2019.pdf)
 
 - Splunkbase: [DECRYPT2 App For Splunk](https://splunkbase.splunk.com/app/5565/)
