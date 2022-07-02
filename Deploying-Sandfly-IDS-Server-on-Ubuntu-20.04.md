@@ -3,11 +3,9 @@ Today we will be deploying an agentless intrusion detection system (IDS) built f
 
 Sandfly has an intuitive web interface which, in later guides we will be adding SSL (using certs from our existing ADCS PKI setup) to in order to secure it a bit further, but for now this will not be covered in todays tutorial. 
 
-[Amazon Linux 2](https://aws.amazon.com/amazon-linux-2/?amazon-linux-whats-new.sort-by=item.additionalFields.postDateTime&amazon-linux-whats-new.sort-order=desc) is based on the long time enterprise staple of Red Hat Enterprise Linux (RHEL), but is essentially free to download and use in your own environment, as well as running in AWS ECS, aside from the normal costs of operating an EC2 instance, that is. 
-
 [Ubuntu](https://ubuntu.com/) has been the bedrock for many servers for many years given that it is open-source, and rather stable while being extremely compatible/flexible. In this case we will be using `Ubuntu v20.04 LTS` given it has support until 2030. 
 
-I will be showing how to install `Docker` as well as `Sandfly IDS` on both types of systems using their maximum security [installation architecture guide](https://support.sandflysecurity.com/support/solutions/articles/72000078450-standard-security-vs-maximum-security-install) in a series of tutorials going forward, since I've found `Sandfly IDS` to be a remarkably useful and effective tool for any investigator/engineer tasked with monitoring/maintaining the security of Linux systems. 
+I will be showing how to install `Docker` as well as `Sandfly IDS` (both the `server` and `scanning` instances) on `Ubuntu 20.04` using their maximum security [installation architecture guide](https://support.sandflysecurity.com/support/solutions/articles/72000078450-standard-security-vs-maximum-security-install) in a series of tutorials going forward, since I've found `Sandfly IDS` to be a remarkably useful and effective tool for any investigator/engineer tasked with monitoring/maintaining the security of Linux systems. 
 
 ### Resources:
  - [Sandfly Installation Docs](https://support.sandflysecurity.com/support/solutions/folders/72000044380)
@@ -19,6 +17,8 @@ I will be showing how to install `Docker` as well as `Sandfly IDS` on both types
  - [AWS Docs: Installing Docker on ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html)
 
 ### Pre-flight Check:
+- Check out the latest releases of `Sandfly IDS` over on their [GitHub Releases Page], the version that I will be downloading and installing today is `v3.3.0`, but make sure you grab whatever the latest one is whenever you're doing this on your own. 
+
 - Ensure that both `Ubuntu` hosts have been networked with static IPv4 addresses within your internal lab environment, if you have a DHCP server with reservations created thats terrific, but if not you can set your static IPv4 address for `Ubuntu` using the `/etc/netplan/*.yaml` file. 
 
 - Make sure that your host that will be acting as your server has a **resolveable DNS entry in your local DNS server**, this will play a role in the `Sandfly IDS` installation process, as well as is good practice for private networks. 
@@ -63,9 +63,11 @@ $ sudo ufw allow http
 $ sudo ufw allow 5673/tcp
 ```
 
+### Installing Docker on both Server & Scanning Nodes:
 
-### Installing Sandfly IDS:
+### Installing Sandfly Server Node:
 
 
+### Installing Sandfly Scanning Node
 
 
