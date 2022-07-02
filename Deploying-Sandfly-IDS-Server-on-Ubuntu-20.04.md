@@ -33,7 +33,8 @@ $ sudo apt-get -y upgrade
 ```
 
 ### Preparing `Ubuntu v20.04` Instances for Installation:
- - As a matter of preference, we will be installing both `net-tools` as well a `firewalld` to both apply firewall rules as well as manage listening connections and confirm our containers are working properly. 
+ - As a matter of preference, I will be installing both `net-tools` as well a `firewalld` to both apply firewall rules as well as manage listening connections and confirm our containers are working properly. 
+> 💡 If you prefer to use the `Ubuntu` native tool `ufw` (uncomplicated firewall), that will work just as well for this lab, both of these tools are essentially wrappers for `iptables`, but I will only be including commands for `firewalld` in this lab guide.  
 
 `$  sudo yum install -y net-tools firewalld`
 
@@ -46,8 +47,6 @@ $ sudo usermod -aG docker sandfly
 ```
 
 ### Setting Firewall Rules for Web Access and REST API:
-Since `ufw` is built into `Ubuntu`, we will be using that for simple firewalling at the localhost. 
-
 Below are shown the commands to install/enable firewalls on `Ubuntu` using the native `ufw` utility, which you will again need to run as a user with `sudoer` privileges:
 > 💡 The port 5673/tcp that we will be enabling is for the [RabbitMQ](https://www.rabbitmq.com/) messaging protocol (AMQP) that `Sandfly` nodes use to communicate back to our central server. 
 
