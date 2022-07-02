@@ -32,7 +32,7 @@ $ sudo apt-get -y update
 $ sudo apt-get -y upgrade
 ```
 
-### Preparing `Ubuntu v20.04` Instances for Installation:
+### Preparing Ubuntu v20.04 Instances for Installation:
  - As a matter of preference, I will be installing both `net-tools` as well a `firewalld` to both apply firewall rules as well as manage listening connections and confirm our containers are working properly. 
 > 💡 If you prefer to use the `Ubuntu` native tool `ufw` (uncomplicated firewall), that will work just as well for this lab, both of these tools are essentially wrappers for `iptables`, but I will only be including commands for `firewalld` in this lab guide.  
 
