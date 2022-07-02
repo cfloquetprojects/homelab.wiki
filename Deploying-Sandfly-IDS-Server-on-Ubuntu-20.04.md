@@ -14,18 +14,18 @@ I will be showing how to install `Docker` as well as `Sandfly IDS` (both the `se
 
  - [Sandfly GitHub](https://github.com/sandflysecurity)
 
- - [AWS Docs: Installing Docker on ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html)
+ - Wiki: [Installing Docker Engine on Ubuntu v20.04](https://github.com/cfloquetprojects/homelab/wiki/Install-Docker-Engine-on-Ubuntu-20.04-Core-LTS)
 
 ### Pre-flight Check:
 - Check out the latest releases of `Sandfly IDS` over on their [GitHub Releases Page], the version that I will be downloading and installing today is `v3.3.0`, but make sure you grab whatever the latest one is whenever you're doing this on your own. 
 
 - Ensure that both `Ubuntu` hosts have been networked with static IPv4 addresses within your internal lab environment, if you have a DHCP server with reservations created thats terrific, but if not you can set your static IPv4 address for `Ubuntu` using the `/etc/netplan/*.yaml` file. 
 
-- Make sure that your host that will be acting as your server has a **resolveable DNS entry in your local DNS server**, this will play a role in the `Sandfly IDS` installation process, as well as is good practice for private networks. 
+- Make sure that your host that will be acting as your server has a **resolvable DNS entry in your local DNS server**, this will play a role in the `Sandfly IDS` installation process, as well as is good practice for private networks. 
 
 - It's a good idea to get Sandflys' 12-month free [starter license](https://www.sandflysecurity.com/get-sandfly/#plan-starter), since it is free for up to 500 hosts which well exceeds the volume of our lab environment. 
 
-- Prior to moving onto the guide, make sure you have retrieved the latest packages from their respective distributors with the following:
+- Prior to moving onto the guide, make sure you have retrieved the latest packages for your `Ubuntu` hosts with the following:
 
 ```
 $ sudo apt-get -y update
@@ -33,11 +33,7 @@ $ sudo apt-get -y upgrade
 ```
 
 ### Installing Docker on Ubuntu 20.04:
-The first step is to install `Docker` on the system that will be acting as our server within the server/scanning node architecture that I referred to earlier. 
-
-Log into your `Ubuntu` instance as a user with `sudoer` privileges, we will be creating a `sandfly` user to add to the `docker` group to perform the installation without `sudoer` privileges but for the initial installation we will need them. 
-
-`$  sudo amazon-linux-extras install docker`
+ - At risk of repeating myself, 
 
 Next, as a matter of convenience, we will be installing both `net-tools` as well a `firewalld` to both apply firewall rules as well as manage listening connections and confirm our containers are working properly. 
 
@@ -63,7 +59,9 @@ $ sudo ufw allow http
 $ sudo ufw allow 5673/tcp
 ```
 
-### Installing Docker on both Server & Scanning Nodes:
+### Installing Docker on Server & Scanning Nodes:
+ - At risk of repeating my own self-plug, we can actually follow a [guide I wrote earlier on](https://github.com/cfloquetprojects/homelab/wiki/Install-Docker-Engine-on-Ubuntu-20.04-Core-LTS) for installing `Docker Engine` on both of our `Ubuntu v20.04` instances. 
+   > 💡 If you would prefer the official documentation from Docker Docs that can be [found here](https://docs.docker.com/engine/install/ubuntu/)
 
 ### Installing Sandfly Server Node:
 
