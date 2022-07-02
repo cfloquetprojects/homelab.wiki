@@ -36,7 +36,7 @@ $ sudo apt-get -y upgrade
  - As a matter of preference, I will be installing both `net-tools` as well a `firewalld` to both apply firewall rules as well as manage listening connections and confirm our containers are working properly. 
 > 💡 If you prefer to use the `Ubuntu` native tool `ufw` (uncomplicated firewall), that will work just as well for this lab, both of these tools are essentially wrappers for `iptables`, but I will only be including commands for `firewalld` in this lab guide.  
 
-`$  sudo yum install -y net-tools firewalld`
+`$ sudo apt-get install -y net-tools firewalld`
 
  - Now we will create our `sandfly` user and add them to the `docker` group in order for them to be able to run and manage the containers that will be used to run `Sandfly IDS`. 
 > 💣 Rather than using the `useradd` command here, we will be using `adduser` since it automatically creates home directories for the users we add.   
@@ -47,9 +47,12 @@ $ sudo usermod -aG docker sandfly
 ```
 
 ### Setting Firewall Rules for Web Access and REST API:
-Below are shown the commands to install/enable firewalls on `Ubuntu` using the native `ufw` utility, which you will again need to run as a user with `sudoer` privileges:
+ - Since we already installed `net-tools` as well as the `firewalld` utility in the earlier section, let's put them to use by locking down our node to only allow necessary traffic and ports during operation. 
 > 💡 The port 5673/tcp that we will be enabling is for the [RabbitMQ](https://www.rabbitmq.com/) messaging protocol (AMQP) that `Sandfly` nodes use to communicate back to our central server. 
 
+```
+$ sudo firewall-cmd --remove-service=dhcpv6-client --permanent
+$ sudo firewall-cmd 
 
 
 ### Installing Docker on Server & Scanning Nodes:
