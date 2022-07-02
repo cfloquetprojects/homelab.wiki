@@ -19,9 +19,7 @@ I will be showing how to install `Docker` as well as `Sandfly IDS` on both types
  - [AWS Docs: Installing Docker on ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html)
 
 ### Pre-flight Check:
-- I will be showing instructions for both `AL2` as well as `Ubuntu v20.04` operating systems, but technically you only will need two hosts of a one or the other, and only one for what we will be doing in todays lab. 
-
-- Ensure that both hosts have been networked with static IPv4 addresses within your internal lab environment, if you have a DHCP server with reservations created thats terrific, but if not you can set your static IPv4 address for `Ubuntu` using the `/etc/netplan/*.yaml` file and for `AL2` I used [cloud-inits docs](https://cloudinit.readthedocs.io/en/latest/topics/network-config-format-v1.html#network-config-v1) to set a static IP within `/etc/cloud/cloud.cfg.d/99_onprem.cfg`. 
+- Ensure that both `Ubuntu` hosts have been networked with static IPv4 addresses within your internal lab environment, if you have a DHCP server with reservations created thats terrific, but if not you can set your static IPv4 address for `Ubuntu` using the `/etc/netplan/*.yaml` file. 
 
 - Make sure that your host that will be acting as your server has a **resolveable DNS entry in your local DNS server**, this will play a role in the `Sandfly IDS` installation process, as well as is good practice for private networks. 
 
@@ -29,19 +27,15 @@ I will be showing how to install `Docker` as well as `Sandfly IDS` on both types
 
 - Prior to moving onto the guide, make sure you have retrieved the latest packages from their respective distributors with the following:
 
-**AL2:**  
-`$ sudo yum -y update`
-
-**Ubuntu:**
 ```
 $ sudo apt-get -y update
 $ sudo apt-get -y upgrade
 ```
 
-### Installing Docker on AL2 and Ubuntu 20.04:
+### Installing Docker on Ubuntu 20.04:
 The first step is to install `Docker` on the system that will be acting as our server within the server/scanning node architecture that I referred to earlier. 
 
-Log into your AL2/Ubuntu instance as a user with `sudoer` privileges, we will be creating a `sandfly` user to add to the `docker` group to perform the installation without `sudoer` privileges but for the initial installation we will need them. 
+Log into your `Ubuntu` instance as a user with `sudoer` privileges, we will be creating a `sandfly` user to add to the `docker` group to perform the installation without `sudoer` privileges but for the initial installation we will need them. 
 
 `$  sudo amazon-linux-extras install docker`
 
@@ -57,22 +51,11 @@ $ sudo usermod -aG docker sandfly
 ```
 
 ### Setting Firewall Rules for Web Access and REST API:
-Since `ufw` is built into `Ubuntu`, we will be using that for simple firewalling, whereas on `AL2` we will be using the more complex but far more robust `firewalld`. 
+Since `ufw` is built into `Ubuntu`, we will be using that for simple firewalling at the localhost. 
 
-Below are shown the commands to install/enable firewalls on their respective distributions, which you will again need to run as a user with `sudoer` privileges:
+Below are shown the commands to install/enable firewalls on `Ubuntu` using the native `ufw` utility, which you will again need to run as a user with `sudoer` privileges:
 > 💡 The port 5673/tcp that we will be enabling is for the [RabbitMQ](https://www.rabbitmq.com/) messaging protocol (AMQP) that `Sandfly` nodes use to communicate back to our central server. 
 
- **AL2:**
-```
-$ sudo yum -y install firewalld
-$ sudo firewall-cmd --add-service=https --permanent
-$ sudo firewall-cmd --add-service=http --permanent
-$ sudo firewall-cmd --add-port=5673/tcp --permanent
-$ sudo firewall-cmd --reload
-$ sudo firewall-cmd --list-all
-```
-
-**Ubuntu:**
 ```
 $ sudo ufw allow ssh
 $ sudo ufw allow https
