@@ -114,11 +114,12 @@ $ ./splunk ftr --no-prompt --accept-license
 
 ### Generating Splunk Enterprise Admin Credential Set
  - Since we opted not to manually create a credential set, we should do that now using the `openssl` utility built into our newly installed Splunk Enterprise `cmd` feature. 
-  > 💡 Generating the Splunk Enterprise admin credential set using `user-seed.conf` is currently the most secure way of creating privileged credentials. Other methods often introduce security risks in the form of accessing command-line history, or even process output. 
+- Generating the Splunk Enterprise admin credential set using `user-seed.conf` is currently the most secure way of creating privileged credentials. Other methods often introduce security risks in the form of accessing command-line history, or even process output. 
+  > 💡 The method shown below first creates a random complex 16 character password, before automatically generating the `user-seed.conf` file using that credential and storing it as well as a backup to be saved externally for future reference, since the `user-seed.conf` file will be removed upon restart. 
 
 ```
 $ complexPW=$(/opt/splunk/bin/splunk cmd openssl rand -base64 12)
-$ echo -e "[user_info]\nUSERNAME = spladmin\nPASSWORD = $complexPW" > /opt/splunk/etc/system/local/user-seed.conf
+$ echo -e "[user_info]\nUSERNAME = spladmin\nPASSWORD = $complexPW" | tee /opt/splunk/etc/system/local/user-seed.conf /opt/splunk/etc/system/local/user-seed.conf.backup > /dev/null 
 ```
 
 ### Completing Installation of Splunk Enterprise v9.0
