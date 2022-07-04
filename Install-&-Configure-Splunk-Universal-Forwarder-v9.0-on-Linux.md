@@ -1,4 +1,11 @@
+### Introduction:
+ - 
+
+### Resources:
+ - Splunk Docs: [Install a *nix Universal Forwarder](https://docs.splunk.com/Documentation/Forwarder/9.0.0/Forwarder/Installanixuniversalforwarder)
+
 ### Pre-Flight Check:
+ - We will be installing `Splunk Universal Forwarder v9.0.0` onto a `Centos 7` host, make sure this host is built in advance and that you have access to an account with at minimum `sudoer` privileges. 
  - Ensure you have a properly networked, updated, and patched Linux hosted system (Fedora or Debian based)
 
 ### Installation of Splunk Forwarder:
