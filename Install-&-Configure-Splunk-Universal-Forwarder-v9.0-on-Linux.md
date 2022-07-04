@@ -1,8 +1,11 @@
 ### Introduction:
  - 
 
+ > 💡 As of version 9.0, the Linux installation package automatically installs a "least privileged" user. This has been a long time coming, with many benefits of having a non-root user which provides the exact privileges needed to run the universal forwarder.
+
 ### Resources:
  - Splunk Docs: [Install a *nix Universal Forwarder](https://docs.splunk.com/Documentation/Forwarder/9.0.0/Forwarder/Installanixuniversalforwarder)
+ - Hurricane Labs: [Deploying the Splunk Universal Forwarder on Linux](https://hurricanelabs.com/splunk-tutorials/deploying-the-splunk-universal-forwarder-on-linux/)
 
 ### Pre-Flight Check:
  - We will be installing `Splunk Universal Forwarder v9.0.0` onto a `Centos 7` host, make sure this host is built in advance and that you have access to an account with at minimum `sudoer` privileges. 
