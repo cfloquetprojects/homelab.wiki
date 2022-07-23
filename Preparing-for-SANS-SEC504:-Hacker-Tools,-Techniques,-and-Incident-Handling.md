@@ -1,0 +1,12 @@
+### Introduction:
+ - [SEC504](https://www.sans.org/cyber-security-courses/hacker-techniques-incident-handling/) is a course designed to prepare individuals for the widely respected GIAC Certified Incident Handler certification (GCIH). 
+ - SANS distributes a Linux distribution (based on Ubuntu) using the MATE desktop environment to better streamline called `Slingshot Linux`, more details can be [found here](https://www.sans.org/tools/slingshot/) if you are interested. 
+ - For the purposes of making these labs easily replicable in a DIY lab environment, I will be attempting to create labs using the freely available `Kali Linux`, rather than using the custom-built `Slingshot` distribution which is packed with all of the features and modules to prepare for the certification, but it is most certainly not freely available to any interested parties. 
+ - In terms of the virtualization platform I'll be using, I prefer [VMware Workstation Pro](https://www.vmware.com/products/workstation-pro/workstation-pro-evaluation.html), however this does require a license key for any use beyond the scope of just 14 days. 
+
+### Pre-Flight Check:
+ - If you plan on running a virtualized environment on your own hardware, keep in mind that this can only be done on CPUs that support virtualization. I will be running my VMs on my local machine (using AMD Ryzen 5 2400G 3.60 GHz) 
+- 
+
+### Overview of Labs I will be demoing to prepare:
+ - 
