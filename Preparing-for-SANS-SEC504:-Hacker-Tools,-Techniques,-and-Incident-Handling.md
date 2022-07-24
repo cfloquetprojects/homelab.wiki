@@ -10,4 +10,14 @@
 - 
 
 ### Overview of Labs I will be demoing to prepare:
- - 
+ - Incident Response Investigations:
+    - Examining Windows Operating System
+    - Examining Network Forensics
+    - Investigating Device Memory
+    - Malware Investigation
+    - Digital Forensics in the Cloud
+ - Reconnaissance, OSINT & Enumeration:
+    - Using SpiderFoot for OSINT
+    - Interrogating DNS 
+    - Network Mapping with Nmap
+    - Scanning the Cloud
