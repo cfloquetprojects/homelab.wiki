@@ -20,4 +20,28 @@
     - Using SpiderFoot for OSINT
     - Interrogating DNS 
     - Network Mapping with Nmap
-    - Scanning the Cloud
+    - Scanning the Cloud 
+    - Manipulating the SMB Protocol
+    - Detecting Windows Credential Spraying Attacks:
+ - Credential Manipulation & Access:
+    - Password Guessing with Hydra and Metasploit
+    - Cracking Credentials with John the Ripper
+    - Using Hashcat
+    - Leveraging the Domain Password Audit Tool (DPAT)
+    - Cloud Bucket Discovery
+    - Netcat: Opportunities Abound
+  - Exploiting Bastion Hosts and other External Assets:
+    - Attacks & Analysis with the Metasploit Framework
+    - Learning Browser Exploitation with BeEF
+    - Examining System Resource Usage Database Statistics
+    - Exploitation via Command Injection & XSS
+    - Web Application Exploitation via SQL Injection
+    - Cloud SSRF & IMDS Attacks
+ - Post Exploitation & Evasive Maneuvers:
+    - Pivoting for Persistence
+    - Responder Attacks
+    - Leveraging Alternative Data Streams
+    - Establishing Persistence using the Metasploit Framework
+    - Threat Intelligence Analytics
+    - Assessing Cloud Security Posture through Configuration
+    
