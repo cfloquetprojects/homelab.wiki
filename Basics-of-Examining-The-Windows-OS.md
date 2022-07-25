@@ -43,15 +43,20 @@
 
 ### Hunting Strange or Anomalous Processes:
  - While GUI based tools exist for this such as `Task Manager`, I prefer to use the `wmic process` command since it's extremely robust but also very granular in terms of the detail it can provide, let's start by just displaying a list of running processes with the command below:
-  > 💡 Using this command a bevy of useful information returned in regards to the running processes is very useful, but if you're looking for more even more information we can replace `brief` with `full`. 
+  > 💡 The "Handle Count" refers to the number of open files/resources being used by the given process, and "Working Set Size" refers to the amount of memory allocated to a given process in bytes. 
 
 `wmic process list brief`
 
-  > 💡 The "Handle Count" refers to the number of open files/resources being used by the given process, and "Working Set Size" refers to the amount of memory allocated to a given process in bytes. 
+ - We can further narrow the scope by leveraging `where` and `get` clauses within the `wmic process` command to specify what information we'd like to display. 
+  > 💡 Using this command a bevy of useful information returned in regards to the running processes is very useful, but if you're looking for more even more information we can replace `brief` with `full`. 
 
+`wmic process where processid=1924 get name,commandline,processid,parentprocessid`
 
+ - Now that we have the parent process ID as well as the original command line entry that was used to launch the process in question, we can get more information about the parent process with the following:
 
+`tasklist /svc /FI "PID eq 6260"`
 
+### Hunting for Anomalous Services
 
 
 
