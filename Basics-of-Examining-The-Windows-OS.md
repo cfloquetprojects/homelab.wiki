@@ -6,5 +6,14 @@
 
 ### Pre-Flight Check
  - You must have either a dedicated workstation built for the purpose of testing these commands, or a Windows 10 VM that has atleast 4gb of RAM and 40gb HDD for minimal operations. 
+ - While most of the utilities we will leverage in this lab are native to Windows (built-in), a seperate tool that we will be using to test the attribution level of our controls is [Netcat], which can be downloaded and saved to `netcat.exe` file in your chosen directory with the following: 
+
+`curl https://raw.githubusercontent.com/int0x33/nc.exe/master/nc.exe > netcat.exe`
+
+### Overview
+
+### Monitoring Network Usage & Connections:
+
+
 
 ### 
