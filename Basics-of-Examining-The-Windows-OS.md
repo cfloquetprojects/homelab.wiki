@@ -26,16 +26,19 @@
 [1]
 
  - Once you have an escalated (or privileged) command prompt open, you can run the following command to display all active TCP and UDP connections on the local system. 
- > 💡 The flags used in the command below specify netstat to listen on all active TCP and UDP connections (-a) displayed only in numerical format, with no attempt to resolve the addresses listed (-n)
+ > 💡 The flags used in the command below specify netstat to listen on all active TCP and UDP connections (-a) displayed only in numerical format (with no attempt to resolve the addresses listed) (-n), and finally with their associated process numbers listed (-o). 
 
-`netstat -an`
+`netstat -ano`
 
+ - Let's test this by using widely used `netcat` to open a listening port on our local system, and see if `netstat` is able to detect it and provide some useful information. 
+ > 💡 Netcat allows us to specify certain functions by using different flags, the ones we leverage here include the flag for listening (-l) as well as choosing a specific port to listen on (-p). 
 
-
- - 
-
-```
-C: 
+`netcat -l -p 8787`
 
 
-### 
+
+
+
+
+
+###  
