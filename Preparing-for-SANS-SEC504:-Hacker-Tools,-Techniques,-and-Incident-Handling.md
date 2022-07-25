@@ -11,7 +11,7 @@
 
 ### Overview of Labs I will be demoing to prepare:
  - Incident Response Investigations:
-    - Examining Windows Operating System
+    - Basics of Examining The Windows OS
     - Examining Network Forensics
     - Investigating Device Memory
     - Malware Investigation
