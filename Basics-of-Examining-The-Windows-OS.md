@@ -11,9 +11,31 @@
 `curl https://raw.githubusercontent.com/int0x33/nc.exe/master/nc.exe > netcat.exe`
 
 ### Overview
+ - Below is an idea of what we are trying to accomplish in this lab:
+   - Create a process for listening on specified port using `netcat`
+   - Show listening ports, including listening port with `netcat`
+   - Auditing accounts and groups within the local system
+   - What network shares have been mapped to the local system
+   - Identifying and examining registry keys
+   - Looking for anomalous files 
 
 ### Monitoring Network Usage & Connections:
+ - Microsoft Windows comes with a natively integrated network activity utility called 'netstat' read more about [netstat here](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/netstat) if you're curious about all the different flags, but for right now I'll just describe a couple ones I find useful. 
+ - Let's start by opening an escalated command prompt, which done easily by searching for `cmd` and right clicking to `Run as Administrator`, as shown in the screenshot below:
 
+[1]
+
+ - Once you have an escalated (or privileged) command prompt open, you can run the following command to display all active TCP and UDP connections on the local system. 
+ > 💡 The flags used in the command below specify netstat to listen on all active TCP and UDP connections (-a) displayed only in numerical format, with no attempt to resolve the addresses listed (-n)
+
+`netstat -an`
+
+
+
+ - 
+
+```
+C: 
 
 
 ### 
