@@ -11,7 +11,7 @@
 
 ### Overview of Labs I will be demoing to prepare:
  - Incident Response Investigations:
-    - Basics of Examining The Windows OS
+    - [Basics of Examining The Windows OS](https://github.com/cfloquetprojects/homelab/wiki/Basics-of-Examining-The-Windows-OS)
     - Examining Network Forensics
     - Investigating Device Memory
     - Malware Investigation
