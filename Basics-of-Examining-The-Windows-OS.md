@@ -35,6 +35,11 @@
 
 `netcat -l -p 8787`
 
+ - Now, open a ***separate escalated command prompt***, keeping the old one with the netcat listener active, this time we run the same `netstat` utility, but include the flag for including process name (-b). 
+
+`netstat -noab`
+
+[4]
 
 
 
