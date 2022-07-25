@@ -68,6 +68,8 @@
 > [Configuring Splunk Receiver for Pi-Hole Logs](https://github.com/cfloquetprojects/homelab/wiki/Configure-Splunk-Receiver-for-Pi-Hole-Logs)
 
 **Other:**
+> [Preparing for SANS 504: Hacker Tools, Techniques, Incident Handling](https://github.com/cfloquetprojects/homelab/wiki/Preparing-for-SANS-SEC504:-Hacker-Tools,-Techniques,-and-Incident-Handling) 
+
 > [Installing & Configuring Sysmon on Windows Server 2019](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Sysmon-on-Windows-Server-2019)
 
 > [Centralized Logging Server on RHEL 8 using Rsyslog](https://github.com/cfloquetprojects/homelab/wiki/Centralized-Logging-Server-on-RHEL-8-using-Rsyslog)
