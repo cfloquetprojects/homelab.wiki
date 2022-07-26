@@ -68,7 +68,7 @@
 > [Configuring Splunk Receiver for Pi-Hole Logs](https://github.com/cfloquetprojects/homelab/wiki/Configure-Splunk-Receiver-for-Pi-Hole-Logs)
 
 **Other:**
-> [Adversary Techniques Tactics & Procedures and Incident Response] (https://github.com/cfloquetprojects/homelab/wiki/Adversary-Techniques-Tactics-&-Procedures-and-Incident-Response) 
+> [Adversary Techniques Tactics & Procedures and Incident Response](https://github.com/cfloquetprojects/homelab/wiki/Adversary-Techniques-Tactics-&-Procedures-and-Incident-Response) 
 
 > [Installing & Configuring Sysmon on Windows Server 2019](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Configuring-Sysmon-on-Windows-Server-2019)
 
