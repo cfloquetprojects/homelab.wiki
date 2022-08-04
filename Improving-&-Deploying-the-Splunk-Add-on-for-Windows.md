@@ -3,12 +3,10 @@ Endpoints are a major concern for any security specialist in the modern-era of r
 
 ### Resources:
 - Splunkbase: [Splunk Add-on for Microsoft Windows](https://splunkbase.splunk.com/app/742/)
-
-- [Securing a New Way of Working: Monitoring Those Endpoints](https://www.splunk.com/en_us/blog/security/securing-a-new-way-of-working-monitoring-those-endpoints.html) is a great article that helped me get my footing in the world of endpoint monitoring using `Universal Forwarders`. 
-
-- [Malware Archeology: Cheat Sheets](https://www.malwarearchaeology.com/cheat-sheets) is a terrific resource for learning what Splunk UF is capable of in terms of applying granular rules to filter out (or whitelist) certain data from application/security logs to reduce the strain on your bandwidth/license requirements. 
-
-- Finally the [Splunk Security Essentials](https://splunkbase.splunk.com/app/3435/) is a terrific Splunk-built app to bolster the toolset of any Splunk security admin from the novice to the professional.
+- Splunk Blog: [Securing a New Way of Working: Monitoring Those Endpoints](https://www.splunk.com/en_us/blog/security/securing-a-new-way-of-working-monitoring-those-endpoints.html)
+- [Malware Archeology: Cheat Sheets](https://www.malwarearchaeology.com/cheat-sheets) 
+- Splunkbase: [Splunk Security Essentials](https://splunkbase.splunk.com/app/3435/)
+- Splunk .Conf 2016: [Universal Forwarder Security: Don't Input More Than Data Into Your Splunk Environment](https://conf.splunk.com/files/2016/slides/universal-forwarder-security-dont-input-more-than-data-into-your-splunk-environment.pdf)
 
 ### Pre-Flight Check
 It's essential that we have already installed/configured `Splunk Enterprise` on a RHEL 7 (or any Linux based host), as well as have at least one Windows and Linux host to be able to populate and test our server classes, if you are unsure how to install the Universal Forwarder give [the guide I wrote](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux) a try. 
