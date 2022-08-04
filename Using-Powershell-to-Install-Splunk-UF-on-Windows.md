@@ -5,6 +5,7 @@
 ### Resources:
  - Splunk: [Universal Forwarder Download](https://www.splunk.com/en_us/download/universal-forwarder.html)
  - Splunk Docs: [Install a Windows UF from the command line](https://docs.splunk.com/Documentation/Forwarder/8.2.5/Forwarder/InstallaWindowsuniversalforwarderfromthecommandline)
+ - Splunk .Conf 2016: [Universal Forwarder Security: Don't Input More Than Data Into Your Splunk Environment](https://conf.splunk.com/files/2016/slides/universal-forwarder-security-dont-input-more-than-data-into-your-splunk-environment.pdf)
 
 ### Create Initial Zipped Install Folder
  - First things first, we need to download the `.msi` file that can be found at the Splunk Universal Forwarder [download page found here](https://www.splunk.com/en_us/download/universal-forwarder.html) (after logging in). 
