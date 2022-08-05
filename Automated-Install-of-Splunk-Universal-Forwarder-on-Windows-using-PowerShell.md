@@ -12,8 +12,6 @@
 
  - Place that `.msi` file **as well as the MD5 bits that are available for download** within the same download folder, name it whatever you want. 
 
- - 
-
  - 💣 Ensure that you name your files as they are shown below exactly, or modify the provided `.ps1` file accordingly to point to the correct file names during the installation. 
 
 ```
