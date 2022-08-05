@@ -1,5 +1,5 @@
 ### Introduction:
-Endpoints are a major concern for any security specialist in the modern-era of remote work and thus remote network access. Today we will be creating custom apps to be distributed by our `deployment server` (which we will cover in a later lab) to various different server classes composed of `Windows` and `Linux` hosts. 
+ - Endpoints are a major concern for any security specialist in the modern-era of remote work and thus remote network access. Today we will be creating custom apps to be distributed by our `deployment server` (which we will cover in a later lab) to various different server classes composed of `Windows` and `Linux` hosts. 
 
 ### Resources:
 - Splunkbase: [Splunk Add-on for Microsoft Windows](https://splunkbase.splunk.com/app/742/)
@@ -7,6 +7,7 @@ Endpoints are a major concern for any security specialist in the modern-era of r
 - [Malware Archeology: Cheat Sheets](https://www.malwarearchaeology.com/cheat-sheets) 
 - Splunkbase: [Splunk Security Essentials](https://splunkbase.splunk.com/app/3435/)
 - Splunk .Conf 2016: [Universal Forwarder Security: Don't Input More Than Data Into Your Splunk Environment](https://conf.splunk.com/files/2016/slides/universal-forwarder-security-dont-input-more-than-data-into-your-splunk-environment.pdf)
+- Splunk .Conf 2020: [How to Mitigate Insider Threat With Splunk UBA](https://conf.splunk.com/files/2020/slides/SEC1623C.pdf)
 
 ### Pre-Flight Check
 It's essential that we have already installed/configured `Splunk Enterprise` on a RHEL 7 (or any Linux based host), as well as have at least one Windows and Linux host to be able to populate and test our server classes, if you are unsure how to install the Universal Forwarder give [the guide I wrote](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux) a try. 
