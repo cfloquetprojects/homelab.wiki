@@ -15,6 +15,9 @@
 - Splunkbase: [Splunk Security Essentials](https://splunkbase.splunk.com/app/3435/)
 - Splunk .Conf 2016: [Universal Forwarder Security: Don't Input More Than Data Into Your Splunk Environment](https://conf.splunk.com/files/2016/slides/universal-forwarder-security-dont-input-more-than-data-into-your-splunk-environment.pdf)
 - Splunk .Conf 2020: [How to Mitigate Insider Threat With Splunk UBA](https://conf.splunk.com/files/2020/slides/SEC1623C.pdf)
+ - Splunk Blog: [ATT&CK-ing The Adversary: Episode 1 - A New Hope](https://www.splunk.com/en_us/blog/security/att-ck-ing-the-adversary-episode-1-a-new-hope.html)
+ - Splunk Blog: [ATT&CK-ing The Adversary: Episode 2 - Hunting with ATT&CK in Splunk](https://www.splunk.com/en_us/blog/security/att-ck-ing-the-adversary-episode-2-hunting-with-att-ck-in-splunk.htmly)
+ - Splunk Blog: [ATT&CK-ing The Adversary: Episode 3 - Operationalizing ATT&CK with Splunk](https://www.splunk.com/en_us/blog/security/att-ck-ing-the-adversary-episode-3-operationalizing-att-ck-with-splunk.html)
 
 ### Pre-Flight Check
 It's essential that we have already installed/configured `Splunk Enterprise` on a RHEL 7 (or any Linux based host), as well as have at least one Windows and Linux host to be able to populate and test our server classes, if you are unsure how to install the Universal Forwarder give [the guide I wrote](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux) a try. 
