@@ -1,5 +1,8 @@
 ### Introduction:
- - Endpoints are a major concern for any security specialist in the modern-era of remote work and thus remote network access. Today we will be creating custom apps to be distributed by our `deployment server` (which we will cover in a later lab) to various different server classes composed of `Windows` and `Linux` hosts. 
+ - Endpoints are a major concern for any security specialist in the modern-era of remote work and thus remote network access. Todays lab covers steps to more effectively monitor and log `Windows 10` endpoints in particular, since these are most often used by employees and thus extremely common targets for malware. 
+ - The following is not an exhaustive list, but for our use cases is what will be covered:
+    - Local & Domain Authentication Audit Logs
+    - 
 
 ### Resources:
 - Splunkbase: [Splunk Add-on for Microsoft Windows](https://splunkbase.splunk.com/app/742/)
