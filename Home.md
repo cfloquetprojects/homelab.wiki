@@ -44,9 +44,7 @@
 
 >[Configuring Deployment License Server on Splunk Enterprise](https://github.com/cfloquetprojects/homelab/wiki/Configuring-Deployment-License-Server-on-Splunk-Enterprise)
 
->[Creating Windows & Linux Endpoint Monitoring Apps for Splunk UF](https://github.com/cfloquetprojects/homelab/wiki/Creating-Windows-&-Linux-Endpoint-Monitoring-Apps-for-Splunk-UF)
-
->[Building Windows Security Monitoring Capabilities on the Splunk Universal Forwarder] (https://github.com/cfloquetprojects/homelab/wiki/Building-Windows-Security-Monitoring-Capabilities-on-the-Splunk-Universal-Forwarder)
+>[Building Windows Security Monitoring Capabilities on the Splunk Universal Forwarder](https://github.com/cfloquetprojects/homelab/wiki/Building-Windows-Security-Monitoring-Capabilities-on-the-Splunk-Universal-Forwarder)
 
 > [Secure Splunk Forwarding with Mutual TLS using ADCS Certificates](https://github.com/cfloquetprojects/homelab/wiki/Secure-Splunk-Forwarding-with-Mutual-TLS-using-ADCS-Certificates)
 
