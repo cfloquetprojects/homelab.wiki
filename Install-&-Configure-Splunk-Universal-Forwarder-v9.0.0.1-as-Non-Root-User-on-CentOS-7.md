@@ -40,7 +40,7 @@ wget -O splunkforwarder.tgz "https://download.splunk.com/products/universalforwa
 **Fedora:**  
 `tar -xvzf splunkforwarder.tgz -C /opt `
 
- > Next let's add a `splunk` user to manage/configure Splunk's universal forwarder RPM (updated for v9.0.0.1 as of 8/12/22)
+ - Next let's add a `splunk` user to manage/configure Splunk's universal forwarder RPM (updated for v9.0.0.1 as of 8/12/22)
 
 **Fedora:** 
 ```
@@ -59,11 +59,11 @@ Password must contain at least:
 Please enter a new password: **************
 ```
 
- > Now let's configure the Universal Forwarder to run on boot:
+ - Now let's configure the Universal Forwarder to run on boot:
 
 `sudo /opt/splunkforwarder/bin/splunk enable boot-start -user splunk`
 
- > We need to make sure the `splunk` user has access to the logs it will be ingesting: 
+ - We need to make sure the `splunk` user has access to the logs it will be ingesting: 
 
  > 💡 If you are installing this forwarder onto our other Zeek host the folder for logs is `/usr/local/zeek/logs/current/`:
 
@@ -72,13 +72,13 @@ sudo chgrp -R splunk /var/log/messages
 sudo chgrp -R splunk /var/log/secure
 ```
 
-> Reboot your host using `sudo reboot` and confirm splunk is running using the right id (splunk):
+- Reboot your host using `sudo reboot` and confirm splunk is running using the right id (splunk):
 
 ```
 ps -ef | grep splunk
 ```
 
- > We also need to add Splunk to our $PATH variable, which we can do within ~./bashrc:
+ - We also need to add Splunk to our $PATH variable, which we can do within ~./bashrc:
 ```
 $ vi ~/.bashrc export 
 SPLUNK_HOME="/opt/splunkforwarder" 
