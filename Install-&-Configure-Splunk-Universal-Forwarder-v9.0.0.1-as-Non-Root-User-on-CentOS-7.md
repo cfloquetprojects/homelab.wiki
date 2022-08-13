@@ -4,6 +4,7 @@
    - This is mainly to create the `non-sudoer` splunk service account, which will be created and granted only the minimum level of permissions required to do it's job as a forwarder. 
  - The two primary log sources we will be monitoring in order to track actions and logins on each host with an `Universal Forwarder` agent are as follows:
   > `/var/log/messages` contains all system messages, including the those which are logged during system startup such as mail, cron, daemon, kern, auth, etc.
+
  > `/var/log/secure` primarily contains logs relating to authentication and authorization privileges. The `Secure Shell Daemon (sshd)` logs all important remote authentication messages here, including unsuccessful login which is useful in tracking brute force attempts. 
 
    > 💡 As of version 9.0, the Linux installation package automatically installs a "least privileged" user. This has been a long time coming, with many benefits of having a non-root user which provides the exact privileges needed to run the universal forwarder.
