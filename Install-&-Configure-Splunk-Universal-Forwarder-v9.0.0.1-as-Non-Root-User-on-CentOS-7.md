@@ -19,7 +19,7 @@
  - Ensure you have a properly networked, updated, and patched Linux hosted system (Fedora or Debian based)
  - Go create a splunk account in order to [download the latest version](https://www.splunk.com/en_us/download/universal-forwarder.html) of the `Universal Forwarder`. 
 
-### Installation of Splunk Universal Forwarder:
+### Preparing the Host:
  - Let's install any & all updates, as well as `rpm`, `net-tools` as well as `wget` which we will use to fetch the Universal Forwarder.  
 
 ```
@@ -47,9 +47,10 @@ cd /opt/splunkforwarder
 wget -O splunkforwarder.tgz "https://download.splunk.com/products/universalforwarder/releases/9.0.0.1/linux/splunkforwarder-9.0.0.1-9e907cedecb1-Linux-x86_64.tgz"
 ```
 
- - Now install the Splunk Universal Forwarder using the commands below:
+### Installation of Splunk Universal Forwarder:
+ - Now that we have created the dedicated `splunk` user and assigned the proper permissions to the installation directory, we can effectively install the Splunk Universal Forwarder using the command below:
   
-`tar -xvzf splunkforwarder.tgz -C /opt `
+`tar -xvzf splunkforwarder.tgz -C /opt/splunkforwarder/`
 
  > Now we are able to run the Splunk install, which involves accepting terms, and setting admin credentials (hint: use the space-bar to quickly scroll through terms & conditions):
 
@@ -63,7 +64,7 @@ Password must contain at least:
 Please enter a new password: **************
 ```
 
- - Now let's configure the Universal Forwarder to run on boot:
+ - No we need to configure the Universal Forwarder to run on boot as our dedicated `splunk` user:
 
 `sudo /opt/splunkforwarder/bin/splunk enable boot-start -user splunk`
 
@@ -98,7 +99,6 @@ $ exec bash
 sudo su splunk
 cd /opt/splunkforwarder/bin
 ./splunk ftr
-./splunk add forward-server <splunk-indexer-hostname>:9997 -auth admin:changeme`
 ```
 - Ensure that the `outputs.conf` file found at /opt/splunkforwarder/etc/system/local/outputs.conf` is accurate, similar to the following:
 
@@ -118,7 +118,7 @@ server = ip_of_splunk_server:9997
 
  - Now lets configure the folders we want to monitor/forward using `inputs.conf`  
 
-> 💡 I've created a much more robust `inputs.conf` file for [that I've uploaded here](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/inputs.conf) that forwards not only `dns.log` but also other important log files such as `ssh.log` and also `http.log`
+> 💡 I've created a much more robust `inputs.conf` file for Zeek network security monitoring [which I've uploaded here](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/inputs.conf) that forwards not only `dns.log` but also other important log files such as `ssh.log` and also `http.log`
 
  - We have the option of using the built in command, or manually defining it using `vim`, both are shown below:
 
@@ -135,9 +135,7 @@ $ vi $SPLUNK_HOME/etc/system/local/inputs.conf
 index = pihole-dns
 disabled = 0
 sourcetype = pihole:ftl
-
 ```
- - This just forwards all logs under the directory /var/log to the configured Splunk indexer
 
  - Lastly an optional solution to storage problems we could see down the road is simply a log rotation scheme:
 
