@@ -77,21 +77,40 @@ sudo chgrp -R splunk /var/log/messages
 sudo chgrp -R splunk /var/log/secure
 ```
 
+ - Now let's walk back the file ACL we created earlier, since the `splunk` user performed the installation:
+
+`sudo setfacl -x u:splunk /opt/splunkforwarder/`
+
+ - We also need to add Splunk to our $PATH variable, which we can do within ~./bashrc:
+```
+$ sudo vi ~/.bashrc export 
+SPLUNK_HOME="/opt/splunkforwarder" 
+export PATH=$PATH:$SPLUNK_HOME/bin 
+$ exec bash
+```
+
 - Reboot your host using `sudo reboot` and confirm splunk is running using the right id (splunk):
 
 ```
 ps -ef | grep splunk
 ```
 
- - We also need to add Splunk to our $PATH variable, which we can do within ~./bashrc:
+### Configuring Splunk Universal Forwarder:
+ - Just because the Splunk `Universal Forwarder` agent is technically installed and running doesn't mean it is logging anything, we need to give it properly formatted instructions on exactly what we'd like to monitor and where we'd like to forward that data. 
+  > 💡 These configurations can be made locally, but they can also be completed in a more centralized manner through the use of a `Deployment Server`. Read [more about deployment server architecture here](https://docs.splunk.com/Documentation/Splunk/9.0.0/Updating/Deploymentserverarchitecture)
+
+ - For the purposes of this initial test we are just going to monitor the `/var/log/messages` file:
+
 ```
-$ vi ~/.bashrc export 
-SPLUNK_HOME="/opt/splunkforwarder" 
-export PATH=$PATH:$SPLUNK_HOME/bin 
-$ exec bash
+$ pwd
+/opt/splunk/etc/deployment-apps/nix_server_inputs/local
+$ vi inputs.conf
+[monitor:///var/log]
+disabled = 0
+index = unix
+whitelist=(messages)
 ```
 
-### Configuring Splunk Universal Forwarder:
  - Start the configuration by adding your local Splunk log indexer as the forward server:  
    > 💣 Be sure to use the credentials **you defined earlier during the forwarder installation process**, as the admin:changeme are defaults:
 
@@ -100,16 +119,15 @@ sudo su splunk
 cd /opt/splunkforwarder/bin
 ./splunk ftr
 ```
+
 - Ensure that the `outputs.conf` file found at /opt/splunkforwarder/etc/system/local/outputs.conf` is accurate, similar to the following:
 
 ```
 [tcpout]
-defaultGroup = default-autolb-group
+defaultGroup = splunk_hf
 
-[tcpout:default-autolb-group]
+[tcpout:splunk_hf]
 server = ip_of_splunk_server:9997
-
-[tcpout-server://ip_of_splunk_server:9997]
 ```
 
 - We can also set the max throughput limit is set to zero, found within `/opt/splunkforwarder/etc/system/default/limits.conf`:
@@ -118,7 +136,7 @@ server = ip_of_splunk_server:9997
 
  - Now lets configure the folders we want to monitor/forward using `inputs.conf`  
 
-> 💡 I've created a much more robust `inputs.conf` file for Zeek network security monitoring [which I've uploaded here](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/inputs.conf) that forwards not only `dns.log` but also other important log files such as `ssh.log` and also `http.log`
+> 💡 I've created a much more robust `inputs.conf` file for Zeek network security monitoring [which is uploaded here](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/inputs.conf) that forwards not only `dns.log` but also other important log files such as `ssh.log` and also `http.log`
 
  - We have the option of using the built in command, or manually defining it using `vim`, both are shown below:
 
@@ -130,11 +148,6 @@ server = ip_of_splunk_server:9997
 $ vi $SPLUNK_HOME/etc/system/local/inputs.conf
 ## example folder entry
 [monitor:///var/log] 
-## We can optionally specify an index, and sourcetype for Pi-Hole appliances. 
-[monitor:///var/log/pihole.log] 
-index = pihole-dns
-disabled = 0
-sourcetype = pihole:ftl
 ```
 
  - Lastly an optional solution to storage problems we could see down the road is simply a log rotation scheme:
