@@ -9,8 +9,6 @@
 
  > `/var/log/secure` primarily contains logs relating to authentication and authorization privileges. The `Secure Shell Daemon (sshd)` logs all important remote authentication messages here, including unsuccessful login which is useful in tracking brute force attempts. 
 
-
-
 ### Resources:
  - Splunkbase: [Splunk Add-On for Unix and Linux](https://splunkbase.splunk.com/app/833/)
  - Splunk Docs: [Install a *nix Universal Forwarder](https://docs.splunk.com/Documentation/Forwarder/9.0.0/Forwarder/Installanixuniversalforwarder)
@@ -25,30 +23,34 @@
  - Let's install any & all updates, as well as `rpm`, `net-tools` as well as `wget` which we will use to fetch the Universal Forwarder.  
 
 ```
-yum -y update
-yum -y upgrade
-yum -y install wget net-tools 
+sudo yum -y update
+sudo yum -y upgrade
+sudo yum -y install wget net-tools 
+```
+
+ - Using the `mkdir` command we can now create the folder we will be storing the configuration files for our universal forwarder in, under `/opt/splunkforwarder`:
+
+`sudo mkdir -p /opt/splunkforwarder`
+
+ - Next let's add a `splunk` user to manage/configure Splunk's universal forwarder RPM (updated for v9.0.0.1 as of 8/12/22), we will also be using the `su` command in order to assume that user for the remainder of the installation process. 
+
+```
+sudo useradd splunk
+sudo setfacl -m u:splunk:rwx /opt/splunkforwarder/
+sudo su - splunk
 ```
 
  - Initial `wget` operation to fetch Splunks Universal Forwarder (check [latest version of UF here](https://www.splunk.com/en_us/download/universal-forwarder.html) as of this writing it is 8.2.3):
 
 ```
-mkdir -p /opt/splunkforwarder
 cd /opt/splunkforwarder
 wget -O splunkforwarder.tgz "https://download.splunk.com/products/universalforwarder/releases/9.0.0.1/linux/splunkforwarder-9.0.0.1-9e907cedecb1-Linux-x86_64.tgz"
 ```
 
- > Now ) install the Splunk Universal Forwarder using the commands below:
+ - Now install the Splunk Universal Forwarder using the commands below:
   
 `tar -xvzf splunkforwarder.tgz -C /opt `
 
- - Next let's add a `splunk` user to manage/configure Splunk's universal forwarder RPM (updated for v9.0.0.1 as of 8/12/22)
-
-**Fedora:** 
-```
-sudo useradd splunk
-sudo chown splunk:splunk /opt/splunkforwarder/
-```
  > Now we are able to run the Splunk install, which involves accepting terms, and setting admin credentials (hint: use the space-bar to quickly scroll through terms & conditions):
 
 ```
