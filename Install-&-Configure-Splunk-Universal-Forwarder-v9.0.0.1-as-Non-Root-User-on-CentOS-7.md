@@ -36,7 +36,7 @@ sudo yum -y install wget net-tools
 
 ```
 sudo useradd splunk
-sudo setfacl -m u:splunk:rwx /opt/splunkforwarder/
+sudo setfacl -m u:splunk:rwx /opt
 sudo su - splunk
 ```
 
@@ -50,7 +50,7 @@ wget -O splunkforwarder.tgz "https://download.splunk.com/products/universalforwa
 ### Installation of Splunk Universal Forwarder:
  - Now that we have created the dedicated `splunk` user and assigned the proper permissions to the installation directory, we can effectively install the Splunk Universal Forwarder using the command below:
   
-`tar -xvzf splunkforwarder.tgz -C /opt/splunkforwarder/`
+`tar -xvzf splunkforwarder.tgz -C /opt/`
 
  > Now we are able to run the Splunk install, which involves accepting terms, and setting admin credentials (hint: use the space-bar to quickly scroll through terms & conditions):
 
