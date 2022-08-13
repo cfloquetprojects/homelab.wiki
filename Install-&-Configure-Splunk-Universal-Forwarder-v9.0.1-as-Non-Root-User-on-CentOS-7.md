@@ -1,6 +1,8 @@
 ### Introduction:
  - Monitoring Unix/Linux devices using the `Splunk Universal Forwarder` agent can be extremely rewarding in terms of yielding a wealth of information about a particular host using relatively lightweight and simple configurations. 
- - 
+ - We will be installing `Splunk Universal Forwarder v9.0.0.1` onto a `Centos 7` host, make sure this host is built in advance and that you have access to an account with at minimum `sudoer` privileges. 
+   - This is mainly to create the `non-sudoer` splunk service account, which will be created and granted only the minimum level of permissions required to do it's job as a forwarder. 
+ - The main sources of 
 
  > 💡 As of version 9.0, the Linux installation package automatically installs a "least privileged" user. This has been a long time coming, with many benefits of having a non-root user which provides the exact privileges needed to run the universal forwarder.
 
@@ -11,8 +13,8 @@
  - Patrick Bareiss: [Monitoring Linux Server with Splunk](https://www.patrick-bareiss.com/monitoring-linux-server-with-splunk/)
 
 ### Pre-Flight Check:
- - We will be installing `Splunk Universal Forwarder v9.0.0` onto a `Centos 7` host, make sure this host is built in advance and that you have access to an account with at minimum `sudoer` privileges. 
  - Ensure you have a properly networked, updated, and patched Linux hosted system (Fedora or Debian based)
+ - Go create a splunk account in order to [download the latest version](https://www.splunk.com/en_us/download/universal-forwarder.html) of the `Universal Forwarder`. 
 
 ### Installation of Splunk Forwarder:
  > Let's install any & all updates, as well as `rpm`, `net-tools` as well as `wget` which we will use to fetch the Universal Forwarder.  
@@ -23,42 +25,26 @@ yum -y update
 yum -y upgrade
 yum -y install wget net-tools rpm
 ```
-**Debian:** 
-```
-apt-get -y update
-apt-get -y upgrade
-apt-get -y install wget net-tools
-```
- > Initial wget operation to fetch Splunks Universal Forwarder (check [latest version of UF here](https://www.splunk.com/en_us/download/universal-forwarder.html) as of this writing it is 8.2.3):
+
+ > Initial `wget` operation to fetch Splunks Universal Forwarder (check [latest version of UF here](https://www.splunk.com/en_us/download/universal-forwarder.html) as of this writing it is 8.2.3):
 
 **Fedora:**
 ```
 mkdir -p /opt/splunkforwarder
 cd /opt/splunkforwarder
-wget -O splunkforwarder-8.2.3-cd0848707637-linux-2.6-x86_64.rpm 'https://download.splunk.com/products/universalforwarder/releases/8.2.3/linux/splunkforwarder-8.2.3-cd0848707637-linux-2.6-x86_64.rpm'
+wget -O splunkforwarder.tgz "https://download.splunk.com/products/universalforwarder/releases/9.0.0.1/linux/splunkforwarder-9.0.0.1-9e907cedecb1-Linux-x86_64.tgz"
 ```
 
-**Debian:**
-```
-sudo -i
-cd /root
-wget -O splunkforwarder-8.2.2-87344edfcdb4-linux-2.6-amd64.deb 'https://d7wz6hmoaavd0.cloudfront.net/products/universalforwarder/releases/8.2.2/linux/splunkforwarder-8.2.2-87344edfcdb4-linux-2.6-amd64.deb'
-```
-
- > Now (based on your specific Linux distro) install the Splunk Universal Forwarder using the commands below:
+ > Now ) install the Splunk Universal Forwarder using the commands below:
 
 **Fedora:**  
-`yum install -y *.rpm`
+`tar -xvzf splunkforwarder.tgz -C /opt `
 
-**Debian:**  
-`dpkg --install *.deb`
+ > Next let's add a `splunk` user to manage/configure Splunk's universal forwarder RPM (updated for v9.0.0.1 as of 8/12/22)
 
- > Next let's add a `splunk` user to manage/configure Splunk's universal forwarder RPM (updated for v8.2.2 as of 9/9/21)
-
-**Fedora/Debian:** 
+**Fedora:** 
 ```
 sudo useradd splunk
-sudo groupadd splunk ## the group may be created already
 sudo chown splunk:splunk /opt/splunkforwarder/
 ```
  > Now we are able to run the Splunk install, which involves accepting terms, and setting admin credentials (hint: use the space-bar to quickly scroll through terms & conditions):
@@ -96,6 +82,7 @@ SPLUNK_HOME="/opt/splunkforwarder"
 export PATH=$PATH:$SPLUNK_HOME/bin 
 $ exec bash
 ```
+
 ### Configuring Splunk Universal Forwarder:
  > Start the configuration by adding your local Splunk log indexer as the forward server:  
 
