@@ -55,14 +55,15 @@ wget -O splunkforwarder.tgz "https://download.splunk.com/products/universalforwa
 - Let's create a strong randomized credential pair for our forwarder, as a matter of best practice. Once we do so we won't be prompted to enter one during actual installation in the next step. 
   > 💡 It's even more important to do this if you are using deployment servers to manage the universal forwarder agents on a number of different clients, this effectively mitigates the risk of a single credential for all forwarders being compromised leading to agent manipulation etc. 
 ```
-seed=$'[user_info]\nUSERNAME:splufadmin\nPASSWORD:example'
-echo "$seed" >> /opt/splunk/etc/system/local/user-seed.conf
+seedpw=$(openssl rand -base64 20)
+seed=$'[user_info]\nUSERNAME:splufadmin\nPASSWORD:'$seedpw
+echo "$seed" >> /opt/splunkforwarder/etc/system/local/user-seed.conf
 ```
 
  - Now we are able to run the Splunk install, which involves accepting terms, and setting admin credentials (hint: use the space-bar to quickly scroll through terms & conditions):
 
 ```
-$ sudo -H -u splunk /opt/splunkforwarder/bin/splunk start --accept-license
+$ /opt/splunkforwarder/bin/splunk start --accept-license
 <...>
 Do you agree with this license? [y/n]: y
 Please enter an administrator username: forwarder
@@ -75,13 +76,13 @@ Please enter a new password: **************
 
 `sudo /opt/splunkforwarder/bin/splunk enable boot-start -user splunk`
 
+ - Our next step is to grant the `splunk` user read access to our `/var/log/messages` file as well as our `/var/log/secure` file using the `setfacl` command. 
  - We need to make sure the `splunk` user has access to the logs it will be ingesting: 
-
    > 💡 If you are installing this forwarder onto our other Zeek host the folder for logs is `/usr/local/zeek/logs/current/`:
 
 ```
-sudo chgrp -R splunk /var/log/messages
-sudo chgrp -R splunk /var/log/secure
+sudo setfacl -m g:splunk:r /var/log/messages
+sudo setfacl -m g:splunk:r /var/log/secure
 ```
 
  - Now let's walk back the file ACL we created earlier, since the `splunk` user performed the installation:
