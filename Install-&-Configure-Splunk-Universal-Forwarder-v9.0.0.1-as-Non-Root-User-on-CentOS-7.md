@@ -40,7 +40,7 @@ sudo setfacl -m u:splunk:rwx /opt/splunkforwarder/
 sudo su - splunk
 ```
 
- - Initial `wget` operation to fetch Splunks Universal Forwarder (check [latest version of UF here](https://www.splunk.com/en_us/download/universal-forwarder.html) as of this writing it is 8.2.3):
+ - Initial `wget` operation to fetch Splunks Universal Forwarder (check [latest version of UF here](https://www.splunk.com/en_us/download/universal-forwarder.html) as of this writing it is 9.0.0.1):
 
 ```
 cd /opt/splunkforwarder
