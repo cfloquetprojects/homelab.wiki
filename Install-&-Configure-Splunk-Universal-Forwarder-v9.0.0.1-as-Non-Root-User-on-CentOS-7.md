@@ -4,7 +4,7 @@
    - This is mainly to create the `non-sudoer` splunk service account, which will be created and granted only the minimum level of permissions required to do it's job as a forwarder. 
  - The main sources of 
 
- > 💡 As of version 9.0, the Linux installation package automatically installs a "least privileged" user. This has been a long time coming, with many benefits of having a non-root user which provides the exact privileges needed to run the universal forwarder.
+   > 💡 As of version 9.0, the Linux installation package automatically installs a "least privileged" user. This has been a long time coming, with many benefits of having a non-root user which provides the exact privileges needed to run the universal forwarder.
 
 ### Resources:
  - Splunkbase: [Splunk Add-On for Unix and Linux](https://splunkbase.splunk.com/app/833/)
@@ -16,8 +16,8 @@
  - Ensure you have a properly networked, updated, and patched Linux hosted system (Fedora or Debian based)
  - Go create a splunk account in order to [download the latest version](https://www.splunk.com/en_us/download/universal-forwarder.html) of the `Universal Forwarder`. 
 
-### Installation of Splunk Forwarder:
- > Let's install any & all updates, as well as `rpm`, `net-tools` as well as `wget` which we will use to fetch the Universal Forwarder.  
+### Installation of Splunk Universal Forwarder:
+ - Let's install any & all updates, as well as `rpm`, `net-tools` as well as `wget` which we will use to fetch the Universal Forwarder.  
 
 **Fedora:**
 ```
@@ -26,7 +26,7 @@ yum -y upgrade
 yum -y install wget net-tools 
 ```
 
- > Initial `wget` operation to fetch Splunks Universal Forwarder (check [latest version of UF here](https://www.splunk.com/en_us/download/universal-forwarder.html) as of this writing it is 8.2.3):
+ - Initial `wget` operation to fetch Splunks Universal Forwarder (check [latest version of UF here](https://www.splunk.com/en_us/download/universal-forwarder.html) as of this writing it is 8.2.3):
 
 **Fedora:**
 ```
@@ -87,7 +87,7 @@ $ exec bash
 ```
 
 ### Configuring Splunk Universal Forwarder:
- > Start the configuration by adding your local Splunk log indexer as the forward server:  
+ - Start the configuration by adding your local Splunk log indexer as the forward server:  
    > 💣 Be sure to use the credentials **you defined earlier during the forwarder installation process**, as the admin:changeme are defaults:
 
 ```
@@ -96,7 +96,7 @@ cd /opt/splunkforwarder/bin
 ./splunk ftr
 ./splunk add forward-server <splunk-indexer-hostname>:9997 -auth admin:changeme`
 ```
-> Be sure to check that the `outputs.conf` file found at /opt/splunkforwarder/etc/system/local/outputs.conf` is accurate, similar to the following:
+- Ensure that the `outputs.conf` file found at /opt/splunkforwarder/etc/system/local/outputs.conf` is accurate, similar to the following:
 
 ```
 [tcpout]
@@ -108,11 +108,11 @@ server = ip_of_splunk_server:9997
 [tcpout-server://ip_of_splunk_server:9997]
 ```
 
-> We can also set the max throughput limit is set to zero, found within `/opt/splunkforwarder/etc/system/default/limits.conf`:
+- We can also set the max throughput limit is set to zero, found within `/opt/splunkforwarder/etc/system/default/limits.conf`:
 
 `maxKBps = 0`
 
- > Now lets configure the folders we want to monitor/forward using `inputs.conf`  
+ - Now lets configure the folders we want to monitor/forward using `inputs.conf`  
 
 > 💡 I've created a much more robust `inputs.conf` file for [that I've uploaded here](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/inputs.conf) that forwards not only `dns.log` but also other important log files such as `ssh.log` and also `http.log`
 
@@ -133,11 +133,11 @@ disabled = 0
 sourcetype = pihole:ftl
 
 ```
- > This just forwards all logs under the directory /var/log to the configured Splunk indexer
+ - This just forwards all logs under the directory /var/log to the configured Splunk indexer
 
-> Lastly an optional solution to storage problems we could see down the road is simply a log rotation scheme:
+ - Lastly an optional solution to storage problems we could see down the road is simply a log rotation scheme:
 
-> Edit /etc/logrotate.conf and add the following (this will rotate when the size hits 5G, the new log file it creates will be owned by `splunk/splunk` with 740 permissions, and we’ll keep up to 20 files)
+ - Edit /etc/logrotate.conf and add the following (this will rotate when the size hits 5G, the new log file it creates will be owned by `splunk/splunk` with 740 permissions, and we’ll keep up to 20 files)
 
 ```
 $ chmod 740 /etc/logrotate.conf
@@ -149,11 +149,11 @@ $ sudo vim /etc/logrotate.conf
 }
 ```
 
- > Now let's restart our Universal Forwarder:  
+ - Now let's restart our Universal Forwarder:  
 
-`splunk restart`
+`/opt/splunk/bin/splunk restart`
 
-> We can now use the `splunk` command to tell if our splunk forwarder is active and sending logs with the following:
+ - Use the `splunk` command to tell if our splunk forwarder is active and sending logs with the following:
 
 ```
 $ ./splunk list forward-server
