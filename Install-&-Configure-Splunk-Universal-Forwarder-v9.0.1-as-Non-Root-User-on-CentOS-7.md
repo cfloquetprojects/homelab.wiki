@@ -69,6 +69,7 @@ Please enter a new password: **************
 
 ```
 sudo chgrp -R splunk /var/log/messages
+sudo chgrp -R splunk /var/log/secure
 ```
 
 > Reboot your host using `sudo reboot` and confirm splunk is running using the right id (splunk):
@@ -87,8 +88,7 @@ $ exec bash
 
 ### Configuring Splunk Universal Forwarder:
  > Start the configuration by adding your local Splunk log indexer as the forward server:  
-
-> Be sure to use the credentials **you defined earlier during the forwarder installation process**, as the admin:changeme are defaults:
+   > 💣 Be sure to use the credentials **you defined earlier during the forwarder installation process**, as the admin:changeme are defaults:
 
 ```
 sudo su splunk
