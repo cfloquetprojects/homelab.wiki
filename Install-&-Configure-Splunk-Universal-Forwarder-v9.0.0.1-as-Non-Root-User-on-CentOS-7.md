@@ -2,12 +2,14 @@
  - Monitoring Unix/Linux devices using the `Splunk Universal Forwarder` agent can be extremely rewarding in terms of yielding a wealth of information about a particular host using relatively lightweight and simple configurations. 
  - We will be installing `Splunk Universal Forwarder v9.0.0.1` onto a `Centos 7` host, make sure this host is built in advance and that you have access to an account with at minimum `sudoer` privileges. 
    - This is mainly to create the `non-sudoer` splunk service account, which will be created and granted only the minimum level of permissions required to do it's job as a forwarder. 
+   > 💡 As of version 9.0, the Linux installation package automatically installs a "least privileged" user. This has been a long time coming, with many benefits of having a non-root user which provides the exact privileges needed to run the universal forwarder.
+
  - The two primary log sources we will be monitoring in order to track actions and logins on each host with an `Universal Forwarder` agent are as follows:
   > `/var/log/messages` contains all system messages, including the those which are logged during system startup such as mail, cron, daemon, kern, auth, etc.
 
  > `/var/log/secure` primarily contains logs relating to authentication and authorization privileges. The `Secure Shell Daemon (sshd)` logs all important remote authentication messages here, including unsuccessful login which is useful in tracking brute force attempts. 
 
-   > 💡 As of version 9.0, the Linux installation package automatically installs a "least privileged" user. This has been a long time coming, with many benefits of having a non-root user which provides the exact privileges needed to run the universal forwarder.
+
 
 ### Resources:
  - Splunkbase: [Splunk Add-On for Unix and Linux](https://splunkbase.splunk.com/app/833/)
@@ -22,7 +24,6 @@
 ### Installation of Splunk Universal Forwarder:
  - Let's install any & all updates, as well as `rpm`, `net-tools` as well as `wget` which we will use to fetch the Universal Forwarder.  
 
-**Fedora:**
 ```
 yum -y update
 yum -y upgrade
@@ -31,7 +32,6 @@ yum -y install wget net-tools
 
  - Initial `wget` operation to fetch Splunks Universal Forwarder (check [latest version of UF here](https://www.splunk.com/en_us/download/universal-forwarder.html) as of this writing it is 8.2.3):
 
-**Fedora:**
 ```
 mkdir -p /opt/splunkforwarder
 cd /opt/splunkforwarder
@@ -39,8 +39,7 @@ wget -O splunkforwarder.tgz "https://download.splunk.com/products/universalforwa
 ```
 
  > Now ) install the Splunk Universal Forwarder using the commands below:
-
-**Fedora:**  
+  
 `tar -xvzf splunkforwarder.tgz -C /opt `
 
  - Next let's add a `splunk` user to manage/configure Splunk's universal forwarder RPM (updated for v9.0.0.1 as of 8/12/22)
@@ -119,7 +118,7 @@ server = ip_of_splunk_server:9997
 
 > 💡 I've created a much more robust `inputs.conf` file for [that I've uploaded here](https://github.com/cfloquetprojects/homelab/blob/main/ZeekDocs/inputs.conf) that forwards not only `dns.log` but also other important log files such as `ssh.log` and also `http.log`
 
- > We have the option of using the built in command, or manually defining it using `vim`, both are shown below:
+ - We have the option of using the built in command, or manually defining it using `vim`, both are shown below:
 
 **Splunk Built-In Command:**  
 `./splunk add monitor /path/to/your/logs`
