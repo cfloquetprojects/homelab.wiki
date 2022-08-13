@@ -52,7 +52,14 @@ wget -O splunkforwarder.tgz "https://download.splunk.com/products/universalforwa
   
 `tar -xvzf splunkforwarder.tgz -C /opt/`
 
- > Now we are able to run the Splunk install, which involves accepting terms, and setting admin credentials (hint: use the space-bar to quickly scroll through terms & conditions):
+- Let's create a strong randomized credential pair for our forwarder, as a matter of best practice. Once we do so we won't be prompted to enter one during actual installation in the next step. 
+  > 💡 It's even more important to do this if you are using deployment servers to manage the universal forwarder agents on a number of different clients, this effectively mitigates the risk of a single credential for all forwarders being compromised leading to agent manipulation etc. 
+```
+seed=$'[user_info]\nUSERNAME:splufadmin\nPASSWORD:example'
+echo "$seed" >> /opt/splunk/etc/system/local/user-seed.conf
+```
+
+ - Now we are able to run the Splunk install, which involves accepting terms, and setting admin credentials (hint: use the space-bar to quickly scroll through terms & conditions):
 
 ```
 $ sudo -H -u splunk /opt/splunkforwarder/bin/splunk start --accept-license
@@ -70,7 +77,7 @@ Please enter a new password: **************
 
  - We need to make sure the `splunk` user has access to the logs it will be ingesting: 
 
- > 💡 If you are installing this forwarder onto our other Zeek host the folder for logs is `/usr/local/zeek/logs/current/`:
+   > 💡 If you are installing this forwarder onto our other Zeek host the folder for logs is `/usr/local/zeek/logs/current/`:
 
 ```
 sudo chgrp -R splunk /var/log/messages
