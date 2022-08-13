@@ -23,7 +23,7 @@
 ```
 yum -y update
 yum -y upgrade
-yum -y install wget net-tools rpm
+yum -y install wget net-tools 
 ```
 
  > Initial `wget` operation to fetch Splunks Universal Forwarder (check [latest version of UF here](https://www.splunk.com/en_us/download/universal-forwarder.html) as of this writing it is 8.2.3):
@@ -67,7 +67,9 @@ Please enter a new password: **************
 
  > 💡 If you are installing this forwarder onto our other Zeek host the folder for logs is `/usr/local/zeek/logs/current/`:
 
-`sudo chgrp -R splunk /var/log/`
+```
+sudo chgrp -R splunk /var/log/messages
+```
 
 > Reboot your host using `sudo reboot` and confirm splunk is running using the right id (splunk):
 
