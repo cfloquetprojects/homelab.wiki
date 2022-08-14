@@ -56,7 +56,7 @@ wget -O splunkforwarder.tgz "https://download.splunk.com/products/universalforwa
   > 💡 It's even more important to do this if you are using deployment servers to manage the universal forwarder agents on a number of different clients, this effectively mitigates the risk of a single credential for all forwarders being compromised leading to agent manipulation etc. 
 ```
 seedpw=$(openssl rand -base64 20)
-seed=$'[user_info]\nUSERNAME:splufadmin\nPASSWORD:'$seedpw
+seed=$'[user_info]\nUSERNAME=splufadmin\nPASSWORD='$seedpw
 echo "$seed" >> /opt/splunkforwarder/etc/system/local/user-seed.conf
 ```
 
