@@ -60,6 +60,10 @@ seed=$'[user_info]\nUSERNAME=splufadmin\nPASSWORD='$seedpw
 echo "$seed" >> /opt/splunkforwarder/etc/system/local/user-seed.conf
 ```
 
+ - The next step is to configure the Universal Forwarder to run on boot as our dedicated `splunk` user:
+
+`sudo /opt/splunkforwarder/bin/splunk enable boot-start -user splunk`
+
  - Now we are able to run the Splunk install, which involves accepting terms, and setting admin credentials (hint: use the space-bar to quickly scroll through terms & conditions):
 
 ```
@@ -71,10 +75,6 @@ Password must contain at least:
    * 8 total printable ASCII character(s).
 Please enter a new password: **************
 ```
-
- - No we need to configure the Universal Forwarder to run on boot as our dedicated `splunk` user:
-
-`sudo /opt/splunkforwarder/bin/splunk enable boot-start -user splunk`
 
  - Our next step is to grant the `splunk` user read access to our `/var/log/messages` file as well as our `/var/log/secure` file using the `setfacl` command. 
  - We need to make sure the `splunk` user has access to the logs it will be ingesting: 
