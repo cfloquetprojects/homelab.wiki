@@ -36,7 +36,7 @@ sudo yum -y install wget net-tools
 
 ```
 sudo useradd splunk
-sudo setfacl -m u:splunk:rwx /opt
+sudo setfacl -m u:splunk:rwx /opt/splunkforwarder/
 sudo su - splunk
 ```
 
