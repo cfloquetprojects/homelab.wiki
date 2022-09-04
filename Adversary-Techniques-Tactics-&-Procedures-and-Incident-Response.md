@@ -8,7 +8,7 @@
  - If you plan on running a virtualized environment on your own hardware, keep in mind that this can only be done on CPUs that support virtualization. I will be running my VMs on my local machine (using AMD Ryzen 5 2400G 3.60 GHz) 
 - 
 
-### Overview of Labs I will be demoing to prepare:
+### Overview of Labs:
  - Incident Response Investigations:
     - [Basics of Examining The Windows OS](https://github.com/cfloquetprojects/homelab/wiki/Basics-of-Examining-The-Windows-OS)
     - Examining Network Forensics
