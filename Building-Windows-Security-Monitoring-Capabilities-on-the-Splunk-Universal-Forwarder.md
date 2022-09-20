@@ -5,7 +5,6 @@
     - New Process Creation Activity
     - Printer Activity 
     - USB Device Activity
-    - New File Creation Activity
     - Audit Logs Cleared
 
 ### Resources:
