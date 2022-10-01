@@ -2,7 +2,6 @@
  - Endpoints are a major concern for any security specialist in the modern-era of remote work and thus remote network access. Todays lab covers steps to more effectively monitor and log `Windows 10` endpoints in particular, since these are most often used by employees and thus extremely common targets for malware. 
  - The following is not an exhaustive list of notable events to monitor, but for our use cases is what will be covered:
     - Local & Domain Authentication Audit Logs
-    - New Process Creation Activity
     - Printer Activity 
     - USB Device Activity
     - Audit Logs Cleared
