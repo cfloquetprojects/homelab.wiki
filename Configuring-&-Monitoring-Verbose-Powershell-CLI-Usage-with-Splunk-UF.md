@@ -1,5 +1,5 @@
 ### Introduction 
-It's not often we defenders embed tools beloved by our adversaries on systems they wish to compromise, but with such a powerful and prevalent tool, we aren't given much of a choice. [PowerShell](https://en.wikipedia.org/wiki/PowerShell) is a Windows command-line utility commonly used by attackers and sysadmins alike to gather information from a specific host or environment, and often readily available to be exploited for those already in your network. 
+It's not often we defenders leave tools beloved by our adversaries embedded on systems they wish to compromise, but with such a powerful and prevalent tool, we aren't given much of a choice. [PowerShell](https://en.wikipedia.org/wiki/PowerShell) is a Windows command-line utility commonly used by attackers and sysadmins alike to gather information from a specific host or environment, and often readily available to be exploited for those already in your network. 
 
 That is why today we will be leveraging domain-level group policy objects as well as a `Splunk Universal Forwarder` to both transcribe and centralize logs from distinct systems on any & all `PowerShell` commands. 
 
