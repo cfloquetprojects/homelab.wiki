@@ -13,13 +13,15 @@ This will allow us to have much greater visibility into the movements and intent
 
 - Mandiant Threat Research: [Greater Visibility Through PowerShell Logging](https://www.mandiant.com/resources/greater-visibilityt)
 
-- Malware Archaeology: [Windows Logging Cheat Sheet](https://static1.squarespace.com/static/552092d5e4b0661088167e5c/t/5c586681f4e1fced3ce1308b/1549297281905/Windows+Logging+Cheat+Sheet_ver_Feb_2019.pdf)
+- Malware Archaeology: [Windows PowerShell Logging Cheat Sheet](https://static1.squarespace.com/static/552092d5e4b0661088167e5c/t/59c1814829f18782e24f1fe2/1505853768977/Windows+PowerShell+Logging+Cheat+Sheet+ver+Sept+2017+v2.1.pdf)
 
 - Splunkbase: [DECRYPT2 App For Splunk](https://splunkbase.splunk.com/app/5565/)
 
 - Splunkbase: [Splunk Add-on for Microsoft Windows](https://splunkbase.splunk.com/app/742/)
 
- - Splunk Docs: [Admin Manual for Props.conf](https://docs.splunk.com/Documentation/Splunk/8.2.4/Admin/Propsconf)
+- Splunk Docs: [Detecting Anomalous Behavior within UBA using Powershell Transcription and Script Block Logging](https://docs.splunk.com/Documentation/UBA/5.1.0.1/GetDataIn/AddPowerShell)
+
+- Splunk Docs: [Admin Manual for Props.conf](https://docs.splunk.com/Documentation/Splunk/8.2.4/Admin/Propsconf)
 
 ### Configuring Domain Level GPOs for Enabling PowerShell Audit Logging:
 In order for us to truly begin to "win" investigations into `PowerShell` usage in our environment, we will need to accomplish the following, all of which will be covered in this lab:
