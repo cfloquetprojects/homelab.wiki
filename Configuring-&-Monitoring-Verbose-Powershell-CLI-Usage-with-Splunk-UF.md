@@ -9,9 +9,9 @@ This will allow us to have much greater visibility into the movements and intent
 
 ### Resources
 
-- [Powershell Power Hell: Hunting For Malicious Powershell With Splunk](https://conf.splunk.com/files/2016/slides/powershell-power-hell-hunting-for-malicious-use-of-powershell-with-splunk.pdf)
+- PowerShell Power Hell: [Hunting For Malicious PowerShell With Splunk](https://conf.splunk.com/files/2016/slides/powershell-power-hell-hunting-for-malicious-use-of-powershell-with-splunk.pdf)
 
-- Mandiant Threat Research: [Greater Visibility Through Powershell Logging](https://www.mandiant.com/resources/greater-visibilityt)
+- Mandiant Threat Research: [Greater Visibility Through PowerShell Logging](https://www.mandiant.com/resources/greater-visibilityt)
 
 - Malware Archaeology: [Windows Logging Cheat Sheet](https://static1.squarespace.com/static/552092d5e4b0661088167e5c/t/5c586681f4e1fced3ce1308b/1549297281905/Windows+Logging+Cheat+Sheet_ver_Feb_2019.pdf)
 
@@ -21,17 +21,16 @@ This will allow us to have much greater visibility into the movements and intent
 
  - Splunk Docs: [Admin Manual for Props.conf](https://docs.splunk.com/Documentation/Splunk/8.2.4/Admin/Propsconf)
 
-###
-
-In order for us to truly begin to "win" investigations into `Powershell` usage in our environment, we will need to accomplish the following, all of which will be covered in this lab:
+### Configuring Domain Level GPOs for Enabling PowerShell Audit Logging:
+In order for us to truly begin to "win" investigations into `PowerShell` usage in our environment, we will need to accomplish the following, all of which will be covered in this lab:
 1. Edit domain-level GPOs to enable logging for the following Event IDs:
    - Process Creation Auditing (4688), as well as processes started using CLI
    - Module Logging (4103), which records the pipeline execution details, as well as Script Block Logging (4104)
-   - Transcription, which will write all `Powershell` events (commands/results) to text files for analysis.
-2. Configure write-only permissions for domain-level users to `Powershell` transcript folder
-3. Monitoring folder/files where `Powershell` event logs will be stored using Splunks' `Universal Forwarder`  
-4. Using `props.conf` and `regex` on the `Indexer/Heavy Forwarder` in order to parse fields. 
-5. Identifying malicious `Powershell` using Splunk 
+   - Transcription, which will write all `PowerShell` events (commands/results) to text files for analysis.
+2. Configure write-only permissions for domain-level users to `PowerShell` transcript folder
+3. Monitoring folder/files where `PowerShell` event logs will be stored using Splunks' `Universal Forwarder`  
+4. Using `props.conf` and `regex` on the `Indexer/Heavy Forwarder` instance in order to parse fields, as well as trim unnecessary information and reduce noise/license impact. 
+5. Identifying malicious `PowerShell` using common TTPs mapped to the MITRE ATT&CK framework associated with this attack vector. 
 6. Create advanced searches which leverage the `DECRYPT2` app (see resources) to decrypt encoded commands.
 
 ### Pre-Flight Check:
@@ -41,7 +40,7 @@ In order for us to truly begin to "win" investigations into `Powershell` usage i
 
 Make sure you have an `indexer` or `heavy forwarder` configured to listening for the data that we will be sending to it prior to continuing as well. 
 
-### Configuring Domain-Level GPOs for Powershell Audit & Logging:
+### Configuring Domain-Level GPOs for PowerShell Audit & Logging:
 
 `PS> $basePath = 'HKLM:\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging'`
 
