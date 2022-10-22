@@ -1,8 +1,13 @@
 ### Introduction 
 
+
 ### Resources
+ - Splunk Docs: [Install a *nix Universal Forwarder](https://docs.splunk.com/Documentation/Forwarder/9.0.1/Forwarder/Installanixuniversalforwarder)
+ - Patrick Bareiss: [Monitoring Linux Servers with Splunk](https://www.patrick-bareiss.com/monitoring-linux-server-with-splunk/)
+ - Splunkbase: [Splunk Add-on for Unix and Linux](https://splunkbase.splunk.com/app/833)
+ - Splunk Docs: [Secure Linux Universal Forwarders with a Least Privileged User](https://docs.splunk.com/Documentation/Forwarder/9.0.1/Forwarder/Installleastprivileged)
 
-
+### Obtaining and Installing Required Apps:
 While we are on our deployment server, let's quickly also create an app that can be used to test the monitoring of our *nix based hosts as well
 
 ```
