@@ -22,6 +22,7 @@
  - Patrick Bareiss: [Monitoring Linux Servers with Splunk](https://www.patrick-bareiss.com/monitoring-linux-server-with-splunk/)
  - Sandfly Security: [Using Linux utmpdump for Forensics and Detecting Log File Tampering](https://www.sandflysecurity.com/blog/using-linux-utmpdump-for-forensics-and-detecting-log-file-tampering/)
  - Hurricane Labs: [Deploying the Splunk Universal Forwarder on Linux](https://hurricanelabs.com/splunk-tutorials/deploying-the-splunk-universal-forwarder-on-linux/)
+ - Bruce Nikkel: [Practical Linux Forensics (2021)](https://reconshell.com/wp-content/uploads/2021/11/Practical-Linux-Forensics-A-Guide-for-Digital-Investigators.pdf)
  - Splunkbase: [Splunk Add-on for Unix and Linux](https://splunkbase.splunk.com/app/833)
  - Splunk Docs: [Secure Linux Universal Forwarders with a Least Privileged User](https://docs.splunk.com/Documentation/Forwarder/9.0.1/Forwarder/Installleastprivileged)
  - Splunk: [Splunk Validated Architectures](https://www.splunk.com/pdfs/technical-briefs/splunk-validated-architectures.pdf)
