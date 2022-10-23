@@ -4,6 +4,7 @@
  - Unlike many other tutorials you will find online, we will be installing the forwarding agent under a dedicated `non-root` splunk service account. This is a very important best practice from a security perspective, and all things considered granularly adding specific read access to the files/directories which need to be monitored isn't all that difficult when compared to the risk of delegating `root` or even `sudoer` access. 
 
 ### Diagram of Forwarding Architecture:
+ - Shown below is diagram which outlines at a very high level how we can deploy apps (configurations) to our universal forwarder clients which then dictate what data or logs are forwarded to our intermediate forwarding tier and finally the cloud: 
 ![NixfwdSplunk](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/NixSrvUF/nixfwdsplunk.PNG)
 
 ### Resources
