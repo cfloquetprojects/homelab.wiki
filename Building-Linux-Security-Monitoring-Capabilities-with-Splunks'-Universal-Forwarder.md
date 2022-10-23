@@ -2,6 +2,12 @@
  - UNIX and Linux operating systems are often regarded as "built secure" and therefore somehow impervious to malware and malicious activity. Unfortunately, this couldn't be further from the case. We as security investigators must take extra steps to gain visibility into those hard to reach places and difficult to configure systems because that is where our adversaries most often hide. 
  - Today we will be installing the [Splunk Universal Forwarder](https://www.splunk.com/en_us/download/universal-forwarder.html) onto a Red Hat Enterprise Linux (RHEL) 7 host in order to collect important security logs which can often be used to detect malicious activity, or trace/track a threat actor after a breach has occurred. 
  - Unlike many other tutorials you will find online, we will be installing the forwarding agent under a dedicated `non-root` splunk service account. This is a very important best practice from a security perspective, and all things considered granularly adding specific read access to the files/directories which need to be monitored isn't all that difficult when compared to the risk of delegating `root` or even `sudoer` access. 
+   > 💡 As of v9, the Linux installation package for Splunk UF automatically installs a "least privileged" user. This has been a long time coming, with the many aforementioned security benefits of having a non-root user which is allocated only the exact privileges needed to run/forward system/authentication logs. 
+
+ - The two primary log sources we will be monitoring in order to track actions and logins on each host with an `Universal Forwarder` agent are as follows:
+  > `/var/log/messages` contains all system messages, including the those which are logged during system startup such as mail, cron, daemon, kern, auth, etc.
+
+ > `/var/log/secure` primarily contains logs relating to authentication and authorization privileges. The `Secure Shell Daemon (sshd)` logs all important remote authentication messages here, including unsuccessful login which is useful in tracking brute force attempts. 
 
 ### Diagram of Deployment/Forwarding Architecture:
  - Shown below is diagram which outlines at a very high level how we can deploy apps (configurations) to our universal forwarder clients which then dictate what data or logs are forwarded to our intermediate forwarding tier and finally the cloud: 
@@ -17,6 +23,23 @@
  - Splunk Docs: [Secure Linux Universal Forwarders with a Least Privileged User](https://docs.splunk.com/Documentation/Forwarder/9.0.1/Forwarder/Installleastprivileged)
  - Splunk: [Splunk Validated Architectures](https://www.splunk.com/pdfs/technical-briefs/splunk-validated-architectures.pdf)
  - Graffletopia: [Splunk Documentation Stencil Icons](https://www.graffletopia.com/stencils/1097)
+
+### Pre-Flight Check:
+ - Ensure you have a properly networked, updated, and patched RHEL 7 system. If you're unsure how to obtain licenses for RHEL based systems I created a [Red Hat Developer Account](https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/registrations?client_id=rhd-web&redirect_uri=https%3A%2F%2Fdevelopers.redhat.com&state=3f6b0055-5ecb-4291-b0d4-2d44693ee41e&response_mode=fragment&response_type=code&scope=openid&nonce=2a42f4ef-ef32-476b-8fe6-85d4be794d86) which comes with 15 free licenses, more than enough for our purposes in an educational context. 
+ - Go create a splunk account in order to [download the latest version](https://www.splunk.com/en_us/download/universal-forwarder.html) of the `Universal Forwarder`. 
+
+### Preparing RHEL 7 Host for Installation:
+ - Just to re-enforce what was outlined above, let's make sure we have the latest packages available to us installed, while also grabbing some useful utilities we will be using later on like `wget` and `tree`. 
+
+```
+sudo yum -y update
+sudo yum -y upgrade
+sudo yum -y install wget net-tools tree
+```
+
+ - Now that we're fully updated & patched, using the `mkdir` command as a `sudoer` user we can now create the folder we will be storing the configuration files for our universal forwarder in, under `/opt/splunkforwarder`:
+
+`sudo mkdir -p /opt/splunkforwarder`
 
 ### Obtaining and Installing Required Apps:
  - While we are on our deployment server, let's quickly also create an app that can be used to test the monitoring of our *nix based hosts as well
