@@ -3,6 +3,8 @@
  - Today we will be installing the [Splunk Universal Forwarder](https://www.splunk.com/en_us/download/universal-forwarder.html) onto a Red Hat Enterprise Linux (RHEL) 7 host in order to collect important security logs which can often be used to detect malicious activity, or trace/track a threat actor after a breach has occurred. 
  - Unlike many other tutorials you will find online, we will be installing the forwarding agent under a dedicated `non-root` splunk service account. This is a very important best practice from a security perspective, and all things considered granularly adding specific read access to the files/directories which need to be monitored isn't all that difficult when compared to the risk of delegating `root` or even `sudoer` access. 
 
+![NixfwdSplunk](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/NixSrvUF/nixfwdsplunk.PNG)
+
 ### Resources
  - Splunk Docs: [Install a *nix Universal Forwarder](https://docs.splunk.com/Documentation/Forwarder/9.0.1/Forwarder/Installanixuniversalforwarder)
  - Patrick Bareiss: [Monitoring Linux Servers with Splunk](https://www.patrick-bareiss.com/monitoring-linux-server-with-splunk/)
