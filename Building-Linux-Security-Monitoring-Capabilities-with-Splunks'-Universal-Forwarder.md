@@ -4,10 +4,12 @@
  - Unlike many other tutorials you will find online, we will be installing the forwarding agent under a dedicated `non-root` splunk service account. This is a very important best practice from a security perspective, and all things considered granularly adding specific read access to the files/directories which need to be monitored isn't all that difficult when compared to the risk of delegating `root` or even `sudoer` access. 
    > 💡 As of v9, the Linux installation package for Splunk UF automatically installs a "least privileged" user. This has been a long time coming, with the many aforementioned security benefits of having a non-root user which is allocated only the exact privileges needed to run/forward system/authentication logs. 
 
- - The two primary log sources we will be monitoring in order to track actions and logins on each host with an `Universal Forwarder` agent are as follows:
-  > `/var/log/messages` contains all system messages, including the those which are logged during system startup such as mail, cron, daemon, kern, auth, etc.
+ - The three primary log sources we will be monitoring in order to track actions and logins on each *nix host with an `Universal Forwarder` agent are as follows:
+  > `/home/*/.bash_history` will monitor the bash history for all authenticated users on the system. 
 
- > `/var/log/secure` primarily contains logs relating to authentication and authorization privileges. The `Secure Shell Daemon (sshd)` logs all important remote authentication messages here, including unsuccessful login which is useful in tracking brute force attempts. 
+ > `/root/bash_history` will monitor the bash history for specifically the `root` user.
+
+ > `/var/log/wtmp` combined with the `utmpdump` utility provides a useful history of successful logins and logouts, this log is also useful for detecting log tampering. 
 
 ### Diagram of Deployment/Forwarding Architecture:
  - Shown below is diagram which outlines at a very high level how we can deploy apps (configurations) to our universal forwarder clients which then dictate what data or logs are forwarded to our intermediate forwarding tier and finally the cloud: 
