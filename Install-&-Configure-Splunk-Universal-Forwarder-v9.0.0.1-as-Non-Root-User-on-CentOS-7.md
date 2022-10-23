@@ -2,7 +2,7 @@
  - Monitoring Unix/Linux devices using the `Splunk Universal Forwarder` agent can be extremely rewarding in terms of yielding a wealth of information about a particular host using relatively lightweight and simple configurations. 
  - We will be installing `Splunk Universal Forwarder v9.0.0.1` onto a `Centos 7` host, make sure this host is built in advance and that you have access to an account with at minimum `sudoer` privileges. 
    - This is mainly to create the `non-sudoer` splunk service account, which will be created and granted only the minimum level of permissions required to do it's job as a forwarder. 
-   > 💡 As of version 9.0, the Linux installation package automatically installs a "least privileged" user. This has been a long time coming, with many benefits of having a non-root user which provides the exact privileges needed to run the universal forwarder.
+
 
  - The two primary log sources we will be monitoring in order to track actions and logins on each host with an `Universal Forwarder` agent are as follows:
   > `/var/log/messages` contains all system messages, including the those which are logged during system startup such as mail, cron, daemon, kern, auth, etc.
@@ -25,7 +25,7 @@
 ```
 sudo yum -y update
 sudo yum -y upgrade
-sudo yum -y install wget net-tools 
+sudo yum -y install wget net-tools tree
 ```
 
  - Using the `mkdir` command we can now create the folder we will be storing the configuration files for our universal forwarder in, under `/opt/splunkforwarder`:
@@ -44,7 +44,7 @@ sudo su - splunk
 
 ```
 cd /opt/splunkforwarder
-wget -O splunkforwarder.tgz "https://download.splunk.com/products/universalforwarder/releases/9.0.0.1/linux/splunkforwarder-9.0.0.1-9e907cedecb1-Linux-x86_64.tgz"
+wget -O splunkforwarder.tgz "https://download.splunk.com/products/universalforwarder/releases/9.0.1/linux/splunkforwarder-9.0.1-82c987350fde-Linux-ppc64le.tgz"
 ```
 
 ### Installation of Splunk Universal Forwarder:
