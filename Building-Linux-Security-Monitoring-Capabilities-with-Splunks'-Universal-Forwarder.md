@@ -9,7 +9,9 @@
 
  > `/root/bash_history` will monitor the bash history for specifically the `root` user.
 
- > `/var/log/wtmp` combined with the `utmpdump` utility provides a useful history of successful logins and logouts, this log is also useful for detecting log tampering. 
+ > `/var/log/wtmp` combined with the [utmpdump](https://www.unix.com/man-page/suse/1/utmpdump/) utility provides a useful history of successful logins and logouts (when combined with either `wtmp` or `utmp` log files, this log is also useful for detecting log tampering. 
+   > 💡 The reason `utmpdump` is useful for detecting log tampering is because it does essentially no parsing on its down, only rendering the raw data for the user to do what they want with. This makes it more impervious to corruption and renders tampered log entries in null format, rather than removing them entirely. 
+
 
 ### Diagram of Deployment/Forwarding Architecture:
  - Shown below is diagram which outlines at a very high level how we can deploy apps (configurations) to our universal forwarder clients which then dictate what data or logs are forwarded to our intermediate forwarding tier and finally the cloud: 
@@ -23,6 +25,7 @@
  - Sandfly Security: [Using Linux utmpdump for Forensics and Detecting Log File Tampering](https://www.sandflysecurity.com/blog/using-linux-utmpdump-for-forensics-and-detecting-log-file-tampering/)
  - Hurricane Labs: [Deploying the Splunk Universal Forwarder on Linux](https://hurricanelabs.com/splunk-tutorials/deploying-the-splunk-universal-forwarder-on-linux/)
  - Bruce Nikkel: [Practical Linux Forensics (2021)](https://reconshell.com/wp-content/uploads/2021/11/Practical-Linux-Forensics-A-Guide-for-Digital-Investigators.pdf)
+ - Red Hat Docs: [An Introduction to Linux User Account Monitoring](https://www.redhat.com/sysadmin/monitor-users-linux)
  - Splunkbase: [Splunk Add-on for Unix and Linux](https://splunkbase.splunk.com/app/833)
  - Splunk Docs: [Secure Linux Universal Forwarders with a Least Privileged User](https://docs.splunk.com/Documentation/Forwarder/9.0.1/Forwarder/Installleastprivileged)
  - Splunk: [Splunk Validated Architectures](https://www.splunk.com/pdfs/technical-briefs/splunk-validated-architectures.pdf)
