@@ -16,7 +16,7 @@
 
 ### Diagram of Deployment/Forwarding Architecture:
  - Shown below is diagram which outlines at a very high level how we can deploy apps (configurations) to our universal forwarder clients which then dictate what data or logs are forwarded to our intermediate forwarding tier and finally the cloud: 
-   > 💡 Please note that while this diagram depicts some of the other common Linux distributions we can deploy a universal forwarder agent onto, for the purposes of this tutorial _I will only be covering the commands to install/configure the agent on RHEL 7._
+   > 💡 Please note that while this diagram depicts some of the other common Linux distributions we can deploy a universal forwarder agent onto, for the purposes of this tutorial _I will only be covering the commands to install/configure the agent on CentOS based distributions (RHEL, AL2)._
 
 ![NixfwdSplunk](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/diag.PNG)
 
