@@ -18,7 +18,7 @@
  - Shown below is diagram which outlines at a very high level how we can deploy apps (configurations) to our universal forwarder clients which then dictate what data or logs are forwarded to our intermediate forwarding tier and finally the cloud: 
    > 💡 Please note that while this diagram depicts some of the other common Linux distributions we can deploy a universal forwarder agent onto, for the purposes of this tutorial _I will only be covering the commands to install/configure the agent on RHEL 7._
 
-![NixfwdSplunk](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/NixSrvUF/nixfwdsplunk.PNG)
+![NixfwdSplunk](https://github.com/cfloquetprojects/homelab/blob/main/Splunk/diag.PNG)
 
 ### Resources
  - Splunk Docs: [Install a *nix Universal Forwarder](https://docs.splunk.com/Documentation/Forwarder/9.0.1/Forwarder/Installanixuniversalforwarder)
