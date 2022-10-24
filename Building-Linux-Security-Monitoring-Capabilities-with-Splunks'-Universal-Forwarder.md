@@ -36,18 +36,26 @@
  - Ensure you have a properly networked, updated, and patched RHEL 7 system. If you're unsure how to obtain licenses for RHEL based systems I created a [Red Hat Developer Account](https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/registrations?client_id=rhd-web&redirect_uri=https%3A%2F%2Fdevelopers.redhat.com&state=3f6b0055-5ecb-4291-b0d4-2d44693ee41e&response_mode=fragment&response_type=code&scope=openid&nonce=2a42f4ef-ef32-476b-8fe6-85d4be794d86) which comes with 15 free licenses, more than enough for our purposes in an educational context. 
  - Go create a splunk account in order to [download the latest version](https://www.splunk.com/en_us/download/universal-forwarder.html) of the `Universal Forwarder`. 
 
-### Preparing RHEL 7 Host for Installation:
+### Preparing RHEL 7 Host for Splunk Installation:
  - Just to re-enforce what was outlined above, let's make sure we have the latest packages available to us installed, while also grabbing some useful utilities we will be using later on like `wget` and `tree`. 
 
 ```
-sudo yum -y update
-sudo yum -y upgrade
-sudo yum -y install wget net-tools tree
+$ sudo yum -y update
+$ sudo yum -y upgrade
+$ sudo yum -y install wget net-tools tree
 ```
 
- - Now that we're fully updated & patched, using the `mkdir` command as a `sudoer` user we can now create the folder we will be storing the configuration files for our universal forwarder in, under `/opt/splunkforwarder`:
+ - Now that we're fully updated & patched, let's create our dedicated `splunk` user with the `useradd` command. 
 
-`sudo mkdir -p /opt/splunkforwarder`
+```
+$ sudo useradd splunk
+$ sudo su - splunk
+```
+
+
+ - Using the `mkdir` command as the `splunk` user we can now create the folder we will be storing the configuration files for our universal forwarder in, under `/opt/splunkforwarder`:
+
+`$ sudo mkdir -p /opt/splunkforwarder`
 
 ### Obtaining and Installing Required Apps:
  - While we are on our deployment server, let's quickly also create an app that can be used to test the monitoring of our *nix based hosts as well
