@@ -5,13 +5,13 @@
    > 💡 As of v9, the Linux installation package for Splunk UF automatically installs a "least privileged" user. This has been a long time coming, with the many aforementioned security benefits of having a non-root user which is allocated only the exact privileges needed to run/forward system/authentication logs. 
 
  - The three primary log sources we will be monitoring in order to track actions and logins on each *nix host with an `Universal Forwarder` agent are as follows:
-  > `/home/*/.bash_history` will monitor the bash history for all authenticated users on the system. 
+    - `/home/*/.bash_history` will monitor the bash history for all authenticated users on the system. 
 
- > `/root/bash_history` will monitor the bash history for specifically the `root` user.
+    - `/root/bash_history` will monitor the bash history for specifically the `root` user.
 
- > `/var/log/wtmp` combined with the [utmpdump](https://www.unix.com/man-page/suse/1/utmpdump/) utility provides a useful history of successful logins and logouts (when combined with either `wtmp` or `utmp` log files, this log is also useful for detecting log tampering.
+    - `/var/log/wtmp` combined with the [utmpdump](https://www.unix.com/man-page/suse/1/utmpdump/) utility provides a useful history of successful logins and logouts (when combined with either `wtmp` or `utmp` log files, this log is also useful for detecting log tampering.
  
-   > 💡 The reason `utmpdump` is useful for detecting log tampering is because it does essentially no parsing on its down, only rendering the raw data for the user to do what they want with. This makes it more impervious to corruption and renders tampered log entries in null format, rather than removing them entirely. 
+      > 💡 The reason `utmpdump` is useful for detecting log tampering is because it does essentially no parsing on its down, only rendering the raw data for the user to do what they want with. This makes it more impervious to corruption and renders tampered log entries in null format, rather than removing them entirely. 
 
 
 ### Diagram of Deployment/Forwarding Architecture:
