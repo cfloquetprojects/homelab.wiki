@@ -9,7 +9,8 @@
 
  > `/root/bash_history` will monitor the bash history for specifically the `root` user.
 
- > `/var/log/wtmp` combined with the [utmpdump](https://www.unix.com/man-page/suse/1/utmpdump/) utility provides a useful history of successful logins and logouts (when combined with either `wtmp` or `utmp` log files, this log is also useful for detecting log tampering. 
+ > `/var/log/wtmp` combined with the [utmpdump](https://www.unix.com/man-page/suse/1/utmpdump/) utility provides a useful history of successful logins and logouts (when combined with either `wtmp` or `utmp` log files, this log is also useful for detecting log tampering.
+ 
    > 💡 The reason `utmpdump` is useful for detecting log tampering is because it does essentially no parsing on its down, only rendering the raw data for the user to do what they want with. This makes it more impervious to corruption and renders tampered log entries in null format, rather than removing them entirely. 
 
 
