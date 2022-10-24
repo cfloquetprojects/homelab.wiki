@@ -45,17 +45,43 @@ $ sudo yum -y upgrade
 $ sudo yum -y install wget net-tools tree
 ```
 
- - Now that we're fully updated & patched, let's create our dedicated `splunk` user with the `useradd` command. 
+ - Now that we're fully updated & patched, let's create a dedicated installation directory for the forwarder using `mkdir` under `/opt/splunkforwarder`, and assign full permissions to a new dedicated `splunk` user with the `useradd` command and `chown` commands, respectively. 
 
 ```
+$ sudo mkdir -p /opt/splunkforwarder
 $ sudo useradd splunk
-$ sudo su - splunk
+$ sudo chown -R splunk:splunk /opt/splunkforwarder
 ```
 
+ - Now that we have our dedicated working installation directory, along with a dedicated _non-sudoer_ `splunk` user with full permissions to the aforementioned direcotry, 
 
- - Using the `mkdir` command as the `splunk` user we can now create the folder we will be storing the configuration files for our universal forwarder in, under `/opt/splunkforwarder`:
+```
+$ sudo su - splunk
+$ ls -l /opt
+total 0
+drwxr-xr-x. 2 splunk splunk 6 Oct 23 22:31 splunkforwarder
+```
 
-`$ sudo mkdir -p /opt/splunkforwarder`
+ - Now that we've confirmed our installation directory has the correct permissions, let's navigate to it as the `splunk` user and use the `wget` utility to fetch Splunks Universal Forwarder (check [latest version of UF here](https://www.splunk.com/en_us/download/universal-forwarder.html) as of this writing it is v9.0.1):
+
+```
+$ cd /opt/splunkforwarder
+$ wget -O splunkforwarder.tgz "https://download.splunk.com/products/universalforwarder/releases/9.0.1/linux/splunkforwarder-9.0.1-82c987350fde-Linux-ppc64le.tgz"
+```
+
+ - Using the `tar` utility we can extract/install the contents of the `tarball` file that we just fetched from Splunk:
+
+`$ tar -xvzf /opt/splunkforwarder/splunkforwarder.tgz -C /opt/`
+
+### Generating Strong Administrator Credentials for Splunk Universal Forwarder:
+- Let's create a strong randomized credential pair for our forwarder using the `openssl` utility built into Linux. Once we do so we won't be prompted to enter one during actual installation in the next step. 
+  > 💡 Splunk automatically encrypts and removes the data present within the initial `user-seed.conf` file, and if you're curious for more information about how to secure administrator credentials for Splunk they have a [very useful article on this exact topic](https://docs.splunk.com/Documentation/Splunk/9.0.1/Security/Secureyouradminaccount) on their docs page.
+
+```
+seedpw=$(openssl rand -base64 20)
+seed=$'[user_info]\nUSERNAME=splufadmin\nPASSWORD='$seedpw
+echo "$seed" >> /opt/splunkforwarder/etc/system/local/user-seed.conf
+```
 
 ### Obtaining and Installing Required Apps:
  - While we are on our deployment server, let's quickly also create an app that can be used to test the monitoring of our *nix based hosts as well
