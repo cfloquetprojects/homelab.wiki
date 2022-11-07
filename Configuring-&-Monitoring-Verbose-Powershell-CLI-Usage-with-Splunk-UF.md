@@ -1,11 +1,10 @@
 ### Introduction 
 It's not often we defenders leave tools beloved by our adversaries embedded on systems they wish to compromise, but with such a powerful and prevalent tool, we aren't given much of a choice. [PowerShell](https://en.wikipedia.org/wiki/PowerShell) is a Windows command-line utility commonly used by attackers and sysadmins alike to gather information from a specific host or environment, and often readily available to be exploited for those already in your network. 
 
-That is why today we will be leveraging domain-level group policy objects as well as a `Splunk Universal Forwarder` to both transcribe and centralize logs from distinct systems on any & all `PowerShell` commands. 
+In order to combat this issue head on, we will be leveraging domain-level group policy objects (GPOs) as well as the `Splunk Universal Forwarder` agent to both transcribe and centralize logs from distinct `Windows 10` systems on any & all `PowerShell` commands. 
 
-In addition to this, we will also be configuring auditing of all user logon/logoff events to better track authentication events, as well as get alerts for potentially suspicious activity like lockouts. 
-
-This will allow us to have much greater visibility into the movements and intentions of our adversaries and detect them much more quickly before they are able to achieve lateral movement or establish a foothold. 
+Unfortunately, despite `PowerShell` being so robust in its capabilities, by default it doesn't actually leave many artifacts behind on the localhost of it's own execution, let alone verbose transcripts of the different commands run or what their associated results were. 
+  - We will be walking through enabling not only logging the `PowerShell` commands being run by a user on a given host, but also also full transcript of data being returned within that terminal to understand what information may have been yielded. 
 
 ### Resources
 
