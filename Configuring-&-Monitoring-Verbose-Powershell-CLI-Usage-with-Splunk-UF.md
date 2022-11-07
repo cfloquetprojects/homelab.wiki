@@ -25,7 +25,7 @@ Unfortunately, despite `PowerShell` being so robust in its capabilities, _by def
 ### Configuring Domain Level GPOs for Enabling PowerShell Audit Logging:
 In order for us to truly begin to "win" investigations into `PowerShell` usage in our environment, we will need to accomplish the following, all of which will be covered in this lab:
 1. Edit domain-level GPOs to enable the following different logging features:
-   - Module Logging, in the context of PowerShell auditing, records the pipeline execution details (which includes variable initialization and command invocations), but doesn't reliably capture any & all commands executed, which is why we will also be enabling `Script Block Logging` and especially `Transcription Logging`.   
+   - Module Logging (4103), in the context of PowerShell auditing, records the pipeline execution details (which includes variable initialization and command invocations), but doesn't reliably capture any & all commands executed, which is why we will also be enabling `Script Block Logging` and especially `Transcription Logging`.   
    - We can enable Script Block Logging (4104), which will record the input of every PowerShell command on the host, but if we really want the most verbose output we should turn on `transcription`, which will write not only the commands entered _but also their respective results as the attacker sees them._
    - Lastly, and perhaps most importantly, is _transcription_, which creates a unique record of every `PowerShell` session, including all input and output text. The notable exception to what gets recorded here (which is recorded by Module and Script Block logging) is the contents of executed scripts, or outputs written to other destinations such as the file system. 
 
@@ -43,11 +43,15 @@ In order for us to truly begin to "win" investigations into `PowerShell` usage i
 
 Make sure you have an `indexer` or `heavy forwarder` configured to listening for the data that we will be sending to it prior to continuing as well. 
 
-### Configuring Domain-Level GPOs for PowerShell Audit & Logging:
+### Configuring Domain-Level GPOs for PowerShell Module, Script Block, and Transcription Logging:
 First things first, on either our domain controller or dedicated management host (whichever has direct access to edit/modify existing domain-level group policy objects) within `Server Manager` navigate to `Tools > Group Policy Management`:
  > 💣 Make sure you are logging into the device you wish to manage group policies using an account which is part of the `Domain Administrators` group within the AD domain you are managing. Otherwise, you will not be able to make any changes to domain-level group policy objects (GPOs). 
 
+[1]
 
+
+
+### Validating Proper Logging Configuration using PowerShell:
 
 
 `PS> $basePath = 'HKLM:\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging'`
