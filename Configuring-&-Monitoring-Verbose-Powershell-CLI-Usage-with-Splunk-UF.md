@@ -3,7 +3,7 @@ It's not often we defenders leave tools beloved by our adversaries embedded on s
 
 In order to combat this issue head on, we will be leveraging domain-level group policy objects (GPOs) as well as the `Splunk Universal Forwarder` agent to both transcribe and centralize logs from distinct `Windows 10` systems on any & all `PowerShell` commands. 
 
-Unfortunately, despite `PowerShell` being so robust in its capabilities, by default it doesn't actually leave many artifacts behind on the localhost of it's own execution, let alone verbose transcripts of the different commands run or what their associated results were. 
+Unfortunately, despite `PowerShell` being so robust in its capabilities, _by default it doesn't actually leave many artifacts behind on the localhost of it's own execution_, let alone verbose transcripts of the different commands run or what their associated results were. 
   - We will be walking through enabling not only logging the `PowerShell` commands being run by a user on a given host, but also also full transcript of data being returned within that terminal to understand what information may have been yielded. 
 
 ### Resources
@@ -35,13 +35,14 @@ In order for us to truly begin to "win" investigations into `PowerShell` usage i
 
 ### Pre-Flight Check:
 - We will be using essentially two distinct machines in todays lab, but this is built upon previous labs where we have configured `Active Directory`, `Splunk Enterprise`, and other important infrastructure on servers that will not be covered in todays lab. 
+ - At the very least, you'll need a dedicated domain controller as well as a domain-joined Win10 client, which will be used to deploy group policies to and monitor `PowerShell` activity on. 
 
 - The machines I am using involve a management server running on `Windows Server 2016`, with a Splunk Universal forwarder configured on it that has a separate `Deployment Server` for installing/removing apps, but this is not entirely necessary and the edits we will do later can be done at `$SPLUNK_HOME/etc/system/local/inputs.conf`. 
 
 Make sure you have an `indexer` or `heavy forwarder` configured to listening for the data that we will be sending to it prior to continuing as well. 
 
 ### Configuring Domain-Level GPOs for PowerShell Audit & Logging:
-
+First things first, within either our domain controller or dedicated management host (whichever has direct access to edit/modify existing domain-level group policy objects. 
 `PS> $basePath = 'HKLM:\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging'`
 
 
