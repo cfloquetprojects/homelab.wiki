@@ -49,8 +49,6 @@ First things first, on either our domain controller or dedicated management host
 
 [1]
 
-
-
 ### Validating Proper Logging Configuration using PowerShell:
 
 
@@ -61,3 +59,6 @@ First things first, on either our domain controller or dedicated management host
 
 
 <to be continued..>
+
+ > 💡 Invocation Headers are important to include because this is what allows us to get a start time for each terminal session, which helps during an incident response investigation to establish timelines etc. 
+
