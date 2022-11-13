@@ -8,7 +8,9 @@ Unfortunately, despite `PowerShell` being so robust in its capabilities, _by def
 
 ### Resources
 
-- Splunk Conf2016: [PowerShell Power Hell: Hunting For Malicious PowerShell With Splunk](https://conf.splunk.com/files/2016/slides/powershell-power-hell-hunting-for-malicious-use-of-powershell-with-splunk.pdf)
+- Splunk Conf2016: [PowerShell Power Hell: Hunting For Malicious PowerShell With Splunk (Slides)](https://conf.splunk.com/files/2016/slides/powershell-power-hell-hunting-for-malicious-use-of-powershell-with-splunk.pdf)
+
+- Splunk Conf2016: [PowerShell Power Hell: Hunting for Malicious use of PowerShell (Video)](https://www.youtube.com/watch?v=hO4qBUadMe4&ab_channel=RyanChapman)
 
 - Mandiant Threat Research: [Greater Visibility Through PowerShell Logging](https://www.mandiant.com/resources/greater-visibilityt)
 
