@@ -22,6 +22,8 @@ Unfortunately, despite `PowerShell` being so robust in its capabilities, _by def
 
 - Microsoft Docs: [Command Line Process Auditing (via GPOs)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing)
 
+- Internet Archive: [No Easy Breach: Challenges and Lessons Learned from an Epic Investigation](https://archive.org/details/No_Easy_Breach)
+
 - Splunk Docs: [Admin Manual for Props.conf](https://docs.splunk.com/Documentation/Splunk/8.2.4/Admin/Propsconf)
 
 ### Configuring Domain Level GPOs for Enabling PowerShell Audit Logging:
