@@ -20,6 +20,8 @@ Unfortunately, despite `PowerShell` being so robust in its capabilities, _by def
 
 - Splunk Docs: [Detecting Anomalous Behavior within UBA using Powershell Transcription and Script Block Logging](https://docs.splunk.com/Documentation/UBA/5.1.0.1/GetDataIn/AddPowerShell)
 
+- Microsoft Docs: [Command Line Process Auditing (via GPOs)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing)
+
 - Splunk Docs: [Admin Manual for Props.conf](https://docs.splunk.com/Documentation/Splunk/8.2.4/Admin/Propsconf)
 
 ### Configuring Domain Level GPOs for Enabling PowerShell Audit Logging:
