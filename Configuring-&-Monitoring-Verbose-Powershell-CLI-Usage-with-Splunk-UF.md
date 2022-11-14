@@ -28,7 +28,7 @@ Unfortunately, despite `PowerShell` being so robust in its capabilities, _by def
 
 - Splunk Docs: [Admin Manual for Props.conf](https://docs.splunk.com/Documentation/Splunk/8.2.4/Admin/Propsconf)
 
-### Configuring Domain Level GPOs for Enabling PowerShell Audit Logging:
+### Agenda:
 In order for us to truly begin to "win" investigations into `PowerShell` usage in our environment, we will need to accomplish the following, all of which will be covered in this lab:
 1. Edit domain-level GPOs to enable the following different logging features:
    - Module Logging (4103), in the context of PowerShell auditing, records the pipeline execution details (which includes variable initialization and command invocations), but doesn't reliably capture any & all commands executed, which is why we will also be enabling `Script Block Logging` and especially `Transcription Logging`.   
@@ -54,6 +54,25 @@ First things first, on either our domain controller or dedicated management host
  > 💣 Make sure you are logging into the device you wish to manage group policies using an account which is part of the `Domain Administrators` group within the AD domain you are managing. Otherwise, you will not be able to make any changes to domain-level group policy objects (GPOs). 
 
 [1]
+
+- Once we have our `Group Policy Management` console open, navigate to your domain (which in my home lab is _yellowstone.local_, but in your environment is almost certainly different) navigate and right click to "Edit" the `Default Domain Policy`, as shown in the screenshot below:
+
+[2]
+
+- This will open up the specific (domain-level) `Group Policy Editor`, which is how we will interact with and modify our GPOs via, but the changes we make can also be done at the registry level using an elevated terminal. 
+
+- Navigate to `Windows PowerShell` within `Windows Components` as shown below, where we will be met with options to configure the different features that were discussed earlier, such as `Module Logging`, `Script Block Logging`, as well as `Transcription`: 
+ 
+
+### Creating & Configuring Permissions for PowerShell Transcription Folder: 
+ - In order for us to collect transcribed PowerShell logs, we will need to define a folder path where the `.txt` files which will be generated can be stored, which I have chosen to store in `C:\Windows\Logs\powershell`
+ > 💣 It's critical that (as shown in the screenshot below) we leave `Modify` permissions unchecked for this user group, as this is what essentially disallows log tampering. 
+
+[0]
+
+
+
+
 
 ### Validating Proper Logging Configuration using PowerShell:
 
