@@ -62,17 +62,16 @@ First things first, on either our domain controller or dedicated management host
 - This will open up the specific (domain-level) `Group Policy Editor`, which is how we will interact with and modify our GPOs via, but the changes we make can also be done at the registry level using an elevated terminal. 
 
 - Navigate to `Windows PowerShell` within `Windows Components` as shown below, where we will be met with options to configure the different features that were discussed earlier, such as `Module Logging`, `Script Block Logging`, as well as `Transcription`: 
- 
+
+[3]
+
+- 
 
 ### Creating & Configuring Permissions for PowerShell Transcription Folder: 
  - In order for us to collect transcribed PowerShell logs, we will need to define a folder path where the `.txt` files which will be generated can be stored, which I have chosen to store in `C:\Windows\Logs\powershell`
  > 💣 It's critical that (as shown in the screenshot below) we leave `Modify` permissions unchecked for this user group, as this is what essentially disallows log tampering. 
 
 [0]
-
-
-
-
 
 ### Validating Proper Logging Configuration using PowerShell:
 
