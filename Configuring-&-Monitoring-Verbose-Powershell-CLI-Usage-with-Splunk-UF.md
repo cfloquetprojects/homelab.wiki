@@ -61,7 +61,7 @@ First things first, on either our domain controller or dedicated management host
 
 - This will open up the specific (domain-level) `Group Policy Editor`, which is how we will interact with and modify our GPOs via, but the changes we make can also be done at the registry level using an elevated terminal. 
 
-- Navigate to `Windows PowerShell` within `Windows Components` as shown below, where we will be met with options to configure the different features that were discussed earlier, such as `Module Logging`, `Script Block Logging`, as well as `Transcription`: 
+- Navigate to `Windows PowerShell` within `Windows Components` as shown below, where we will be met with options to configure the different features that were discussed earlier, such as `Module Logging`, `Script Block Logging`, as well as `Transcription`:
 
 [3]
 
