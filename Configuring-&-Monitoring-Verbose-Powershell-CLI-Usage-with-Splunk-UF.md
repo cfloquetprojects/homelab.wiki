@@ -49,29 +49,51 @@ In order for us to truly begin to "win" investigations into `PowerShell` usage i
 
 Make sure you have an `indexer` or `heavy forwarder` configured to listening for the data that we will be sending to it prior to continuing as well. 
 
+### Configuring Permissions for PowerShell Transcription Folder: 
+In order for us to collect transcribed PowerShell logs, we will need to define a folder path where the `.txt` files which will be generated can be stored, which I have chosen to store in `C:\Windows\Logs\powershell`
+
+ > 💣 It's critical that (as shown in the screenshot below) we leave `Modify` permissions unchecked for this user group, as this is what essentially disallows log tampering. 
+
+[0]
+
 ### Configuring Domain-Level GPOs for PowerShell Module, Script Block, and Transcription Logging:
 First things first, on either our domain controller or dedicated management host (whichever has direct access to edit/modify existing domain-level group policy objects) within `Server Manager` navigate to `Tools > Group Policy Management`:
  > 💣 Make sure you are logging into the device you wish to manage group policies using an account which is part of the `Domain Administrators` group within the AD domain you are managing. Otherwise, you will not be able to make any changes to domain-level group policy objects (GPOs). 
 
 [1]
 
-- Once we have our `Group Policy Management` console open, navigate to your domain (which in my home lab is _yellowstone.local_, but in your environment is almost certainly different) navigate and right click to "Edit" the `Default Domain Policy`, as shown in the screenshot below:
+Once we have our `Group Policy Management` console open, navigate to your domain (which in my home lab is _yellowstone.local_, but in your environment is almost certainly different) navigate and right click to "Edit" the `Default Domain Policy`, as shown in the screenshot below:
 
 [2]
 
-- This will open up the specific (domain-level) `Group Policy Editor`, which is how we will interact with and modify our GPOs via, but the changes we make can also be done at the registry level using an elevated terminal. 
+This will open up the specific (domain-level) `Group Policy Editor`, which is how we will interact with and modify our GPOs via, but the changes we make can also be done at the registry level using an elevated terminal. 
 
-- Navigate to `Windows PowerShell` within `Windows Components` as shown below, where we will be met with options to configure the different features that were discussed earlier, such as `Module Logging`, `Script Block Logging`, as well as `Transcription`:
+Navigate to `Windows PowerShell` within `Windows Components` as shown below, where we will be met with options to configure the different features that were discussed earlier, such as `Module Logging`, `Script Block Logging`, as well as `Transcription`:
 
 [3]
 
-- 
+Double click (or right click and `Edit`) first the `Turn on Module Logging` setting where we can configure _all_ PowerShell modules to be monitored, as represented by the `*`, or what's often referred to as a wildcard.
 
-### Creating & Configuring Permissions for PowerShell Transcription Folder: 
- - In order for us to collect transcribed PowerShell logs, we will need to define a folder path where the `.txt` files which will be generated can be stored, which I have chosen to store in `C:\Windows\Logs\powershell`
- > 💣 It's critical that (as shown in the screenshot below) we leave `Modify` permissions unchecked for this user group, as this is what essentially disallows log tampering. 
+[4]
 
-[0]
+As shown in the screenshot above be sure to `Apply` your changes prior to either hitting `OK`, or `Next Setting` in order to move onto configuring `Script Block Logging`, as shown in the screenshot below:
+
+ > 💡 Enabling invocation logging here basically logs events when the invocation of commands or scripts start or stop, which often gives additional information about when a malicious script started/stopped running, again bolstering our ability to create timelines based on these events. 
+
+[5]
+
+Lastly, we need to turn on/configure PowerShell transcription, and configure a proper output directory (to a folder which has write-only permissions for all domain-level users, which we have done in a previous step):
+
+ > 💡 Invocation Headers are important to include because this is what allows us to get a start time for each terminal session, which helps during an incident response investigation to establish timelines etc. 
+
+[6]
+
+Finally, your Windows PowerShell GPO settings at a domain level should look something like below, which you can push to all domain-joined clients using the `gpupdate /force` command, also shown below:
+
+[7]
+
+[8]
+
 
 ### Validating Proper Logging Configuration using PowerShell:
 
@@ -84,5 +106,5 @@ First things first, on either our domain controller or dedicated management host
 
 <to be continued..>
 
- > 💡 Invocation Headers are important to include because this is what allows us to get a start time for each terminal session, which helps during an incident response investigation to establish timelines etc. 
+
 
