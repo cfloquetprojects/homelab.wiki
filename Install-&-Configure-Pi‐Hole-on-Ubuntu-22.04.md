@@ -1,4 +1,4 @@
-Introduction:
+Introduction
 - 
 
 References: 
@@ -38,8 +38,5 @@ $ ufw allow ssh
 - Now let's allow UDP 53 to enable the DNS server to make queries. 
 
 `$ ufw allow 53/udp`
-
-### Sending Pi-Hole Logs to Splunk via Universal Forwarder:
- - Install and do the initial basic config for the Splunk Universal Forwarder using [this guide](https://github.com/cfloquetprojects/homelab/wiki/Install-&-Configure-Splunk-Universal-Forwarder-on-Linux):
 
 
