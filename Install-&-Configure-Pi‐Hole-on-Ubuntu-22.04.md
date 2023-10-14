@@ -1,13 +1,22 @@
+### Introduction:
+- 
+
+### References: 
+ - Raspberry Pi Software: [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
+ - Pi-hole Docs: [Basic Installation](https://docs.pi-hole.net/main/basic-install/)
+
 ### Pre-Flight Check:
- > Properly networked, updated, patched, Ubuntu 20.04 core host. 
- > Preferably 512mb+ of RAM, 4gb memory (depending on your log rotation scheme post installation)
+> 💡 If you are 
+
+- Properly networked, updated, patched, Ubuntu 20.04 core host. 
+- Preferably 512mb+ of RAM, 4gb memory (depending on your log rotation scheme post installation)
 
 ### Installation of Pi-Hole:
- > First things first, we need to make sure our host is updated to the latest version:
+ - First things first, we need to make sure our host is updated to the latest version:
 ```
 sudo apt-get -y update && sudo apt-get -y upgrade
 ```
- > The installation of Pi-Hole on Ubuntu is extremely simple, and requires only one command:  
+ - The installation of Pi-Hole on Ubuntu is extremely simple, and requires only one command:  
 
 `curl -sSL https://install.pi-hole.net | sudo bash`
 
