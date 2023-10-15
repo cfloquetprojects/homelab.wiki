@@ -1,18 +1,23 @@
 
-Introduction
+### Introduction
 - 
 
-References: 
+### References: 
  - Raspberry Pi Software: [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
  - Pi-hole Docs: [Basic Installation](https://docs.pi-hole.net/main/basic-install/)
 
-Pre-Flight Check:
-> 💡 If you are installing on a Raspberry Pi device, I highly recommend using the [free Pi Imager software](https://www.raspberrypi.com/software/) which is extremely intuitive and has Ubuntu 22.04 as well as many other cool Linux distros you can check out
+### Pre-Flight Check:
+> 💡 If you are installing on a Raspberry Pi device, I highly recommend using the [free Pi Imager software](https://www.raspberrypi.com/software/) which is extremely intuitive and has Ubuntu 22.04 as well as many other cool Linux distros you can check out. 
 
-- Properly networked, updated, patched, Ubuntu 20.04 core host. 
-- Preferably 512mb+ of RAM, 4gb memory (depending on your log rotation scheme post installation)
+1. Properly networked, patched, Ubuntu 22.04 core host. 
 
-Installation of Pi-Hole:
+    1a. Preferably 512mb+ of RAM, 4gb memory (depending on your log retention/export configuration post-deployment).
+
+2. Requisite software includes `net-tools`, `curl`, and optionally `firewalld` which I use to configure firewalls, but `ufw` is a native firewall for Ubuntu and works just as well. 
+
+> 💣 I strongly recommend taking additional steps to harden your device running pi-hole such as changing any default account passwords, disabling remote login as root, etc. 
+
+### Installation of Pi-Hole:
  - First things first, we need to make sure our host is updated to the latest version:
 ```
 sudo apt-get -y update && sudo apt-get -y upgrade
