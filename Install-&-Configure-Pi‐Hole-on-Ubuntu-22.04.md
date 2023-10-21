@@ -1,4 +1,3 @@
-
 ### Introduction
  - The [Pi-hole project](https://github.com/pi-hole/pi-hole) was started in 2015 and has evolved into one of the most popular network-level advertisement and internet tracker blocking application, acting as a DNS sinkhole (and even DHCP server) for private network clients. 
 
