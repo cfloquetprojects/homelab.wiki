@@ -1,3 +1,26 @@
+### 100: Homelab Introduction (Hardware & Software Planning)  
+> 101: Building our Network Gateway + Segmentation on Ubiquiti EdgeMax
+
+> 102: Upgrading Dell PowerEdge CPUs & Installing ESXi Hypervisor
+
+> 103: Configuring RAID & Creating Storage Pools on ESXi
+
+> 104: Creating VMs from Responsibly Sourced ISOs 
+
+> 105: Licensing ESXi Servers Using VMUG Advantage
+
+### 200: Building Identity, Authentication, and DNS Infrastructure  
+
+> 201: Deploying ADDS on Windows Server 2019 Core
+
+> 202: Create Management Workstation & Join to Local Domain  
+
+> 203: Adding Users & DNS Records to Local Domain  
+
+> 204: Running Pi-Hole DNS Server on Ubuntu v22.04   
+
+> 205: Integrating Pi-Hole DNS with ADDS using Conditional Forwarding  
+
 ### Routing & Infrastructure:
 **Active Directory Certificate Services**:
 > [Deploying an Offline Root CA on Windows Server 2019](https://github.com/cfloquetprojects/homelab/wiki/Deploying-Offline-Root-CA-in-Windows-Server-2019)
