@@ -11,15 +11,15 @@
 
 ### 200: Building Identity, Authentication, and DNS Infrastructure  
 
-> 201: Deploying ADDS on Windows Server 2019 Core
+> [201 - Installing & Configuring ADDS/DNS on Windows Server 2019 Core](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Managing-ADDS-DNS-Server-on-Windows-Server-Core-2019)
 
-> 202: Create Management Workstation & Join to Local Domain  
+> 202 - Installing & Configuring Pi-Hole DNS with ADDS using Conditional Forwarding 
 
-> 203: Adding Users & DNS Records to Local Domain  
+> 203 - 
 
-> 204: Running Pi-Hole DNS Server on Ubuntu v22.04   
+> 204 -
 
-> 205: Integrating Pi-Hole DNS with ADDS using Conditional Forwarding  
+> 205 - 
 
 ### Routing & Infrastructure:
 **Active Directory Certificate Services**:
