@@ -3,10 +3,10 @@
 
 ```mermaid
 graph LR
-    A[Local Network Device] -- UDP/53 --> B{Pi-hole DNS}
-    B -- Local Blocklist Comparison --> D(Blocked Queries)
-    B --> C[Upstream Recursive DNS such as Cloudflare, OpenDNS]
-    C --> A
+    A[Local Network Device] <-- 53/UDP --> B{Pi-hole}
+    B -- Malicious/Suspicious Query --> D(Not forwarded, but logged and rejected)
+    B <--> C[Upstream Recursive DNS such as Cloudflare, OpenDNS]
+    B <-- Conditionally Forwarded Internal Query --> E[Local DNS Server]
 ```
 
 ### References: 
