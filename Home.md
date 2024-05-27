@@ -13,7 +13,7 @@
 
 > [201 - Installing & Configuring ADDS/DNS on Windows Server 2019 Core](https://github.com/cfloquetprojects/homelab/wiki/Installing-&-Managing-ADDS-DNS-Server-on-Windows-Server-Core-2019)
 
-> 202 - Installing & Configuring Pi-Hole DNS with ADDS using Conditional Forwarding 
+> 202 - Installing & Configuring Pi-Hole DNS with Conditional Forwarding
 
 > 203 - 
 
