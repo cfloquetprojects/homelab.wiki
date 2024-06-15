@@ -3,6 +3,7 @@
 
  - The [security advisory](https://www.splunk.com/en_us/product-security/announcements/svd-2022-0608.html) by Splunk states that the only mitigation/fix is to upgrade Splunk Enterprise deployment servers to `v9.0.0` or higher immediately. 
 
+
  - In light of this disappointing news, I have decided to update my article on installing Splunk Enterprise to exclusively reflect the configs for `v9.0.0`, since prior versions will fall out of use soon as more vulnerabilities are disclosed. Later labs will cover the use of custom APIs, integrations, and apps that we will implement to achieve more value from these tools. 
 
  - We will be performing the initial installation steps for `Splunk` as a dedicated `splunk` user, rather than running through the commands using the `root` account. Installing any third party program onto a Linux machine as a `root` user should always be considered very carefully from a security perspective, if not outright disallowed.  
